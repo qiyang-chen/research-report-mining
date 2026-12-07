@@ -267,6 +267,36 @@ print(json.dumps({'version':digalpha.__version__, 'metadata_version':distributio
             raise ValueError('Installed restored workflow receipt is not valid.')
         if cli('--store',restored,'research-reviews')!=index:
             raise ValueError('Installed snapshot did not preserve reviewed protocol readiness.')
+        china_probe='''import json, pathlib
+import numpy as np
+import pandas as pd
+from digalpha.china_data import ChinaInputs
+from digalpha.china_amplitude import run_china_amplitude
+from digalpha.storage import BoundedStore
+from digalpha.report import save_report
+from digalpha.library import build_library
+from digalpha.library_cache import build_library_cached
+rng=np.random.default_rng(829); n,m=18,60
+months=pd.period_range('2019-01',periods=n,freq='M')
+dates=[{'signal':str(p.end_time.date()),'entry':str((p+1).start_time.date()),'exit':str((p+2).start_time.date())} for p in months]
+features=rng.uniform(.01,.05,(n,m,4)); shape=(n,m)
+inputs=ChinaInputs(dates,[f'SH{600000+i}' for i in range(m)],features,np.ones(shape,bool),rng.normal(.01,.05,shape),
+                   np.zeros(shape,bool),np.zeros(shape,bool),
+                   {'size':rng.uniform(1e5,1e7,shape),'industry':np.tile(np.arange(m)%5+1,(n,1)),'restricted':np.zeros(shape)},
+                   {'provider':'synthetic','research_domain':'synthetic'},{'synthetic':True})
+record=run_china_amplitude(inputs,99); record['universe']='csi500'
+assert record['data_kind']=='synthetic' and not record['quality']['promotion_allowed']
+store=BoundedStore(pathlib.Path('china-engineering')); save_report(store,record)
+cards={'sources':[],'factors':[]}; full=build_library(store,cards); cached=build_library_cached(store,cards)
+assert full=={k:v for k,v in cached.items() if k!='cache_stats'}
+assert full['entry_count']==4 and full['evidence_count']==12
+assert {e['namespace'] for e in full['entries']}=={'synthetic.cn.csi500.amplitude'}
+print(json.dumps({'status':'passed','scope':'synthetic_installed_engine_and_library_only','months':n}))
+'''
+        china=json.loads(_run(['-c',china_probe],cwd=work,env=environment))
+        if china['status']!='passed': raise ValueError('Installed Chinese factor engineering check failed.')
+        for command in ('china-data-audit','china-amplitude-study','china-amplitude-replay'):
+            _run(['-m','digalpha',command,'--help'],cwd=work,env=environment)
         if _manifest(target)!=baseline:
             raise ValueError('Research commands changed the installed package.')
         result = {'status':'passed', 'project':expected, **wheel_info, **imported,
@@ -281,6 +311,7 @@ print(json.dumps({'version':digalpha.__version__, 'metadata_version':distributio
                   'installed_storage_query_readonly':True,
                   'installed_collection_status_readonly':True,
                   'installed_review_workflow_bound':True,'installed_review_snapshot_roundtrip':True,
+                  'installed_china_factor_check':china,
                   'catalog_cards':len(installed_catalog['factors']),
                   'network_attempts':0, 'import_cli_write_attempts':0,
                   'checkout_used_for_import':False, 'dependencies_downloaded':False,

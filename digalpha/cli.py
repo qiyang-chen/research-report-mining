@@ -149,6 +149,15 @@ def parser():
     commands.add_parser('research-reviews',help='List latest reviews, missing data and executable-plan readiness offline')
     plan=commands.add_parser('research-review-plan',help='Validate a frozen review and emit its offline workflow TOML')
     plan.add_argument('review_file')
+    for name,help_text in [('china-data-audit','Read existing Chinese ZIP/CSV coverage; no extraction or network'),
+                           ('china-amplitude-study','Run fixed Chinese amplitude-factor comparisons on existing local data'),
+                           ('china-amplitude-replay','Recompute a Chinese amplitude report against its original external inputs')]:
+        china=commands.add_parser(name,help=help_text)
+        china.add_argument('--qlib-zip',type=Path,required=True)
+        china.add_argument('--context-root',type=Path,required=True)
+        if name=='china-amplitude-replay': china.add_argument('report',type=Path)
+        else: china.add_argument('--universe',choices=['csi300','csi500'],default='csi500')
+        if name=='china-amplitude-study': china.add_argument('--bootstrap-repeats',type=int,default=999)
     demo = commands.add_parser("demo", help="Offline in-memory synthetic engineering check")
     demo.add_argument("--days", type=int, default=1008)
     demo.add_argument("--assets", type=int, default=40)
@@ -327,6 +336,43 @@ def main(argv=None):
         if args.command=='research-feeds':
             from .research_feeds import FEEDS
             print(json.dumps({'feeds':FEEDS,'automatic_scheduling_enabled':None,'scheduling_owner':'External Windows Task Scheduler'},ensure_ascii=False,indent=2)); return 0
+        if args.command in {'china-data-audit','china-amplitude-study','china-amplitude-replay'}:
+            from .china_data import inspect_china_sources,load_china_inputs
+            from .china_amplitude import protocol,definitions,run_china_amplitude
+            from .network import network_policy
+            with network_policy(False):
+                if args.command=='china-data-audit':
+                    record=inspect_china_sources(args.qlib_zip,args.context_root,args.universe)
+                    print(json.dumps(record,ensure_ascii=False,indent=2)); return 0
+                old=None
+                if args.command=='china-amplitude-replay':
+                    old,_=read_bounded_json(args.report)
+                    if old.get('kind')!='china_amplitude_study': raise ValueError('Expected a Chinese amplitude study report.')
+                    if (old.get('universe') not in {'csi300','csi500'} or not isinstance(old.get('protocol'),dict)
+                            or not isinstance(old.get('data_identity'),dict)):
+                        raise ValueError('Incomplete Chinese study replay metadata.')
+                    universe=old['universe']; repeats=old['protocol'].get('bootstrap_repeats')
+                    if old['protocol']!=protocol(repeats) or old.get('implementation_sha256')!=implementation_digest():
+                        raise ValueError('Chinese study code or protocol changed; retain old evidence and create an explicit new experiment.')
+                else: universe=args.universe; repeats=args.bootstrap_repeats
+                fixed=protocol(repeats); code=implementation_digest()
+                inputs=load_china_inputs(args.qlib_zip,args.context_root,universe)
+                if implementation_digest()!=code: raise ValueError('Implementation changed during Chinese data loading; restart the command.')
+                if old is not None and inputs.identity!=old['data_identity']: raise ValueError('External Chinese input hashes changed.')
+                if old is None:
+                    store=BoundedStore(args.store)
+                    plan_record=register_study_plan(store,fixed,definitions(),inputs.identity,inputs.dates[0]['signal'],inputs.dates[-1]['exit'])
+                record=run_china_amplitude(inputs,repeats)
+                if implementation_digest()!=code: raise ValueError('Implementation changed during Chinese research; results not published.')
+                if old is not None:
+                    if any(old.get(key)!=value for key,value in record.items()): raise ValueError('Chinese study numerical replay differs from the saved report.')
+                    print(json.dumps({'status':'matched','kind':'china_amplitude_replay','signal_sha256':record['signal_sha256'],
+                                      'months':len(record['dates']),'raw_data_copied_bytes':0,'network_calls':0,
+                                      'scope':'Same-engine full reexecution with source hashes; independent formula tests are separate.'},indent=2)); return 0
+                record.update(universe=universe,experiment_plan=plan_record,engine_version=__version__,implementation_sha256=code)
+                paths=save_report(store,record)
+                print(json.dumps({'saved':paths,'summary':record['summary']['post_publication'],'audit':record['data_audit'],
+                                  'inference':record['inference']['post_publication']},ensure_ascii=False,indent=2)); return 0
         if args.command=='research-status':
             from .research_polling import polling_status
             record=polling_status(args.store,selected=args.feeds.split(','),max_age_minutes=args.max_age_minutes)
@@ -334,7 +380,6 @@ def main(argv=None):
             return 3 if record['status']=='blocked_capacity' else 2 if record['status'] in {'needs_attention','stale','incomplete'} else 0
         if args.command in {'research-review-template','research-review-submit','research-reviews','research-review-plan'}:
             from .research_reviews import review_template,submit_review,review_index,check_review_plan,workflow_toml,LIMIT
-            from .integrity import read_bounded_json
             from types import SimpleNamespace
             from .storage_audit import _reject_link
             _reject_link(args.store)

@@ -1,0 +1,2118 @@
+{
+  "release": "0.30.0",
+  "checked_date": "2026-12-07",
+  "scope": "Local Chinese snapshot experiment, not an industrial execution certification",
+  "report_file": "run-20261207T151438Z-324c3603.json",
+  "report_sha256": "e6216964429714485721eaad44f5c2ff50d4d31aac949edcabe7c45538b6e665",
+  "implementation_sha256": "83731ed6e8a4dde206924afa5c0cb6e4c7186425032687c303d38a93ded57fcd",
+  "source": {
+    "id": "cn_kysec_ideal_amplitude",
+    "title": "振幅因子的隐藏结构——市场微观结构研究系列（7）",
+    "institution": "开源证券",
+    "published": "2020-05-16",
+    "url": "https://bigquant.com/wiki/doc/w5WH1P01Bl",
+    "method_url": "https://bigdata-s3.wmcloud.com/researchreport/cc/f5c30e9fdf01014d9160ff7c74a01bbb.pdf",
+    "evidence_location": "Original report indexed pages 5 (Table 2), 6 (V_high minus V_low), 8 (style controls).",
+    "evidence_status": "Public original-page text and publisher monthly-method description cross-checked; PDF retrieval unavailable."
+  },
+  "protocol": {
+    "schema_version": 1,
+    "id": "cn_ideal_amplitude_v3",
+    "lookback": 20,
+    "tail_fraction": 0.25,
+    "minimum_valid_window_days": 20,
+    "minimum_cross_section": 40,
+    "winsor_percentiles": [
+      1,
+      99
+    ],
+    "calendar": "Union of Qlib and mutually matching context calendars; absent Qlib sessions have unknown prices, never compressed away.",
+    "signal_timing": "Month-end close; entry next session open; exit session after following month-end.",
+    "membership": "Recorded membership at signal date only; never extrapolate terminal membership.",
+    "universe_filter": "All candidates share finite past features, positive market cap, known industry and restriction=0 at signal.",
+    "ties": "Fractional boundary weights shared equally among all ties; no security-code tiebreak.",
+    "development_signal_last": "2016-12-31",
+    "historical_evaluation_signal_last": "2020-05-15",
+    "post_publication_signal_first": "2020-05-16",
+    "selection": "None: fixed candidates and parameters; no model search.",
+    "primary_comparison": [
+      "ideal_controls",
+      "ideal_size_industry"
+    ],
+    "comparisons": [
+      [
+        "ideal",
+        "amplitude"
+      ],
+      [
+        "ideal_size_industry",
+        "ideal"
+      ],
+      [
+        "ideal_controls",
+        "ideal_size_industry"
+      ]
+    ],
+    "costs_bps_per_side": [
+      0,
+      10,
+      30
+    ],
+    "cost_basis": "Monthly target changes versus drifted prior holdings; initial entry and final liquidation charged.",
+    "inference": "Joint circular-block mean bands on three paired top-quintile gross-return differences; 3-month blocks.",
+    "bootstrap_repeats": 999,
+    "seed": 829,
+    "market_validation": "historical_exploration_not_untouched_holdout",
+    "missing_outcomes": "A common-universe missing future endpoint invalidates all outcomes for that month; no outcome-based stock filtering.",
+    "insufficient_universe": "Retain the month as unavailable for every candidate; never silently remove calendar periods.",
+    "execution": "Theoretical marked-price research: limit/suspension restrictions audited, no claim of fillable portfolios or borrow availability."
+  },
+  "data_identity": {
+    "provider": "user_supplied_qlib_zip_and_wide_csv",
+    "research_domain": "cn_equity",
+    "source_scope": "cn_csi500_ideal_amplitude_v1",
+    "archive": {
+      "file": "qlib_data_cn_1d_v3_latest.zip",
+      "bytes": 240739135,
+      "sha256": "018a0ce1b7f7c8c429f19d1cdbe1429d0297c6c4a881c631dfaeb95ecd05306a"
+    },
+    "context_references": [
+      {
+        "file": "S_DQ_MV.csv",
+        "bytes": 201510176,
+        "sha256": "fb04a18fa43da546e5146dd3affef425ebc520c374ab30e6bd8f6e18700e6414",
+        "columns_loaded": 147,
+        "rows_scanned": 5762
+      },
+      {
+        "file": "SW_IND_CODE.csv",
+        "bytes": 175241578,
+        "sha256": "261a8d32fdce7b9429f2597ce24878155f94218dbacb0cffd91fbc4b98b38c41",
+        "columns_loaded": 147,
+        "rows_scanned": 5762
+      },
+      {
+        "file": "S_RESTRICT.csv",
+        "bytes": 147297168,
+        "sha256": "619d419ab0108d3508f95471ba20d0b7ba0944a1a0b96c320b226ac15e7e2a9e",
+        "columns_loaded": 294,
+        "rows_scanned": 5762
+      }
+    ],
+    "feature_bytes_read": 126752420,
+    "raw_data_retained": false,
+    "download_bytes": 0
+  },
+  "quality": {
+    "status": "incomplete_history",
+    "scheduled_months": 146,
+    "complete_outcome_months": 15,
+    "unavailable_outcome_months": 131,
+    "insufficient_signal_months": [
+      "2010-02-26",
+      "2010-03-31",
+      "2010-04-30",
+      "2010-09-30",
+      "2011-04-29",
+      "2012-06-29",
+      "2014-03-31",
+      "2015-06-30",
+      "2015-10-30",
+      "2016-02-29",
+      "2016-03-31",
+      "2019-04-30",
+      "2019-05-31"
+    ],
+    "promotion_allowed": false,
+    "full_period_performance_identified": false,
+    "mean_scope": "Descriptive means of observable months only; missingness may be nonrandom.",
+    "execution_certified": false
+  },
+  "data_audit": {
+    "calendar_first": "1999-11-10",
+    "calendar_last": "2022-12-30",
+    "membership_last": "2022-03-21",
+    "historical_symbols": 1540,
+    "monthly_intervals": 146,
+    "missing_feature_symbols": [
+      "SH600087",
+      "SH600102",
+      "SH600263",
+      "SH600401",
+      "SH600553",
+      "SH600607",
+      "SH600747",
+      "SH600840",
+      "SH600991",
+      "SH688002",
+      "SH688005",
+      "SH688006",
+      "SH688029",
+      "SH688065",
+      "SH688088",
+      "SH688099",
+      "SH688188",
+      "SH688208",
+      "SH688289",
+      "SH688321",
+      "SH688521",
+      "SH688536",
+      "SZ000022",
+      "SZ000033",
+      "SZ000043",
+      "SZ000418",
+      "SZ000515",
+      "SZ000594",
+      "SZ000693",
+      "SZ000748",
+      "SZ000916",
+      "SZ002018",
+      "SZ002143",
+      "SZ002477"
+    ],
+    "membership_counts": [
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      499,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      499,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500
+    ],
+    "complete_window_members": [
+      383,
+      0,
+      0,
+      0,
+      244,
+      331,
+      387,
+      373,
+      0,
+      407,
+      377,
+      340,
+      388,
+      398,
+      363,
+      0,
+      243,
+      338,
+      388,
+      385,
+      359,
+      393,
+      364,
+      336,
+      355,
+      405,
+      362,
+      235,
+      232,
+      0,
+      467,
+      484,
+      467,
+      464,
+      454,
+      450,
+      463,
+      469,
+      461,
+      467,
+      466,
+      461,
+      457,
+      460,
+      446,
+      455,
+      460,
+      454,
+      466,
+      455,
+      0,
+      440,
+      446,
+      447,
+      438,
+      450,
+      442,
+      435,
+      426,
+      416,
+      421,
+      242,
+      418,
+      390,
+      390,
+      0,
+      225,
+      354,
+      397,
+      0,
+      403,
+      314,
+      437,
+      0,
+      0,
+      419,
+      440,
+      450,
+      447,
+      463,
+      441,
+      447,
+      444,
+      442,
+      447,
+      448,
+      456,
+      423,
+      441,
+      274,
+      454,
+      458,
+      460,
+      461,
+      454,
+      441,
+      419,
+      426,
+      439,
+      442,
+      446,
+      441,
+      452,
+      462,
+      464,
+      456,
+      464,
+      467,
+      474,
+      463,
+      450,
+      0,
+      465,
+      478,
+      497,
+      492,
+      491,
+      483,
+      498,
+      492,
+      243,
+      256,
+      488,
+      485,
+      469,
+      489,
+      481,
+      485,
+      493,
+      494,
+      485,
+      487,
+      480,
+      481,
+      484,
+      482,
+      487,
+      485,
+      487,
+      483,
+      484,
+      485,
+      482,
+      478,
+      481,
+      481
+    ],
+    "signal_first": "2010-01-29",
+    "signal_last": "2022-02-28",
+    "raw_data_copied_bytes": 0,
+    "calendar_alignment": {
+      "basis": "Union of Qlib and three matching context calendars within source coverage; no price filling.",
+      "qlib_sessions": 5491,
+      "aligned_sessions": 5610,
+      "context_dates_absent_from_qlib": [
+        "2000-05-08",
+        "2000-11-22",
+        "2001-05-28",
+        "2001-09-05",
+        "2002-02-04",
+        "2002-06-28",
+        "2002-09-20",
+        "2003-01-03",
+        "2003-01-06",
+        "2003-01-07",
+        "2003-01-08",
+        "2003-04-25",
+        "2003-04-29",
+        "2003-06-30",
+        "2003-12-12",
+        "2004-03-30",
+        "2004-05-31",
+        "2005-04-27",
+        "2005-06-28",
+        "2005-09-28",
+        "2006-02-15",
+        "2006-02-27",
+        "2006-02-28",
+        "2006-03-01",
+        "2006-03-02",
+        "2006-03-03",
+        "2006-03-06",
+        "2006-03-07",
+        "2006-03-08",
+        "2006-03-21",
+        "2006-03-22",
+        "2006-03-23",
+        "2006-03-24",
+        "2006-03-27",
+        "2006-03-28",
+        "2006-03-29",
+        "2006-03-30",
+        "2006-03-31",
+        "2006-04-03",
+        "2006-04-04",
+        "2006-04-05",
+        "2006-04-06",
+        "2006-04-07",
+        "2006-04-10",
+        "2006-04-11",
+        "2006-04-12",
+        "2006-04-13",
+        "2006-04-14",
+        "2006-04-17",
+        "2006-04-18",
+        "2006-04-19",
+        "2006-04-20",
+        "2006-04-21",
+        "2006-04-24",
+        "2006-04-25",
+        "2006-04-26",
+        "2006-04-27",
+        "2006-04-28",
+        "2006-05-08",
+        "2006-05-09",
+        "2006-05-10",
+        "2006-05-11",
+        "2006-05-30",
+        "2006-06-15",
+        "2006-11-16",
+        "2006-11-17",
+        "2006-11-20",
+        "2006-11-21",
+        "2007-05-22",
+        "2008-03-19",
+        "2008-11-20",
+        "2009-05-05",
+        "2010-02-26",
+        "2010-03-01",
+        "2010-03-02",
+        "2010-03-03",
+        "2010-03-04",
+        "2010-03-05",
+        "2010-03-08",
+        "2010-03-09",
+        "2010-03-10",
+        "2010-03-30",
+        "2010-04-28",
+        "2010-09-20",
+        "2011-04-28",
+        "2012-06-13",
+        "2014-03-17",
+        "2015-06-08",
+        "2015-06-09",
+        "2015-06-10",
+        "2015-06-11",
+        "2015-06-12",
+        "2015-06-15",
+        "2015-06-16",
+        "2015-10-15",
+        "2015-10-16",
+        "2015-10-19",
+        "2015-10-20",
+        "2015-10-21",
+        "2015-10-22",
+        "2015-10-23",
+        "2016-02-16",
+        "2016-02-17",
+        "2016-02-18",
+        "2016-02-19",
+        "2016-02-22",
+        "2016-02-23",
+        "2016-02-24",
+        "2016-02-25",
+        "2016-02-26",
+        "2016-02-29",
+        "2016-03-01",
+        "2016-03-02",
+        "2016-03-03",
+        "2016-03-04",
+        "2016-03-07",
+        "2016-03-08",
+        "2016-03-09",
+        "2016-03-10"
+      ],
+      "independently_certified_exchange_calendar": false
+    },
+    "endpoint_coverage": [
+      {
+        "signal": "2010-01-29",
+        "common_universe": 366,
+        "missing_entry_open": 0,
+        "missing_exit_open": 366,
+        "missing_either_open": 366
+      },
+      {
+        "signal": "2010-02-26",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2010-03-31",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2010-04-30",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2010-05-31",
+        "common_universe": 236,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2010-06-30",
+        "common_universe": 311,
+        "missing_entry_open": 0,
+        "missing_exit_open": 4,
+        "missing_either_open": 4
+      },
+      {
+        "signal": "2010-07-30",
+        "common_universe": 381,
+        "missing_entry_open": 0,
+        "missing_exit_open": 6,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2010-08-31",
+        "common_universe": 366,
+        "missing_entry_open": 0,
+        "missing_exit_open": 3,
+        "missing_either_open": 3
+      },
+      {
+        "signal": "2010-09-30",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2010-10-29",
+        "common_universe": 398,
+        "missing_entry_open": 0,
+        "missing_exit_open": 3,
+        "missing_either_open": 3
+      },
+      {
+        "signal": "2010-11-30",
+        "common_universe": 366,
+        "missing_entry_open": 0,
+        "missing_exit_open": 4,
+        "missing_either_open": 4
+      },
+      {
+        "signal": "2010-12-31",
+        "common_universe": 333,
+        "missing_entry_open": 0,
+        "missing_exit_open": 3,
+        "missing_either_open": 3
+      },
+      {
+        "signal": "2011-01-31",
+        "common_universe": 372,
+        "missing_entry_open": 0,
+        "missing_exit_open": 6,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2011-02-28",
+        "common_universe": 391,
+        "missing_entry_open": 0,
+        "missing_exit_open": 10,
+        "missing_either_open": 10
+      },
+      {
+        "signal": "2011-03-31",
+        "common_universe": 356,
+        "missing_entry_open": 0,
+        "missing_exit_open": 7,
+        "missing_either_open": 7
+      },
+      {
+        "signal": "2011-04-29",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2011-05-31",
+        "common_universe": 235,
+        "missing_entry_open": 0,
+        "missing_exit_open": 3,
+        "missing_either_open": 3
+      },
+      {
+        "signal": "2011-06-30",
+        "common_universe": 325,
+        "missing_entry_open": 0,
+        "missing_exit_open": 7,
+        "missing_either_open": 7
+      },
+      {
+        "signal": "2011-07-29",
+        "common_universe": 378,
+        "missing_entry_open": 0,
+        "missing_exit_open": 6,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2011-08-31",
+        "common_universe": 375,
+        "missing_entry_open": 0,
+        "missing_exit_open": 6,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2011-09-30",
+        "common_universe": 325,
+        "missing_entry_open": 0,
+        "missing_exit_open": 5,
+        "missing_either_open": 5
+      },
+      {
+        "signal": "2011-10-31",
+        "common_universe": 379,
+        "missing_entry_open": 0,
+        "missing_exit_open": 6,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2011-11-30",
+        "common_universe": 334,
+        "missing_entry_open": 0,
+        "missing_exit_open": 2,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2011-12-30",
+        "common_universe": 272,
+        "missing_entry_open": 0,
+        "missing_exit_open": 6,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2012-01-31",
+        "common_universe": 320,
+        "missing_entry_open": 0,
+        "missing_exit_open": 3,
+        "missing_either_open": 3
+      },
+      {
+        "signal": "2012-02-29",
+        "common_universe": 395,
+        "missing_entry_open": 0,
+        "missing_exit_open": 10,
+        "missing_either_open": 10
+      },
+      {
+        "signal": "2012-03-30",
+        "common_universe": 348,
+        "missing_entry_open": 0,
+        "missing_exit_open": 8,
+        "missing_either_open": 8
+      },
+      {
+        "signal": "2012-04-27",
+        "common_universe": 228,
+        "missing_entry_open": 0,
+        "missing_exit_open": 5,
+        "missing_either_open": 5
+      },
+      {
+        "signal": "2012-05-31",
+        "common_universe": 219,
+        "missing_entry_open": 0,
+        "missing_exit_open": 2,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2012-06-29",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2012-07-31",
+        "common_universe": 403,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2012-08-31",
+        "common_universe": 406,
+        "missing_entry_open": 4,
+        "missing_exit_open": 5,
+        "missing_either_open": 9
+      },
+      {
+        "signal": "2012-09-28",
+        "common_universe": 400,
+        "missing_entry_open": 0,
+        "missing_exit_open": 3,
+        "missing_either_open": 3
+      },
+      {
+        "signal": "2012-10-31",
+        "common_universe": 428,
+        "missing_entry_open": 0,
+        "missing_exit_open": 7,
+        "missing_either_open": 7
+      },
+      {
+        "signal": "2012-11-30",
+        "common_universe": 312,
+        "missing_entry_open": 0,
+        "missing_exit_open": 5,
+        "missing_either_open": 5
+      },
+      {
+        "signal": "2012-12-31",
+        "common_universe": 447,
+        "missing_entry_open": 0,
+        "missing_exit_open": 2,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2013-01-31",
+        "common_universe": 461,
+        "missing_entry_open": 0,
+        "missing_exit_open": 5,
+        "missing_either_open": 5
+      },
+      {
+        "signal": "2013-02-28",
+        "common_universe": 468,
+        "missing_entry_open": 0,
+        "missing_exit_open": 4,
+        "missing_either_open": 4
+      },
+      {
+        "signal": "2013-03-29",
+        "common_universe": 459,
+        "missing_entry_open": 0,
+        "missing_exit_open": 4,
+        "missing_either_open": 4
+      },
+      {
+        "signal": "2013-04-26",
+        "common_universe": 444,
+        "missing_entry_open": 0,
+        "missing_exit_open": 10,
+        "missing_either_open": 10
+      },
+      {
+        "signal": "2013-05-31",
+        "common_universe": 461,
+        "missing_entry_open": 0,
+        "missing_exit_open": 3,
+        "missing_either_open": 3
+      },
+      {
+        "signal": "2013-06-28",
+        "common_universe": 450,
+        "missing_entry_open": 0,
+        "missing_exit_open": 7,
+        "missing_either_open": 7
+      },
+      {
+        "signal": "2013-07-31",
+        "common_universe": 438,
+        "missing_entry_open": 0,
+        "missing_exit_open": 6,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2013-08-30",
+        "common_universe": 455,
+        "missing_entry_open": 3,
+        "missing_exit_open": 8,
+        "missing_either_open": 11
+      },
+      {
+        "signal": "2013-09-30",
+        "common_universe": 442,
+        "missing_entry_open": 0,
+        "missing_exit_open": 6,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2013-10-31",
+        "common_universe": 449,
+        "missing_entry_open": 0,
+        "missing_exit_open": 8,
+        "missing_either_open": 8
+      },
+      {
+        "signal": "2013-11-29",
+        "common_universe": 456,
+        "missing_entry_open": 0,
+        "missing_exit_open": 10,
+        "missing_either_open": 10
+      },
+      {
+        "signal": "2013-12-31",
+        "common_universe": 431,
+        "missing_entry_open": 0,
+        "missing_exit_open": 5,
+        "missing_either_open": 5
+      },
+      {
+        "signal": "2014-01-30",
+        "common_universe": 436,
+        "missing_entry_open": 0,
+        "missing_exit_open": 11,
+        "missing_either_open": 11
+      },
+      {
+        "signal": "2014-02-28",
+        "common_universe": 451,
+        "missing_entry_open": 0,
+        "missing_exit_open": 12,
+        "missing_either_open": 12
+      },
+      {
+        "signal": "2014-03-31",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2014-04-30",
+        "common_universe": 426,
+        "missing_entry_open": 0,
+        "missing_exit_open": 5,
+        "missing_either_open": 5
+      },
+      {
+        "signal": "2014-05-30",
+        "common_universe": 409,
+        "missing_entry_open": 0,
+        "missing_exit_open": 10,
+        "missing_either_open": 10
+      },
+      {
+        "signal": "2014-06-30",
+        "common_universe": 434,
+        "missing_entry_open": 0,
+        "missing_exit_open": 10,
+        "missing_either_open": 10
+      },
+      {
+        "signal": "2014-07-31",
+        "common_universe": 438,
+        "missing_entry_open": 0,
+        "missing_exit_open": 17,
+        "missing_either_open": 17
+      },
+      {
+        "signal": "2014-08-29",
+        "common_universe": 444,
+        "missing_entry_open": 4,
+        "missing_exit_open": 9,
+        "missing_either_open": 13
+      },
+      {
+        "signal": "2014-09-30",
+        "common_universe": 432,
+        "missing_entry_open": 0,
+        "missing_exit_open": 16,
+        "missing_either_open": 16
+      },
+      {
+        "signal": "2014-10-31",
+        "common_universe": 432,
+        "missing_entry_open": 0,
+        "missing_exit_open": 21,
+        "missing_either_open": 21
+      },
+      {
+        "signal": "2014-11-28",
+        "common_universe": 420,
+        "missing_entry_open": 0,
+        "missing_exit_open": 16,
+        "missing_either_open": 16
+      },
+      {
+        "signal": "2014-12-31",
+        "common_universe": 411,
+        "missing_entry_open": 0,
+        "missing_exit_open": 13,
+        "missing_either_open": 13
+      },
+      {
+        "signal": "2015-01-30",
+        "common_universe": 420,
+        "missing_entry_open": 0,
+        "missing_exit_open": 9,
+        "missing_either_open": 9
+      },
+      {
+        "signal": "2015-02-27",
+        "common_universe": 240,
+        "missing_entry_open": 0,
+        "missing_exit_open": 15,
+        "missing_either_open": 15
+      },
+      {
+        "signal": "2015-03-31",
+        "common_universe": 417,
+        "missing_entry_open": 0,
+        "missing_exit_open": 27,
+        "missing_either_open": 27
+      },
+      {
+        "signal": "2015-04-30",
+        "common_universe": 385,
+        "missing_entry_open": 0,
+        "missing_exit_open": 37,
+        "missing_either_open": 37
+      },
+      {
+        "signal": "2015-05-29",
+        "common_universe": 383,
+        "missing_entry_open": 0,
+        "missing_exit_open": 36,
+        "missing_either_open": 36
+      },
+      {
+        "signal": "2015-06-30",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2015-07-31",
+        "common_universe": 222,
+        "missing_entry_open": 0,
+        "missing_exit_open": 6,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2015-08-31",
+        "common_universe": 354,
+        "missing_entry_open": 0,
+        "missing_exit_open": 10,
+        "missing_either_open": 10
+      },
+      {
+        "signal": "2015-09-30",
+        "common_universe": 391,
+        "missing_entry_open": 0,
+        "missing_exit_open": 13,
+        "missing_either_open": 13
+      },
+      {
+        "signal": "2015-10-30",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2015-11-30",
+        "common_universe": 399,
+        "missing_entry_open": 0,
+        "missing_exit_open": 14,
+        "missing_either_open": 14
+      },
+      {
+        "signal": "2015-12-31",
+        "common_universe": 313,
+        "missing_entry_open": 0,
+        "missing_exit_open": 7,
+        "missing_either_open": 7
+      },
+      {
+        "signal": "2016-01-29",
+        "common_universe": 432,
+        "missing_entry_open": 0,
+        "missing_exit_open": 432,
+        "missing_either_open": 432
+      },
+      {
+        "signal": "2016-02-29",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2016-03-31",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2016-04-29",
+        "common_universe": 418,
+        "missing_entry_open": 0,
+        "missing_exit_open": 7,
+        "missing_either_open": 7
+      },
+      {
+        "signal": "2016-05-31",
+        "common_universe": 435,
+        "missing_entry_open": 0,
+        "missing_exit_open": 5,
+        "missing_either_open": 5
+      },
+      {
+        "signal": "2016-06-30",
+        "common_universe": 450,
+        "missing_entry_open": 0,
+        "missing_exit_open": 9,
+        "missing_either_open": 9
+      },
+      {
+        "signal": "2016-07-29",
+        "common_universe": 446,
+        "missing_entry_open": 0,
+        "missing_exit_open": 7,
+        "missing_either_open": 7
+      },
+      {
+        "signal": "2016-08-31",
+        "common_universe": 461,
+        "missing_entry_open": 0,
+        "missing_exit_open": 21,
+        "missing_either_open": 21
+      },
+      {
+        "signal": "2016-09-30",
+        "common_universe": 435,
+        "missing_entry_open": 0,
+        "missing_exit_open": 8,
+        "missing_either_open": 8
+      },
+      {
+        "signal": "2016-10-31",
+        "common_universe": 443,
+        "missing_entry_open": 0,
+        "missing_exit_open": 16,
+        "missing_either_open": 16
+      },
+      {
+        "signal": "2016-11-30",
+        "common_universe": 440,
+        "missing_entry_open": 0,
+        "missing_exit_open": 11,
+        "missing_either_open": 11
+      },
+      {
+        "signal": "2016-12-30",
+        "common_universe": 440,
+        "missing_entry_open": 0,
+        "missing_exit_open": 8,
+        "missing_either_open": 8
+      },
+      {
+        "signal": "2017-01-26",
+        "common_universe": 445,
+        "missing_entry_open": 0,
+        "missing_exit_open": 6,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2017-02-28",
+        "common_universe": 445,
+        "missing_entry_open": 0,
+        "missing_exit_open": 10,
+        "missing_either_open": 10
+      },
+      {
+        "signal": "2017-03-31",
+        "common_universe": 444,
+        "missing_entry_open": 0,
+        "missing_exit_open": 9,
+        "missing_either_open": 9
+      },
+      {
+        "signal": "2017-04-28",
+        "common_universe": 422,
+        "missing_entry_open": 0,
+        "missing_exit_open": 10,
+        "missing_either_open": 10
+      },
+      {
+        "signal": "2017-05-31",
+        "common_universe": 438,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2017-06-30",
+        "common_universe": 267,
+        "missing_entry_open": 0,
+        "missing_exit_open": 7,
+        "missing_either_open": 7
+      },
+      {
+        "signal": "2017-07-31",
+        "common_universe": 453,
+        "missing_entry_open": 0,
+        "missing_exit_open": 3,
+        "missing_either_open": 3
+      },
+      {
+        "signal": "2017-08-31",
+        "common_universe": 458,
+        "missing_entry_open": 0,
+        "missing_exit_open": 9,
+        "missing_either_open": 9
+      },
+      {
+        "signal": "2017-09-29",
+        "common_universe": 455,
+        "missing_entry_open": 0,
+        "missing_exit_open": 6,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2017-10-31",
+        "common_universe": 459,
+        "missing_entry_open": 0,
+        "missing_exit_open": 16,
+        "missing_either_open": 16
+      },
+      {
+        "signal": "2017-11-30",
+        "common_universe": 453,
+        "missing_entry_open": 1,
+        "missing_exit_open": 13,
+        "missing_either_open": 14
+      },
+      {
+        "signal": "2017-12-29",
+        "common_universe": 435,
+        "missing_entry_open": 1,
+        "missing_exit_open": 12,
+        "missing_either_open": 13
+      },
+      {
+        "signal": "2018-01-31",
+        "common_universe": 417,
+        "missing_entry_open": 3,
+        "missing_exit_open": 9,
+        "missing_either_open": 11
+      },
+      {
+        "signal": "2018-02-28",
+        "common_universe": 425,
+        "missing_entry_open": 0,
+        "missing_exit_open": 8,
+        "missing_either_open": 8
+      },
+      {
+        "signal": "2018-03-30",
+        "common_universe": 439,
+        "missing_entry_open": 0,
+        "missing_exit_open": 10,
+        "missing_either_open": 10
+      },
+      {
+        "signal": "2018-04-27",
+        "common_universe": 435,
+        "missing_entry_open": 3,
+        "missing_exit_open": 10,
+        "missing_either_open": 13
+      },
+      {
+        "signal": "2018-05-31",
+        "common_universe": 445,
+        "missing_entry_open": 0,
+        "missing_exit_open": 7,
+        "missing_either_open": 7
+      },
+      {
+        "signal": "2018-06-29",
+        "common_universe": 438,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2018-07-31",
+        "common_universe": 451,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2018-08-31",
+        "common_universe": 451,
+        "missing_entry_open": 1,
+        "missing_exit_open": 6,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2018-09-28",
+        "common_universe": 457,
+        "missing_entry_open": 1,
+        "missing_exit_open": 3,
+        "missing_either_open": 4
+      },
+      {
+        "signal": "2018-10-31",
+        "common_universe": 449,
+        "missing_entry_open": 0,
+        "missing_exit_open": 2,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2018-11-30",
+        "common_universe": 463,
+        "missing_entry_open": 2,
+        "missing_exit_open": 2,
+        "missing_either_open": 4
+      },
+      {
+        "signal": "2018-12-28",
+        "common_universe": 461,
+        "missing_entry_open": 0,
+        "missing_exit_open": 2,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2019-01-31",
+        "common_universe": 471,
+        "missing_entry_open": 1,
+        "missing_exit_open": 1,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2019-02-28",
+        "common_universe": 458,
+        "missing_entry_open": 1,
+        "missing_exit_open": 5,
+        "missing_either_open": 6
+      },
+      {
+        "signal": "2019-03-29",
+        "common_universe": 447,
+        "missing_entry_open": 1,
+        "missing_exit_open": 9,
+        "missing_either_open": 10
+      },
+      {
+        "signal": "2019-04-30",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2019-05-31",
+        "common_universe": 0,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2019-06-28",
+        "common_universe": 475,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2019-07-31",
+        "common_universe": 496,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2019-08-30",
+        "common_universe": 488,
+        "missing_entry_open": 0,
+        "missing_exit_open": 2,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2019-09-30",
+        "common_universe": 489,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2019-10-31",
+        "common_universe": 480,
+        "missing_entry_open": 0,
+        "missing_exit_open": 2,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2019-11-29",
+        "common_universe": 491,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2019-12-31",
+        "common_universe": 489,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2020-01-23",
+        "common_universe": 240,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2020-02-28",
+        "common_universe": 256,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2020-03-31",
+        "common_universe": 488,
+        "missing_entry_open": 0,
+        "missing_exit_open": 2,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2020-04-30",
+        "common_universe": 484,
+        "missing_entry_open": 0,
+        "missing_exit_open": 2,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2020-05-29",
+        "common_universe": 465,
+        "missing_entry_open": 0,
+        "missing_exit_open": 2,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2020-06-30",
+        "common_universe": 489,
+        "missing_entry_open": 0,
+        "missing_exit_open": 2,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2020-07-31",
+        "common_universe": 480,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2020-08-31",
+        "common_universe": 484,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2020-09-30",
+        "common_universe": 491,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2020-10-30",
+        "common_universe": 492,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2020-11-30",
+        "common_universe": 485,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2020-12-31",
+        "common_universe": 484,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2021-01-29",
+        "common_universe": 479,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2021-02-26",
+        "common_universe": 478,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2021-03-31",
+        "common_universe": 484,
+        "missing_entry_open": 0,
+        "missing_exit_open": 2,
+        "missing_either_open": 2
+      },
+      {
+        "signal": "2021-04-30",
+        "common_universe": 482,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2021-05-31",
+        "common_universe": 486,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2021-06-30",
+        "common_universe": 484,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2021-07-30",
+        "common_universe": 487,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2021-08-31",
+        "common_universe": 482,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2021-09-30",
+        "common_universe": 484,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2021-10-29",
+        "common_universe": 484,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2021-11-30",
+        "common_universe": 479,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2021-12-31",
+        "common_universe": 477,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      },
+      {
+        "signal": "2022-01-28",
+        "common_universe": 481,
+        "missing_entry_open": 0,
+        "missing_exit_open": 1,
+        "missing_either_open": 1
+      },
+      {
+        "signal": "2022-02-28",
+        "common_universe": 481,
+        "missing_entry_open": 0,
+        "missing_exit_open": 0,
+        "missing_either_open": 0
+      }
+    ]
+  },
+  "summary": {
+    "development": {
+      "amplitude": {
+        "rank_ic": {
+          "periods": 84,
+          "observed_periods": 0,
+          "missing_periods": 84,
+          "mean": null,
+          "mean_ci": null
+        },
+        "long_excess": {
+          "periods": 84,
+          "observed_periods": 0,
+          "missing_periods": 84,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "diagnostic_periods": 73,
+        "diagnostics": {
+          "size_rank_correlation": -0.16838759542708312,
+          "volatility_rank_correlation": -0.8472892339772076,
+          "reversal_rank_correlation": 0.3100183499429258,
+          "amplitude_rank_correlation": -1.0,
+          "entry_blocked_target_weight": 0.008374241785990225,
+          "exit_blocked_target_weight": 0.10274528180695593,
+          "top_log_size_minus_universe": -0.08665785314565494
+        }
+      },
+      "ideal": {
+        "rank_ic": {
+          "periods": 84,
+          "observed_periods": 0,
+          "missing_periods": 84,
+          "mean": null,
+          "mean_ci": null
+        },
+        "long_excess": {
+          "periods": 84,
+          "observed_periods": 0,
+          "missing_periods": 84,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "diagnostic_periods": 73,
+        "diagnostics": {
+          "size_rank_correlation": -0.03308079776667694,
+          "volatility_rank_correlation": -0.24706116330114875,
+          "reversal_rank_correlation": 0.3401874394048306,
+          "amplitude_rank_correlation": -0.2501415667113806,
+          "entry_blocked_target_weight": 0.00646542627635506,
+          "exit_blocked_target_weight": 0.09933743675846306,
+          "top_log_size_minus_universe": -0.0033593623702847524
+        }
+      },
+      "ideal_size_industry": {
+        "rank_ic": {
+          "periods": 84,
+          "observed_periods": 0,
+          "missing_periods": 84,
+          "mean": null,
+          "mean_ci": null
+        },
+        "long_excess": {
+          "periods": 84,
+          "observed_periods": 0,
+          "missing_periods": 84,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "diagnostic_periods": 73,
+        "diagnostics": {
+          "size_rank_correlation": -0.0040152887791634955,
+          "volatility_rank_correlation": -0.22454863871879494,
+          "reversal_rank_correlation": 0.29246714146328007,
+          "amplitude_rank_correlation": -0.21967547269969306,
+          "entry_blocked_target_weight": 0.006924702320764772,
+          "exit_blocked_target_weight": 0.10139276822466549,
+          "top_log_size_minus_universe": 0.00856941402420611
+        }
+      },
+      "ideal_controls": {
+        "rank_ic": {
+          "periods": 84,
+          "observed_periods": 0,
+          "missing_periods": 84,
+          "mean": null,
+          "mean_ci": null
+        },
+        "long_excess": {
+          "periods": 84,
+          "observed_periods": 0,
+          "missing_periods": 84,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "diagnostic_periods": 73,
+        "diagnostics": {
+          "size_rank_correlation": -0.007374342040546132,
+          "volatility_rank_correlation": -0.011729751560019309,
+          "reversal_rank_correlation": 0.018674085081329932,
+          "amplitude_rank_correlation": -0.023875137117569768,
+          "entry_blocked_target_weight": 0.008082195743442816,
+          "exit_blocked_target_weight": 0.09980727130027278,
+          "top_log_size_minus_universe": 0.008387619989668964
+        }
+      }
+    },
+    "historical_evaluation": {
+      "amplitude": {
+        "rank_ic": {
+          "periods": 40,
+          "observed_periods": 6,
+          "missing_periods": 34,
+          "mean": -0.0886450862226869,
+          "mean_ci": null
+        },
+        "long_excess": {
+          "periods": 40,
+          "observed_periods": 6,
+          "missing_periods": 34,
+          "mean": -0.021519748560518488,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "diagnostic_periods": 38,
+        "diagnostics": {
+          "size_rank_correlation": -0.07237791869702148,
+          "volatility_rank_correlation": -0.8957276938262713,
+          "reversal_rank_correlation": 0.19700463302712654,
+          "amplitude_rank_correlation": -1.0,
+          "entry_blocked_target_weight": 0.011536190439028537,
+          "exit_blocked_target_weight": 0.02550102042079385,
+          "top_log_size_minus_universe": -0.004356852639732622
+        }
+      },
+      "ideal": {
+        "rank_ic": {
+          "periods": 40,
+          "observed_periods": 6,
+          "missing_periods": 34,
+          "mean": 0.008405434837400227,
+          "mean_ci": null
+        },
+        "long_excess": {
+          "periods": 40,
+          "observed_periods": 6,
+          "missing_periods": 34,
+          "mean": -0.0035879833979282592,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "diagnostic_periods": 38,
+        "diagnostics": {
+          "size_rank_correlation": -0.041266153168283935,
+          "volatility_rank_correlation": -0.230437731846654,
+          "reversal_rank_correlation": 0.3228550923000362,
+          "amplitude_rank_correlation": -0.24365831649041692,
+          "entry_blocked_target_weight": 0.015037989405634939,
+          "exit_blocked_target_weight": 0.027796014178712365,
+          "top_log_size_minus_universe": -0.04193723195817092
+        }
+      },
+      "ideal_size_industry": {
+        "rank_ic": {
+          "periods": 40,
+          "observed_periods": 6,
+          "missing_periods": 34,
+          "mean": 0.02130655957713368,
+          "mean_ci": null
+        },
+        "long_excess": {
+          "periods": 40,
+          "observed_periods": 6,
+          "missing_periods": 34,
+          "mean": -0.000985541013205489,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "diagnostic_periods": 38,
+        "diagnostics": {
+          "size_rank_correlation": -0.010398546439802868,
+          "volatility_rank_correlation": -0.19376291012951816,
+          "reversal_rank_correlation": 0.2580528427330055,
+          "amplitude_rank_correlation": -0.19544213146999512,
+          "entry_blocked_target_weight": 0.016958871644359292,
+          "exit_blocked_target_weight": 0.03039847979083796,
+          "top_log_size_minus_universe": -0.015163019099199487
+        }
+      },
+      "ideal_controls": {
+        "rank_ic": {
+          "periods": 40,
+          "observed_periods": 6,
+          "missing_periods": 34,
+          "mean": 0.034008520924939646,
+          "mean_ci": null
+        },
+        "long_excess": {
+          "periods": 40,
+          "observed_periods": 6,
+          "missing_periods": 34,
+          "mean": 0.008471063204921503,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "diagnostic_periods": 38,
+        "diagnostics": {
+          "size_rank_correlation": -0.0069227421028294316,
+          "volatility_rank_correlation": 0.017845580585059088,
+          "reversal_rank_correlation": 0.006756137210172734,
+          "amplitude_rank_correlation": 0.006162968877148178,
+          "entry_blocked_target_weight": 0.012311951396140492,
+          "exit_blocked_target_weight": 0.030671391881085277,
+          "top_log_size_minus_universe": -0.004133510827702817
+        }
+      }
+    },
+    "post_publication": {
+      "amplitude": {
+        "rank_ic": {
+          "periods": 22,
+          "observed_periods": 9,
+          "missing_periods": 13,
+          "mean": 0.16119238849153417,
+          "mean_ci": null
+        },
+        "long_excess": {
+          "periods": 22,
+          "observed_periods": 9,
+          "missing_periods": 13,
+          "mean": 0.01220779159109123,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "diagnostic_periods": 22,
+        "diagnostics": {
+          "size_rank_correlation": -0.3270235917246786,
+          "volatility_rank_correlation": -0.8520612465058478,
+          "reversal_rank_correlation": 0.17166920866840052,
+          "amplitude_rank_correlation": -0.9999999999999999,
+          "entry_blocked_target_weight": 0.0019005039667184045,
+          "exit_blocked_target_weight": 0.008064786907435973,
+          "top_log_size_minus_universe": -0.2220951022747479
+        }
+      },
+      "ideal": {
+        "rank_ic": {
+          "periods": 22,
+          "observed_periods": 9,
+          "missing_periods": 13,
+          "mean": 0.009416595204009804,
+          "mean_ci": null
+        },
+        "long_excess": {
+          "periods": 22,
+          "observed_periods": 9,
+          "missing_periods": 13,
+          "mean": -0.009713480748616032,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "diagnostic_periods": 22,
+        "diagnostics": {
+          "size_rank_correlation": -0.00020883332837198787,
+          "volatility_rank_correlation": -0.3061678226733411,
+          "reversal_rank_correlation": 0.19760323044311495,
+          "amplitude_rank_correlation": -0.286293094140748,
+          "entry_blocked_target_weight": 0.00046860356138706655,
+          "exit_blocked_target_weight": 0.0070592677899516615,
+          "top_log_size_minus_universe": 0.04531551347394502
+        }
+      },
+      "ideal_size_industry": {
+        "rank_ic": {
+          "periods": 22,
+          "observed_periods": 9,
+          "missing_periods": 13,
+          "mean": 0.026096658685443173,
+          "mean_ci": null
+        },
+        "long_excess": {
+          "periods": 22,
+          "observed_periods": 9,
+          "missing_periods": 13,
+          "mean": -0.0017714912447937157,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "diagnostic_periods": 22,
+        "diagnostics": {
+          "size_rank_correlation": -0.009744011572608074,
+          "volatility_rank_correlation": -0.26675308054581753,
+          "reversal_rank_correlation": 0.15361891377660603,
+          "amplitude_rank_correlation": -0.24336569170225705,
+          "entry_blocked_target_weight": 0.0009450663020007505,
+          "exit_blocked_target_weight": 0.007546117635204081,
+          "top_log_size_minus_universe": 0.03136976520117394
+        }
+      },
+      "ideal_controls": {
+        "rank_ic": {
+          "periods": 22,
+          "observed_periods": 9,
+          "missing_periods": 13,
+          "mean": 0.00021018313805967477,
+          "mean_ci": null
+        },
+        "long_excess": {
+          "periods": 22,
+          "observed_periods": 9,
+          "missing_periods": 13,
+          "mean": -0.004306411242740218,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "diagnostic_periods": 22,
+        "diagnostics": {
+          "size_rank_correlation": -0.00787183012173859,
+          "volatility_rank_correlation": -0.02145698344443759,
+          "reversal_rank_correlation": 0.023364964860532897,
+          "amplitude_rank_correlation": -0.01856803862735211,
+          "entry_blocked_target_weight": 0.001413669863387817,
+          "exit_blocked_target_weight": 0.006115286858865441,
+          "top_log_size_minus_universe": 0.04756884415377998
+        }
+      }
+    }
+  },
+  "inference": {
+    "development": {
+      "bands": [
+        null,
+        null,
+        null
+      ],
+      "covered_columns": [],
+      "excluded_columns": [
+        0,
+        1,
+        2
+      ],
+      "critical_value": null,
+      "family_size": 0
+    },
+    "historical_evaluation": {
+      "bands": [
+        null,
+        null,
+        null
+      ],
+      "covered_columns": [],
+      "excluded_columns": [
+        0,
+        1,
+        2
+      ],
+      "critical_value": null,
+      "family_size": 0
+    },
+    "post_publication": {
+      "bands": [
+        null,
+        null,
+        null
+      ],
+      "covered_columns": [],
+      "excluded_columns": [
+        0,
+        1,
+        2
+      ],
+      "critical_value": null,
+      "family_size": 0
+    },
+    "all": {
+      "bands": [
+        null,
+        null,
+        null
+      ],
+      "covered_columns": [],
+      "excluded_columns": [
+        0,
+        1,
+        2
+      ],
+      "critical_value": null,
+      "family_size": 0
+    }
+  },
+  "signal_sha256": "e7eaf26ea450b1d5975c3867be03792cdd1a949c181f5de49c46731007052a36",
+  "supersedes_calendar_protocol_v2_report": "run-20261207T151111Z-fef4d59d",
+  "prior_external_source_hashes_match": true,
+  "study_elapsed_seconds": 18.523,
+  "replay": {
+    "status": "matched",
+    "kind": "china_amplitude_replay",
+    "signal_sha256": "e7eaf26ea450b1d5975c3867be03792cdd1a949c181f5de49c46731007052a36",
+    "months": 146,
+    "raw_data_copied_bytes": 0,
+    "network_calls": 0,
+    "scope": "Same-engine full reexecution with source hashes; independent formula tests are separate.",
+    "elapsed_seconds": 20.109
+  },
+  "old_immutable_files": 377,
+  "changed_old_files": [],
+  "research_store_bytes": 30569019,
+  "raw_data_copied_bytes": 0,
+  "llm_calls": 0,
+  "validation": {
+    "unit_tests": "china-tests-0.30.0.json",
+    "installed_distribution": "china-distribution-0.30.0.json"
+  },
+  "limitations": [
+    "User-supplied historical snapshots; original data vendor, historical revisions and constituent completeness not independently certified.",
+    "Twenty complete valid sessions required; original report allows at least ten effective sessions. No window or tail-parameter optimization.",
+    "CSI subset and next-open implementation differ from the original full-A-share backtest.",
+    "Monthly forward-price portfolios assume executable marks. Actual blocked trading weight is disclosed; fees are sensitivity proxies, not certified net PnL.",
+    "Long-short spread is a factor diagnostic; no A-share short availability, borrow, taxes or capacity certification.",
+    "Missing common-universe endpoints invalidate the entire month; no stock is removed based on future return availability.",
+    "Observed-month averages condition on endpoint availability and cannot establish full-period or executable returns.",
+    "The source calendars are cross-checked against each other, not independently certified against exchange records.",
+    "Post-publication labels refer to calendar dates, not an untouched research holdout. Other local projects have reused this market history.",
+    "Control residuals test incremental association; they are not proof of causal return sources or neutral realized portfolio exposures."
+  ],
+  "library_view": {
+    "entry_count": 245,
+    "evidence_count": 556,
+    "namespace_counts": {
+      "catalog": 35,
+      "cn.csi500.amplitude": 4,
+      "external_lead": 9,
+      "industry.beta_book": 12,
+      "industry.calendar_book": 13,
+      "industry49.calendar_book": 13,
+      "industry49.path_book": 8,
+      "industry49.seasonality": 8,
+      "published_factor.mixture": 10,
+      "published_factor.overlay": 36,
+      "published_momentum.crash_overlay": 12,
+      "published_momentum.hedge_controls": 12,
+      "published_momentum.monthly_risk": 11,
+      "published_momentum.size_conditioned": 6,
+      "published_momentum.size_market_hedge": 9,
+      "research_portfolio.signal": 17,
+      "synthetic.signal": 30
+    },
+    "html": "library.html",
+    "storage_bytes": 30569019
+  },
+  "store_health": {
+    "status": "healthy",
+    "issue_count": 0
+  }
+}

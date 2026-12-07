@@ -68,6 +68,7 @@ def _metrics(values):
 def build_library(store, cards, *, reader=None):
     """Scan one bounded report at a time; omit full paths, prices, weights and curves."""
     current_cards = validate_catalog(cards)
+    source_catalog={source['id']:source for source in cards['sources']}
     reader = reader or _read_json
     store.usage_bytes()  # Reject symlinks before looking at managed records.
     from .evidence import EvidenceGate
@@ -303,6 +304,18 @@ def build_library(store, cards, *, reader=None):
                     definition_sha256=version,metrics=_metrics(detail['metrics']),sharpe_difference=band,
                     interval_scope='joint_ten_contrast_studentized_b12_l6' if band else None,
                     cost_basis='monthly_funded_drift_aware_industry_proxy_no_constituent_costs')
+        elif kind == 'china_amplitude_study':
+            source_catalog[record['source']['id']]=record['source']
+            synthetic=record.get('data_kind')=='synthetic' or record.get('data_identity',{}).get('research_domain')=='synthetic'
+            for name,spec in record['candidate_definitions'].items():
+                target=entry(('synthetic.' if synthetic else '')+'cn.'+record['universe']+'.amplitude',name)
+                version=definition(target,spec)
+                for phase in ('development','historical_evaluation','post_publication'):
+                    s=record['summary'][phase][name]
+                    add(target,run_id,phase,'synthetic_only' if synthetic else 'historical_proxy_unconfirmed',definition_sha256=version,
+                        metrics={'periods':s['rank_ic']['periods'],'rank_ic_mean':s['rank_ic']['mean']},
+                        long_excess_mean=s['long_excess']['mean'],missing_months=s['rank_ic']['missing_periods'],
+                        execution_scope='theoretical_prices_unfilled_trading_restrictions',is_new_market_validation=False)
         elif kind == 'study_inference_sensitivity_audit':
             inference_applications.append({'run_id': run_id, 'source_run_id': record['source_run_id'],
                 'source_reference': record['source_reference'], 'primary_comparison': record['protocol']['primary_comparison'],
@@ -375,7 +388,7 @@ def build_library(store, cards, *, reader=None):
     return {'kind': 'factor_evidence_library', 'entries': ordered, 'runs': runs, 'unresolved_plans': unresolved,
             'quarantined_reports': quarantined, 'evidence_admission': gate.summary(),
             'failed_attempts': failed_attempts, 'inference_checks': inference_checks, 'inference_applications': inference_applications,
-            'source_catalog': cards['sources'], 'entry_count': len(ordered), 'evidence_count': evidence_count,
+            'source_catalog': list(source_catalog.values()), 'entry_count': len(ordered), 'evidence_count': evidence_count,
             'namespace_counts': dict(sorted(Counter(item['namespace'] for item in ordered).items())),
             'outcome_counts': dict(sorted(Counter(e['outcome'] for item in ordered for e in item['evidence']).items())),
             'read_stats': {'files': read_files, 'bytes': read_bytes, 'maximum_record_bytes': 2 * 1024**2,

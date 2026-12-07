@@ -1,8 +1,8 @@
 # digAlpha — research-report-mining
 
-美国公开研究驱动的单机因子研究系统：**研究来源 → 明确公式 → 复现或代理实现 → 暴露与成本诊断 → 改良实验 → 独立复核 → 保留全部结果**。
+公开研究驱动的单机因子研究系统，包含美国公开组合研究和中国本地行情实验：**研究来源 → 明确公式 → 复现或代理实现 → 暴露与成本诊断 → 改良实验 → 复核 → 保留全部结果**。
 
-当前版本 **0.29.0**。传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
+当前版本 **0.30.0**。传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
 
 ## 从空目录运行
 
@@ -35,8 +35,21 @@ python -B -m digalpha --store .digalpha-demo storage
 - 不可变研报审阅、缺数据待办、来源及公式证据、冻结的离线实验计划；执行时复核审阅、代码和输入版本。
 - 不可变计划／任务事件、进程崩溃恢复、协作式取消、未提交结果隔离、有界备份和验证恢复。
 - 完整数值回放及摘要缓存；缓存命中仍核验内容与工作流提交记录。
+- 中国理想振幅实验：原地读取已有 Qlib ZIP、按列读取市值／行业／交易限制，固定四组比较，缺失月份保留，原始数据不复制。
 
 公式、数据、统计边界见 [数据契约](docs/data_contract.md)；日常命令、取消、恢复与归档见 [运行手册](docs/operations.md)。
+
+## 使用已有中国数据
+
+```powershell
+python -B -m digalpha china-data-audit --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
+python -B -m digalpha china-amplitude-study --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
+python -B -m digalpha china-amplitude-replay .digalpha\run-REPLACE.json --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
+```
+
+路径是示例，需替换为已有数据。三个命令均离线，不解压行情、不调用 LLM。默认使用记录在数据中的历史中证 500 成分；仅保存输入哈希、固定协议、月度统计和小型报告。它是独立 CLI 实验，尚未加入注册工作流或中国研报自动订阅。
+
+第一轮真实中国实验暴露了日历与价格端点缺失：对齐日历后，146 个计划月份中仅 15 个具备整个比较股票池的完整收益，不能据此确认完整区间的收益或显著性。输入契约、公式、四组改良、实际观察和复核范围见[中国研报实验](docs/china_research.md)。
 
 ## 如何收集和分析研报
 
