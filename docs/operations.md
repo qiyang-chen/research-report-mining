@@ -104,6 +104,8 @@ python -B -m digalpha --store .digalpha-restored library --view
 
 ## 交付验收
 
+研报的采集新鲜度通过 `research-status` 查询，默认成功检查超过 75 分钟或缺少预期来源时返回 2；任务是否启用仍须查询 Windows 计划任务。正式审阅、缺数据待办及绑定离线工作流的步骤见[研报审阅与离线实验计划](research_reviews.md)。
+
 ```powershell
 python -B tools/check_distribution.py --unit-tests
 python -B tools/check_distribution.py

@@ -136,7 +136,19 @@ def parser():
     inbox.add_argument('--limit',type=int,default=40)
     inbox.add_argument('--priority-only',action='store_true')
     inbox.add_argument('--report',action='store_true',help='Explicitly save a bounded JSON/HTML inbox view')
-    commands.add_parser('research-status',help='Read RSS collection quota and latest bounded poll status offline')
+    status=commands.add_parser('research-status',help='Check RSS collection quota and success freshness offline')
+    status.add_argument('--feeds',default='nber_ap,nber_cf,fed_feds')
+    status.add_argument('--max-age-minutes',type=int,default=75)
+    review=commands.add_parser('research-review-template',help='Create a manual source review draft offline; stdout only')
+    review.add_argument('--source-type',choices=['feed','catalog'],required=True)
+    review.add_argument('--source',required=True)
+    review.add_argument('--operation',help='Optional registered offline research operation; never inferred from prose')
+    review.add_argument('--input-file',help='Existing neighboring report for an offline operation')
+    submit=commands.add_parser('research-review-submit',help='Append an immutable bounded review; never runs an experiment')
+    submit.add_argument('draft',type=Path)
+    commands.add_parser('research-reviews',help='List latest reviews, missing data and executable-plan readiness offline')
+    plan=commands.add_parser('research-review-plan',help='Validate a frozen review and emit its offline workflow TOML')
+    plan.add_argument('review_file')
     demo = commands.add_parser("demo", help="Offline in-memory synthetic engineering check")
     demo.add_argument("--days", type=int, default=1008)
     demo.add_argument("--assets", type=int, default=40)
@@ -317,9 +329,26 @@ def main(argv=None):
             print(json.dumps({'feeds':FEEDS,'automatic_scheduling_enabled':None,'scheduling_owner':'External Windows Task Scheduler'},ensure_ascii=False,indent=2)); return 0
         if args.command=='research-status':
             from .research_polling import polling_status
-            record=polling_status(args.store)
+            record=polling_status(args.store,selected=args.feeds.split(','),max_age_minutes=args.max_age_minutes)
             print(json.dumps(record,ensure_ascii=False,indent=2))
-            return 3 if record['status']=='blocked_capacity' else 2 if record['status']=='needs_attention' else 0
+            return 3 if record['status']=='blocked_capacity' else 2 if record['status'] in {'needs_attention','stale','incomplete'} else 0
+        if args.command in {'research-review-template','research-review-submit','research-reviews','research-review-plan'}:
+            from .research_reviews import review_template,submit_review,review_index,check_review_plan,workflow_toml,LIMIT
+            from .integrity import read_bounded_json
+            from types import SimpleNamespace
+            from .storage_audit import _reject_link
+            _reject_link(args.store)
+            if not args.store.is_dir(): raise ValueError('Review commands require an existing ordinary research directory.')
+            reader=SimpleNamespace(root=args.store.resolve())
+            if args.command=='research-review-template':
+                record=review_template(reader,args.source_type,args.source,operation=args.operation,input_file=args.input_file)
+            elif args.command=='research-review-submit':
+                draft,_=read_bounded_json(args.draft,maximum=LIMIT)
+                record=submit_review(BoundedStore(args.store),draft)
+            elif args.command=='research-review-plan':
+                print(workflow_toml(check_review_plan(reader,args.review_file)),end=''); return 0
+            else: record=review_index(reader)
+            print(json.dumps(record,ensure_ascii=False,indent=2)); return 0
         if args.command in {'research-poll','research-inbox'}:
             from .research_feeds import FEEDS
             from .research_inbox import poll_feed,research_inbox

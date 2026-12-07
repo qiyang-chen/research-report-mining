@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "engine_version": "0.29.0",
+  "observed_utc": "2026-12-07T14:36:28.208880+00:00",
+  "implementation_sha256": "ff5f982a430388eac7f2cc9676855918da426a5e4da4a641c4334cceda1311bb",
+  "scope": "Offline existing-store triage and readiness smoke, not new market validation or full release acceptance",
+  "network_calls": 0,
+  "llm_calls": 0,
+  "unit_test_validation": {
+    "tests": 446,
+    "status": "passed",
+    "duration_seconds": 132.743,
+    "network_denied": true
+  },
+  "installed_package_validation": {
+    "status": "passed",
+    "version": "0.29.0",
+    "wheel_bytes": 320482,
+    "review_bound_workflow_steps": 2,
+    "review_snapshot_roundtrip": true,
+    "idempotent_resume": true,
+    "network_attempts": 0,
+    "temporary_artifacts_cleaned": true
+  },
+  "review": {
+    "status": "saved",
+    "file": "review-23585fa6d40fd137700327faf7c7c2a6811c13d0e82cbb6da1f521685513a8ba.json",
+    "new_files": 1,
+    "execution_planned": false
+  },
+  "missing_data_execution_rejected": "Review is not executable: evidence, data or implementation is pending.",
+  "duplicate_submit_new_files": 0,
+  "prior_immutable_files_checked": 364,
+  "prior_immutable_files_unchanged": true,
+  "new_store_files": [
+    "review-23585fa6d40fd137700327faf7c7c2a6811c13d0e82cbb6da1f521685513a8ba.json"
+  ],
+  "store_bytes_before": 28697668,
+  "store_bytes_after": 28699301,
+  "added_store_bytes": 1633,
+  "collection": {
+    "used_bytes": 160379,
+    "limit_bytes": 2097152,
+    "remaining_bytes": 1936773,
+    "files": 10
+  },
+  "health": "healthy",
+  "poll_status": "ready",
+  "poll_source_status": {
+    "nber_ap": "fresh",
+    "nber_cf": "fresh",
+    "fed_feds": "fresh"
+  },
+  "raw_file_candidate_bytes": 0,
+  "limitations": [
+    "This review is explicitly deferred, not a claim of reading or reproducing the original method.",
+    "Synthetic automated tests separately exercise approved review execution; they are not market evidence.",
+    "No new market data downloaded; prior historical experiments retained."
+  ]
+}

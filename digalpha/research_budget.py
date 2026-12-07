@@ -23,7 +23,7 @@ def collection_usage(root):
     for path in root.iterdir():
         _reject_link(path)
         if not path.is_file(): continue
-        if path.name==STATE_NAME or path.name.startswith(('feed-','run-feed-','.pending-')):
+        if path.name==STATE_NAME or path.name.startswith(('feed-','run-feed-','review-','.pending-')):
             selected.add(path)
         elif path.name.startswith('run-') and path.suffix=='.html' and not path.with_suffix('.json').is_file():
             selected.add(path)  # Unclassified partial reports consume quota conservatively.

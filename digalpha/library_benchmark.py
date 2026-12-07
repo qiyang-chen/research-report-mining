@@ -18,7 +18,7 @@ def library_digest(record):
 
 def _research_manifest(store):
     store.usage_bytes()
-    paths = sorted(set(store.root.glob('run-*.*')) | set(store.root.glob('plan-*.json')) | set(store.root.glob('feed-*.json')))
+    paths = sorted(set(store.root.glob('run-*.*')) | set(store.root.glob('plan-*.json')) | set(store.root.glob('feed-*.json')) | set(store.root.glob('review-*.json')))
     manifest = {}
     for path in paths:
         if not path.is_file() or path.stat().st_size > 2 * 1024**2:

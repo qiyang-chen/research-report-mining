@@ -13,6 +13,7 @@ def inspect_store(root, max_bytes=32*1024**2):
     issues, bytes_used, files_checked, reports_checked = [], 0, 0, 0
     locks = {}
     report_admissions = []
+    review_bindings=[]
     for path in sorted(root.rglob('*')):
         if path.is_symlink():
             issues.append({'file': str(path.relative_to(root)), 'issue': 'symlink'}); continue
@@ -60,6 +61,9 @@ def inspect_store(root, max_bytes=32*1024**2):
                         report_admissions.append((path, {k:record[k] for k in ('workflow_context','artifact_publication') if k in record}))
                 if path.name.startswith('plan-') and record.get('plan_id') != path.stem:
                     raise ValueError('Plan identity mismatch.')
+                if path.name.startswith('workflow-') and record.get('event')=='planned':
+                    config=record.get('payload',{}).get('config',{})
+                    if 'research_review' in config: review_bindings.append(config)
             except (ValueError, OSError) as exc:
                 issues.append({'file': path.name, 'issue': 'invalid_json_artifact', 'detail': str(exc)[:240]})
     if bytes_used > max_bytes:
@@ -84,6 +88,17 @@ def inspect_store(root, max_bytes=32*1024**2):
                               'unique_papers':len({key for state in states.values() for key in state['entries']})}
         except (ValueError,OSError,TypeError,KeyError) as exc:
             issues.append({'issue':'research_feed_history_invalid','detail':str(exc)[:240]})
+    review_integrity=None
+    try:
+        from .research_reviews import review_history
+        records,heads=review_history(SimpleNamespace(root=root))
+        for config in review_bindings:
+            record=records.get(config['research_review'])
+            if record is None or record['plan'] is None or record['plan']['configuration']!={k:v for k,v in config.items() if k!='research_review'}:
+                raise ValueError('Workflow review binding is missing or inconsistent.')
+        review_integrity={'records':len(records),'reviewed_sources':len(heads)}
+    except (ValueError,OSError,TypeError,KeyError) as exc:
+        issues.append({'issue':'research_review_history_invalid','detail':str(exc)[:240]})
     collection=None
     try:
         from .research_budget import collection_usage
@@ -97,6 +112,7 @@ def inspect_store(root, max_bytes=32*1024**2):
         'files_checked': files_checked, 'reports_checked': reports_checked, 'storage_bytes': bytes_used,
         'storage_limit_bytes': max_bytes, 'issues': issues, 'network_calls': 0, 'mutations': 0,
         'kernel_locks': locks, 'workflow_integrity': workflow_integrity, 'research_feed_integrity':feed_integrity,'research_collection':collection,
+        'research_review_integrity':review_integrity,
         'limitations': ['Structure and local workflow receipts only; numerical replay and source authenticity are separate checks.',
                        'Lock probes describe that instant only; inspect a quiescent store for a stable inventory.',
                        'A lock or incomplete artifact does not prove the owning process is stopped. No automatic cleanup occurs.']}

@@ -27,6 +27,7 @@ def _limit(name):
     validate_artifact_name(name)
     if re.fullmatch(r'feed-\d{8}T\d{6}Z-[0-9a-f]{8}\.json',name): return 256*1024
     if name=='research-poll-state.json': return 8192
+    if re.fullmatch(r'review-[0-9a-f]{64}\.json',name): return 32*1024
     if name.startswith('run-') and name.endswith(('.json','.html')): return 2*1024**2
     if re.fullmatch(r'plan-[0-9a-f]{16}\.json',name): return 128*1024
     if re.fullmatch(r'workflow-[0-9a-f]{16}-\d{4}\.json',name): return 64*1024

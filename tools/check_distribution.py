@@ -219,7 +219,6 @@ print(json.dumps({'version':digalpha.__version__, 'metadata_version':distributio
         # Exercise the installed package as a complete offline application.
         # Research writes are confined to this disposable working directory.
         config=work/'workflow.toml'
-        config.write_text((root/'examples/workflows/synthetic-seasonality.toml').read_text(encoding='utf-8'),encoding='utf-8')
         environment=offline_environment(guard,target,readonly=False)
         store=work/'research'
         def cli(*args):
@@ -232,6 +231,22 @@ print(json.dumps({'version':digalpha.__version__, 'metadata_version':distributio
         collection_status=cli('--store',empty_store,'research-status')
         if collection_status['collection']['limit_bytes']!=2*1024**2 or collection_status['collection']['used_bytes']!=0 or empty_store.exists():
             raise ValueError('Collection status query created or misreported an absent store.')
+        store.mkdir()
+        draft=cli('--store',store,'research-review-template','--source-type','catalog',
+                  '--source','us_calendar_seasonality','--operation','synthetic_seasonality')
+        if _manifest(store): raise ValueError('Installed review template mutated the research store.')
+        for key in draft['decision']:
+            if key not in {'status','data_status'}: draft['decision'][key]='Installation engineering fixture; not an original-paper approval.'
+        draft['decision'].update(status='reviewed',data_status='synthetic',evidence_url='https://example.org/install-test')
+        draft_path=work/'review-draft.json'; draft_path.write_text(json.dumps(draft),encoding='utf-8')
+        review=cli('--store',store,'research-review-submit',draft_path)
+        before_plan=_manifest(store)
+        if cli('--store',store,'research-review-submit',draft_path)['new_files']!=0:
+            raise ValueError('Installed repeated review submission appended another record.')
+        config.write_text(_run(['-m','digalpha','--store',str(store),'research-review-plan',review['file']],cwd=work,env=environment),encoding='utf-8')
+        index=cli('--store',store,'research-reviews')
+        if _manifest(store)!=before_plan or index['entries'][0]['execution_status']!='ready':
+            raise ValueError('Installed review planning mutated storage or failed readiness.')
         workflow=cli('--store',store,'workflow',config)
         prior=_manifest(store)
         resumed=cli('--store',store,'workflow',config,'--resume',workflow['job_id'])
@@ -250,18 +265,22 @@ print(json.dumps({'version':digalpha.__version__, 'metadata_version':distributio
             raise ValueError('Installed snapshot restoration failed health verification.')
         if cli('--store',restored,'workflow-status',workflow['job_id'])['status']!='completed':
             raise ValueError('Installed restored workflow receipt is not valid.')
+        if cli('--store',restored,'research-reviews')!=index:
+            raise ValueError('Installed snapshot did not preserve reviewed protocol readiness.')
         if _manifest(target)!=baseline:
             raise ValueError('Research commands changed the installed package.')
         result = {'status':'passed', 'project':expected, **wheel_info, **imported,
                   'python':platform.python_version(), 'platform':platform.system(),
                   'build_tools':{name:importlib.metadata.version(name) for name in ('pip','setuptools','wheel')},
                   'commands_verified':['python -m digalpha --help','python -m digalpha catalog',
-                                       'python -m digalpha research-feeds','python -m digalpha research-inbox'],
+                                       'python -m digalpha research-feeds','python -m digalpha research-inbox',
+                                       'research-review-template','research-review-submit','research-review-plan','research-reviews'],
                   'installed_workflow_steps':len(workflow['completed_steps']),
                   'installed_operations':sorted(operations),
                   'installed_resume_unchanged':True,'installed_snapshot_roundtrip':True,
                   'installed_storage_query_readonly':True,
                   'installed_collection_status_readonly':True,
+                  'installed_review_workflow_bound':True,'installed_review_snapshot_roundtrip':True,
                   'catalog_cards':len(installed_catalog['factors']),
                   'network_attempts':0, 'import_cli_write_attempts':0,
                   'checkout_used_for_import':False, 'dependencies_downloaded':False,

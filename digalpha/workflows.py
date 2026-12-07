@@ -90,7 +90,7 @@ def _bytes(path, maximum):
 
 
 def _normalized(raw):
-    if not isinstance(raw, dict) or set(raw)-{'schema_version','name','allow_network','steps'}:
+    if not isinstance(raw, dict) or set(raw)-{'schema_version','name','allow_network','steps','research_review'}:
         raise ValueError('Unknown workflow configuration field.')
     if type(raw.get('schema_version')) is not int or raw['schema_version'] != 1:
         raise ValueError('Workflow schema_version must be integer 1.')
@@ -151,7 +151,14 @@ def _normalized(raw):
             elif descriptor['network'] and not network:
                 raise ValueError('seasonality_study requires explicit allow_network=true.')
         result.append(step); seen.add(identifier)
-    return {'schema_version':1, 'name':name, 'allow_network':network, 'steps':result}
+    config={'schema_version':1, 'name':name, 'allow_network':network, 'steps':result}
+    if 'research_review' in raw:
+        from .research_reviews import NAME
+        review=raw['research_review']
+        if not isinstance(review,str) or not NAME.fullmatch(review) or network:
+            raise ValueError('Reviewed workflows require a plain review filename and allow_network=false.')
+        config['research_review']=review
+    return config
 
 
 def validate_workflow(path):
@@ -512,6 +519,8 @@ def run_workflow(store,config_path,resume=None):
     from .network import network_policy
     from .workflow_control import check_cancellation, WorkflowCancelled
     config=validate_workflow(config_path)
+    from .research_reviews import check_workflow_review
+    check_workflow_review(store,config)
     job_id=_job_id(resume) if resume is not None else uuid4().hex[:16]
     code=implementation_digest(); runtime=_runtime(); catalog=_catalog_hash(); contracts=_contracts(config)
     if code!=_LOADED_IMPLEMENTATION:
@@ -551,6 +560,7 @@ def run_workflow(store,config_path,resume=None):
             input_filename=None; refs=[]; started=False
             try:
                 check_cancellation(store,job_id)
+                check_workflow_review(store,config)
                 if implementation_digest()!=code:
                     raise ValueError('Implementation changed during workflow execution.')
                 if 'input_file' in step:
@@ -576,6 +586,7 @@ def run_workflow(store,config_path,resume=None):
                     _check_references(store,refs)
                 if implementation_digest()!=code:
                     raise ValueError('Implementation changed before workflow output commit.')
+                check_workflow_review(store,config)
                 if artifacts[1]['file']!=Path(artifacts[0]['file']).with_suffix('.html').name:
                     raise ValueError('Workflow output JSON and HTML identity mismatch.')
                 output_record = _json(_bytes(store.root/artifacts[0]['file'], MAX_REPORT))

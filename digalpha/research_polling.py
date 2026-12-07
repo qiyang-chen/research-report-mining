@@ -77,16 +77,44 @@ def poll_sources(store,selected):
             'status_history':'Latest state and bounded failure counters only; no per-poll log or HTML.'}
 
 
-def polling_status(root):
+def polling_status(root, *, selected=None, max_age_minutes=75, now=None):
     from .storage_audit import inspect_storage
+    selected=list(FEEDS) if selected is None else selected
+    if (not isinstance(selected,list) or not selected or any(not isinstance(k,str) or k not in FEEDS for k in selected)
+            or len(set(selected))!=len(selected)):
+        raise ValueError('Select unique registered research feed IDs.')
+    if type(max_age_minutes) is not int or not 1<=max_age_minutes<=10080:
+        raise ValueError('Freshness threshold must be 1..10080 whole minutes.')
+    now=datetime.now(timezone.utc) if now is None else now
+    if not isinstance(now,datetime) or now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError('Freshness checks require an aware current time.')
+    now=now.astimezone(timezone.utc)
     storage=inspect_storage(root); usage=collection_usage(root); state=read_poll_state(root)
     blocked=usage['remaining_bytes']<=RESERVE or storage['remaining_bytes']<=RESERVE
-    failed=any(entry['last_status'] in {'failed','blocked_capacity'} for entry in state['feeds'].values())
-    return {'kind':'research_collection_status','status':'blocked_capacity' if blocked else 'needs_attention' if failed else
-            'ready' if state['updated_utc'] else 'not_checked','collection':usage,
+    def age(value):
+        return None if value is None else (now-datetime.fromisoformat(value.replace('Z','+00:00'))).total_seconds()
+    freshness={}
+    for key in selected:
+        entry=state['feeds'].get(key)
+        checked=age(entry['last_check_utc']) if entry else None
+        success=age(entry['last_success_utc']) if entry else None
+        clock_error=any(v is not None and v < -300 for v in (checked,success))
+        failed=entry and entry['last_status'] in {'failed','blocked_capacity'}
+        status=('never_checked' if entry is None else 'clock_error' if clock_error else 'failed' if failed else
+                'never_succeeded' if success is None else 'stale' if success>max_age_minutes*60 else 'fresh')
+        freshness[key]={'status':status,'last_check_age_seconds':checked,'last_success_age_seconds':success}
+    states={v['status'] for v in freshness.values()}
+    updated_age=age(state['updated_utc'])
+    status=('blocked_capacity' if blocked else 'needs_attention' if states & {'clock_error','failed'} or
+            (updated_age is not None and updated_age < -300) else 'not_checked' if not state['updated_utc'] else
+            'stale' if 'stale' in states else 'incomplete' if states & {'never_checked','never_succeeded'} else 'ready')
+    return {'kind':'research_collection_status','status':status,'collection':usage,
+            'evaluated_utc':now.isoformat(),'max_age_minutes':max_age_minutes,'future_clock_tolerance_seconds':300,
+            'expected_feeds':selected,'freshness':freshness,
             'status_reserve_bytes':RESERVE,'store_used_bytes':storage['used_bytes'],
             'store_limit_bytes':storage['limit_bytes'],'poll_state':state,
             'automatic_scheduling_enabled':None,'network_calls':0,'mutations':0,
             'notes':['Latest status is not an immutable history of every poll.',
+                     'Freshness measures successful feed checks, not the publication of new papers.',
                      'Check Windows Task Scheduler separately for enablement, next run and process exit code.',
                      'A full store may prevent status persistence; process exit code remains nonzero.']}
