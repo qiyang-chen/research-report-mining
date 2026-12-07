@@ -205,8 +205,11 @@ class ChinaInputs:
     execution: dict | None = None
 
 
-def load_china_inputs(qlib_zip,context_root,universe='csi500',*,include_execution=False):
+def load_china_inputs(qlib_zip,context_root,universe='csi500',*,include_execution=False,diagnostic_only=False):
     path=_ordinary(qlib_zip,512*1024**2); before=path.stat()
+    from .china_price_integrity import audit_china_prices,require_price_integrity
+    price_integrity=audit_china_prices(path,context_root,universe)
+    if not diagnostic_only: require_price_integrity(price_integrity)
     with zipfile.ZipFile(path) as archive:
         source_calendar,intervals=_metadata(archive,universe)
         calendar,calendar_audit=_aligned_calendar(source_calendar,context_root); schedule=monthly_schedule(calendar,intervals)
@@ -231,7 +234,8 @@ def load_china_inputs(qlib_zip,context_root,universe='csi500',*,include_executio
                 for field in FIELDS:
                     source_values,size=_series(archive,symbol,field,len(source_calendar)); bytes_read+=size
                     data[field]=np.full(len(calendar),np.nan); data[field][positions]=source_values
-                    if bytes_read>256*1024**2: raise ValueError('Source feature scan exceeds 256 MiB uncompressed.')
+                    if bytes_read+price_integrity['feature_bytes_read']>256*1024**2:
+                        raise ValueError('Source feature and integrity scans exceed 256 MiB uncompressed.')
             except KeyError:
                 missing_features.append(symbol); continue
             if execution is not None:
@@ -286,11 +290,13 @@ def load_china_inputs(qlib_zip,context_root,universe='csi500',*,include_executio
     contexts['industry']=np.floor(contexts['industry']/10000)
     digest=file_digest(path); after=path.stat()
     if (before.st_size,before.st_mtime_ns)!=(after.st_size,after.st_mtime_ns): raise ValueError('Source archive changed while reading.')
+    if digest!=price_integrity['archive']['sha256']: raise ValueError('Archive changed since price integrity validation.')
     membership_end=max(b for periods in intervals.values() for _,b in periods)
     identity={'provider':'user_supplied_qlib_zip_and_wide_csv','research_domain':'cn_equity',
               'source_scope':'cn_'+universe+'_ideal_amplitude_v1','archive':{'file':path.name,'bytes':before.st_size,'sha256':digest},
-              'context_references':references,'feature_bytes_read':bytes_read,'raw_data_retained':False,'download_bytes':0}
-    audit={'calendar_first':str(calendar[0].date()),'calendar_last':str(calendar[-1].date()),
+              'context_references':references,'feature_bytes_read':bytes_read,
+              'total_feature_bytes_read':bytes_read+price_integrity['feature_bytes_read'],'raw_data_retained':False,'download_bytes':0}
+    audit={'price_integrity':price_integrity,'calendar_first':str(calendar[0].date()),'calendar_last':str(calendar[-1].date()),
            'membership_last':str(membership_end.date()),'historical_symbols':len(symbols),'monthly_intervals':len(schedule),
            'missing_feature_symbols':missing_features,'membership_counts':eligible.sum(axis=1).tolist(),
            'complete_window_members':(eligible&(valid_count==20)).sum(axis=1).tolist(),

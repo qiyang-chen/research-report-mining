@@ -135,7 +135,8 @@ class ChinaSourceTests(unittest.TestCase):
             z.writestr('instruments/csi500.txt','\n'.join(s+'\t2019-01-01\t2020-08-15' for s in symbols))
             for j,s in enumerate(symbols):
                 close=10+np.arange(len(dates))*.01+j
-                for field,values in {'close':close,'open':close*1.001,'high':close*1.02,'low':close*.98,'volume':close*1000}.items():
+                for field,values in {'close':close,'open':close*1.001,'high':close*1.02,'low':close*.98,'volume':close*1000,
+                                     'factor':np.ones(len(close)), 'change':np.r_[np.nan,close[1:]/close[:-1]-1]}.items():
                     z.writestr('features/'+s.lower()+'/'+field+'.day.bin',np.r_[0,values].astype('<f4').tobytes())
         context=self.root/'context'
         for relative,value in [('vars/Base/S_RESTRICT.csv',0),('vars/Base/SW_IND_CODE.csv',10001),('vars/DailyDerived/S_DQ_MV.csv',1e6)]:

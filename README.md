@@ -2,7 +2,9 @@
 
 公开研究驱动的单机因子研究系统，包含美国公开组合研究和中国本地行情实验：**研究来源 → 明确公式 → 复现或代理实现 → 暴露与成本诊断 → 改良实验 → 复核 → 保留全部结果**。
 
-当前版本 **0.31.0**。传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
+当前版本 **0.32.0**。传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
+
+**中国数据检查更新：已有 Qlib 文件在 2020-09-28 出现集中价格归一化断点，0.30／0.31 的中国结果暂停用于收益与 IC 比较。** 新版先检查价格口径，未通过便停止实验；原报告保留，因子库显示阻塞原因。详见[价格完整性检查](docs/china_price_integrity.md)。此前的回放一致只证明计算可复现，不能证明价格口径正确。
 
 ## 从空目录运行
 
@@ -44,11 +46,12 @@ python -B -m digalpha --store .digalpha-demo storage
 
 ```powershell
 python -B -m digalpha china-data-audit --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
+python -B -m digalpha china-price-audit --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest --report
 python -B -m digalpha china-amplitude-study --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
 python -B -m digalpha china-amplitude-replay .digalpha\run-REPLACE.json --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
 ```
 
-路径是示例，需替换为已有数据。三个命令均离线，不解压行情、不调用 LLM。默认使用记录在数据中的历史中证 500 成分；仅保存输入哈希、固定协议、月度统计和小型报告。它是独立 CLI 实验，尚未加入注册工作流或中国研报自动订阅。
+路径是示例，需替换为已有数据。这些命令均离线，不解压行情、不调用 LLM。价格审计未通过时返回退出码 2；`--report` 仍保存诊断。默认使用记录在数据中的历史中证 500 成分；仅保存输入哈希、固定协议、月度统计和小型报告。它是独立 CLI 实验，尚未加入注册工作流或中国研报自动订阅。
 
 第一轮真实中国实验暴露了日历与价格端点缺失：对齐日历后，146 个计划月份中仅 15 个具备整个比较股票池的完整收益，不能据此确认完整区间的收益或显著性。输入契约、公式、四组改良、实际观察和复核范围见[中国研报实验](docs/china_research.md)。
 

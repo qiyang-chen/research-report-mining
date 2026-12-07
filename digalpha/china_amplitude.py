@@ -116,6 +116,12 @@ def run_china_amplitude(inputs,repeats=999):
     for i,d in enumerate(inputs.dates):
         if not d['signal']<d['entry']<d['exit'] or (i and inputs.dates[i-1]['exit']!=d['entry']):
             raise ValueError('Monthly timing must be consecutive with next-session execution after the signal.')
+    if inputs.identity.get('research_domain')!='synthetic' and inputs.identity.get('provider')!='synthetic':
+        from .china_price_integrity import require_price_integrity
+        archive_hash=inputs.identity.get('archive',{}).get('sha256')
+        if not archive_hash: raise ValueError('Chinese price integrity requires a bound source archive hash.')
+        require_price_integrity(inputs.audit.get('price_integrity'),archive_hash,signal_first=inputs.dates[0]['signal'],
+                                last_exit=inputs.dates[-1]['exit'],symbol_count=m)
     rows=[]; books={name:[] for name in NAMES}; previous={name:None for name in NAMES}
     source_digest=hashlib.sha256()
     for i,date in enumerate(inputs.dates):

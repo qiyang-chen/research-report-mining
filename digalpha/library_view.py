@@ -50,6 +50,16 @@ def render_library(record):
              '</select></label> <label><input type="checkbox" id="library-failures"> 仅显示终止失败</label><p id="library-count" aria-live="polite"></p></div>',
              '<div id="library-entries">']
     quarantined = record.get('quarantined_reports', [])
+    blocked_inputs=[(identifier,run) for identifier,run in record['runs'].items()
+                    if run.get('input_integrity',{}).get('status') in {'blocked','unverified'}]
+    if blocked_inputs:
+        panel=['<section id="input-integrity"><h2>输入价格口径待核实</h2><p class="banner">以下实验缺少有效价格口径检查，或同源检查已发现冲突。原文件保留；收益和 IC 暂停用于比较。历史报告页是原始档案，未被改写。</p><ul>']
+        for identifier,run in blocked_inputs:
+            check=run['input_integrity']
+            links='；'.join(_local(record['runs'][i]['html_file'] or record['runs'][i]['file'],'价格检查') for i in check['audit_run_ids'])
+            panel.append('<li>'+_local(run['html_file'] or run['file'],identifier)+'：'+esc(check['status'])+' '+links+'</li>')
+        panel.append('</ul></section>')
+        parts.insert(2,''.join(panel))
     if quarantined:
         reasons = {'missing_or_invalid_report_pair': '报告配对缺失或无效',
                    'invalid_publication_metadata': '发布信息无效',
@@ -112,7 +122,8 @@ def render_library(record):
             return_basis = run.get('daily_return_basis', 'not_recorded')
             if return_basis != 'not_recorded':
                 reuse += '；日收益：' + {'parsed_source_daily_returns': '源文件数值', 'price_pct_change': '价格反推'}.get(return_basis, return_basis)
-            brief = {key: value for key, value in evidence.items() if key not in {'run_id','phase','outcome','definition_sha256'}}
+            brief = {key: value for key, value in evidence.items() if key not in {'run_id','phase','outcome','definition_sha256','archived_metrics'}}
+            if 'archived_metrics' in evidence: brief['输入状态']='指标仅保存在原始档案和索引的 archived_metrics 中；暂停比较。'
             parts.append('<tr><td>' + label + '<br>' + esc(run['data_kind'] + reuse) + '</td><td>' + esc(evidence['phase']) + '</td><td>' + esc(evidence['outcome']) + '</td><td><pre>' + esc(json.dumps(brief, ensure_ascii=False, indent=2)) + '</pre></td></tr>')
         parts.append('</table><details><summary>定义与来源快照</summary><pre>' + esc(json.dumps(row['definitions'], ensure_ascii=False, indent=2)) + '</pre></details></details>')
     parts.append('</div><h2>没有关联结果的计划</h2><p>不能仅凭缺少结果判断计划已失败、完成或仍在运行。</p><ul>')

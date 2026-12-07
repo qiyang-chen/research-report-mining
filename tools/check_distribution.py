@@ -306,11 +306,20 @@ for group in executed['books'].values():
 full=build_library(store,cards); cached=build_library_cached(store,cards)
 assert full=={k:v for k,v in cached.items() if k!='cache_stats'}
 assert full['entry_count']==8 and full['evidence_count']==48
-print(json.dumps({'status':'passed','scope':'synthetic_installed_signal_execution_and_library_only','months':n,'execution_scenarios':15}))
+from digalpha.china_price_integrity import transition_findings
+findings,_=transition_findings([7.4140768051,1],[.7829014063,.1057082415],[0,np.nan])
+assert len(findings)==1 and findings[0]['reason']=='normalization_reset_signature'
+legacy={**record,'data_kind':'cn_equity_monthly_research_proxy',
+ 'data_identity':{'research_domain':'cn_equity','archive':{'sha256':'f'*64}}}
+save_report(store,legacy)
+full=build_library(store,cards); cached=build_library_cached(store,cards)
+assert full=={k:v for k,v in cached.items() if k!='cache_stats'}
+assert full['outcome_counts']['input_integrity_unverified']==12
+print(json.dumps({'status':'passed','scope':'synthetic_installed_signal_execution_and_price_integrity_library_only','months':n,'execution_scenarios':15,'legacy_metrics_blocked':True}))
 '''
         china=json.loads(_run(['-c',china_probe],cwd=work,env=environment))
         if china['status']!='passed': raise ValueError('Installed Chinese factor engineering check failed.')
-        for command in ('china-data-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'):
+        for command in ('china-data-audit','china-price-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'):
             _run(['-m','digalpha',command,'--help'],cwd=work,env=environment)
         if _manifest(target)!=baseline:
             raise ValueError('Research commands changed the installed package.')

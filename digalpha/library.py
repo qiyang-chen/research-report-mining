@@ -79,6 +79,7 @@ def build_library(store, cards, *, reader=None):
     failed_attempts = []
     inference_checks = []
     inference_applications = []
+    input_audits = []
     read_bytes, read_files, evidence_count = 0, 0, 0
 
     def entry(namespace, name):
@@ -171,6 +172,18 @@ def build_library(store, cards, *, reader=None):
                         'holdout_reused_locally': bool(plan.get('prior_overlapping_holdout_plans')),
                         'related_market_history_seen': bool(plan.get('prior_related_market_holdout_plans')),
                         'flags': flags}
+        if kind in {'china_amplitude_study','china_execution_study'} and not synthetic:
+            from .china_price_integrity import require_price_integrity
+            price_check=record.get('data_audit',{}).get('price_integrity')
+            source_hash=identity.get('archive',{}).get('sha256')
+            try:
+                if not source_hash: raise ValueError('Missing source archive identity.')
+                require_price_integrity(price_check,source_hash)
+                status='no_detected_conflicts'
+            except ValueError:
+                status='blocked' if isinstance(price_check,dict) and price_check.get('status')=='blocked' else 'unverified'
+            runs[run_id]['input_integrity']={'status':status,'archive_sha256':source_hash,
+                                            'universe':record['universe'],'audit_run_ids':[]}
         namespace = domain + '.signal'
         snapshot = {item['id']: item for item in record.get('catalog_snapshot', {}).get('factors', [])}
         if kind in {'synthetic_engineering_check', 'stock_factor_research'} or ('factors' in record and 'split_date' in record):
@@ -304,6 +317,16 @@ def build_library(store, cards, *, reader=None):
                     definition_sha256=version,metrics=_metrics(detail['metrics']),sharpe_difference=band,
                     interval_scope='joint_ten_contrast_studentized_b12_l6' if band else None,
                     cost_basis='monthly_funded_drift_aware_industry_proxy_no_constituent_costs')
+        elif kind == 'china_price_integrity_audit':
+            from .china_price_integrity import PROTOCOL
+            source_hash=record.get('archive',{}).get('sha256')
+            if (record.get('protocol')!=PROTOCOL or record.get('status') not in {'blocked','no_detected_conflicts'}
+                    or not isinstance(source_hash,str) or len(source_hash)!=64 or any(c not in '0123456789abcdef' for c in source_hash)
+                    or record.get('universe') not in {'csi300','csi500'}):
+                raise ValueError('Invalid saved Chinese price integrity audit.')
+            input_audits.append({'run_id':run_id,'archive_sha256':source_hash,'universe':record['universe'],
+                                 'status':record['status'],'scope':record['scope'],'issue_count':record['issue_count'],
+                                 'reason_counts':record['reason_counts']})
         elif kind == 'china_execution_study':
             source_catalog[record['source']['id']]=record['source']
             synthetic=record.get('data_kind')=='synthetic' or record.get('data_identity',{}).get('research_domain')=='synthetic'
@@ -379,6 +402,25 @@ def build_library(store, cards, *, reader=None):
     for audit in inference_applications:
         if audit['source_run_id'] in runs:
             runs[audit['source_run_id']].setdefault('inference_audit_run_ids', []).append(audit['run_id'])
+    for run in runs.values():
+        check=run.get('input_integrity')
+        if check is None: continue
+        for audit in input_audits:
+            if (audit['archive_sha256']==check['archive_sha256'] and audit['universe']==check['universe']
+                    and audit['status']=='blocked'):
+                check['status']='blocked'
+                check['audit_run_ids'].append(audit['run_id'])
+        # A later passing audit never certifies a historical computation retroactively.
+    for target in factors.values():
+        for evidence in target['evidence']:
+            check=runs[evidence['run_id']].get('input_integrity')
+            if check is not None and check['status']!='no_detected_conflicts':
+                evidence['archived_outcome']=evidence['outcome']
+                evidence['outcome']='input_integrity_'+check['status']
+                evidence['archived_metrics']={k:evidence.pop(k) for k in
+                    ('metrics','observed_mean','long_excess_mean') if k in evidence}
+                evidence['is_new_market_validation']=False
+                evidence['comparison_allowed']=False
     unresolved = []
     for path in sorted(store.root.glob('plan-*.json')):
         plan, size = reader(path, 128 * 1024)
@@ -402,6 +444,7 @@ def build_library(store, cards, *, reader=None):
     return {'kind': 'factor_evidence_library', 'entries': ordered, 'runs': runs, 'unresolved_plans': unresolved,
             'quarantined_reports': quarantined, 'evidence_admission': gate.summary(),
             'failed_attempts': failed_attempts, 'inference_checks': inference_checks, 'inference_applications': inference_applications,
+            'input_integrity_audits':input_audits,
             'source_catalog': list(source_catalog.values()), 'entry_count': len(ordered), 'evidence_count': evidence_count,
             'namespace_counts': dict(sorted(Counter(item['namespace'] for item in ordered).items())),
             'outcome_counts': dict(sorted(Counter(e['outcome'] for item in ordered for e in item['evidence']).items())),

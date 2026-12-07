@@ -151,6 +151,7 @@ def parser():
     plan=commands.add_parser('research-review-plan',help='Validate a frozen review and emit its offline workflow TOML')
     plan.add_argument('review_file')
     for name,help_text in [('china-data-audit','Read existing Chinese ZIP/CSV coverage; no extraction or network'),
+                           ('china-price-audit','Check price normalization and reported return consistency before research'),
                            ('china-amplitude-study','Run fixed Chinese amplitude-factor comparisons on existing local data'),
                            ('china-amplitude-replay','Recompute a Chinese amplitude report against its original external inputs'),
                            ('china-gap-audit','Diagnose endpoint gaps and cross-source quote presence offline; stdout only'),
@@ -162,6 +163,7 @@ def parser():
         if name.endswith('-replay'): china.add_argument('report',type=Path)
         else: china.add_argument('--universe',choices=['csi300','csi500'],default='csi500')
         if name.endswith('-study'): china.add_argument('--bootstrap-repeats',type=int,default=999)
+        if name=='china-price-audit': china.add_argument('--report',action='store_true',help='Save a small immutable audit and flag matching historical evidence')
     demo = commands.add_parser("demo", help="Offline in-memory synthetic engineering check")
     demo.add_argument("--days", type=int, default=1008)
     demo.add_argument("--assets", type=int, default=40)
@@ -340,7 +342,7 @@ def main(argv=None):
         if args.command=='research-feeds':
             from .research_feeds import FEEDS
             print(json.dumps({'feeds':FEEDS,'automatic_scheduling_enabled':None,'scheduling_owner':'External Windows Task Scheduler'},ensure_ascii=False,indent=2)); return 0
-        if args.command in {'china-data-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'}:
+        if args.command in {'china-data-audit','china-price-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'}:
             from .china_data import inspect_china_sources,load_china_inputs
             from .china_amplitude import protocol,definitions,run_china_amplitude
             from .network import network_policy
@@ -353,6 +355,16 @@ def main(argv=None):
                 if args.command=='china-data-audit':
                     record=inspect_china_sources(args.qlib_zip,args.context_root,args.universe)
                     print(json.dumps(record,ensure_ascii=False,indent=2)); return 0
+                if args.command=='china-price-audit':
+                    from .china_price_integrity import audit_china_prices
+                    code=implementation_digest()
+                    record=audit_china_prices(args.qlib_zip,args.context_root,args.universe)
+                    if implementation_digest()!=code: raise ValueError('Implementation changed during price audit.')
+                    record.update(engine_version=__version__,implementation_sha256=code)
+                    result=dict(record)
+                    if args.report: result['saved']=save_report(BoundedStore(args.store),record)
+                    print(json.dumps(result,ensure_ascii=False,indent=2))
+                    return 2 if record['status']=='blocked' else 0
                 old=None
                 runtime={'python':platform.python_version(),'numpy':np.__version__,'pandas':pd.__version__}
                 if args.command.endswith('-replay'):
@@ -367,7 +379,8 @@ def main(argv=None):
                     if old.get('runtime')!=runtime: raise ValueError('Chinese study runtime versions changed; exact replay requires the recorded runtime.')
                 else: universe=args.universe; repeats=getattr(args,'bootstrap_repeats',999)
                 fixed=make_protocol(repeats); code=implementation_digest()
-                try: inputs=load_china_inputs(args.qlib_zip,args.context_root,universe,include_execution=execution_mode)
+                try: inputs=load_china_inputs(args.qlib_zip,args.context_root,universe,include_execution=execution_mode,
+                                             diagnostic_only=args.command=='china-gap-audit')
                 except zipfile.BadZipFile as exc: raise ValueError('Invalid Chinese source ZIP archive.') from exc
                 if implementation_digest()!=code: raise ValueError('Implementation changed during Chinese data loading; restart the command.')
                 if args.command=='china-gap-audit':
