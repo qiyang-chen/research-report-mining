@@ -2,7 +2,7 @@
 
 美国公开研究驱动的单机因子研究系统：**研究来源 → 明确公式 → 复现或代理实现 → 暴露与成本诊断 → 改良实验 → 独立复核 → 保留全部结果**。
 
-当前版本 **0.27.0**。传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
+当前版本 **0.28.0**。传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
 
 ## 从空目录运行
 
@@ -45,7 +45,20 @@ python -B -m digalpha research-poll
 python -B -m digalpha research-inbox --report
 ```
 
-第二条命令显式联网检查三个官方订阅源；第三条离线生成可打开的 JSON／HTML 待审阅列表。**目前没有后台实时采集或定时任务**，需要再次运行 `research-poll` 才会检查更新；无变化不新建订阅记录。只留标题、作者、原文链接、有则保留的发布日期、最多 1800 字符摘要片段和内容哈希。
+第二条命令显式联网检查三个官方订阅源；第三条离线生成可打开的 JSON／HTML 待审阅列表。新采集只保存增量 JSON，无变化不新建历史文件；每轮仅原子替换一个最多 8 KiB 的运行状态文件。只留标题、作者、原文链接、有则保留的发布日期、最多 1800 字符摘要片段和内容哈希。
+
+Windows 上可安装每 30 分钟检查一次的任务，复用已有 Python，无额外虚拟环境、数据库或 LLM。克隆仓库本身不会启用计划任务：
+
+```powershell
+.\tools\research_schedule.ps1 -Mode Plan
+.\tools\research_schedule.ps1 -Mode Install
+.\tools\research_schedule.ps1 -Mode Status
+python -B -m digalpha research-status
+```
+
+任务通过 `pythonw.exe -B` 隐藏运行，采用当前用户最低权限，不保存密码；需要用户已登录、电脑开机联网，锁屏可以继续，休眠时不主动唤醒。错过时允许恢复后运行一次，不代表能补齐已从 RSS 消失的历史。使用 `-Mode Disable` 可停用。
+
+**RSS 采集有独立的 2 MiB 子预算，同时计入原 32 MiB 总预算。**旧订阅记录、阅读视图、最新状态及未提交暂存均计入；预留 16 KiB 用于状态替换，满额拒绝新增，不自动删除旧研究。定时任务不会生成 HTML 或不断追加失败日志；异常和容量状态通过 `research-status` 与任务的退出码查看。
 
 原有 `research-scan` 读取 OpenSourceAP 的小型复现目录，`catalog.json` 保存已整理的研究卡。新增 RSS 论文先做字面关键词提示，仍需人工核对原文公式、数据时点和市场范围，才可实现和检验。完整的来源、文件位置、审阅步骤及局限见 [研报到因子的处理流程](docs/research_pipeline.md)。
 

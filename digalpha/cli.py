@@ -136,6 +136,7 @@ def parser():
     inbox.add_argument('--limit',type=int,default=40)
     inbox.add_argument('--priority-only',action='store_true')
     inbox.add_argument('--report',action='store_true',help='Explicitly save a bounded JSON/HTML inbox view')
+    commands.add_parser('research-status',help='Read RSS collection quota and latest bounded poll status offline')
     demo = commands.add_parser("demo", help="Offline in-memory synthetic engineering check")
     demo.add_argument("--days", type=int, default=1008)
     demo.add_argument("--assets", type=int, default=40)
@@ -313,24 +314,19 @@ def main(argv=None):
             return 0
         if args.command=='research-feeds':
             from .research_feeds import FEEDS
-            print(json.dumps({'feeds':FEEDS,'automatic_scheduling_enabled':False},ensure_ascii=False,indent=2)); return 0
+            print(json.dumps({'feeds':FEEDS,'automatic_scheduling_enabled':None,'scheduling_owner':'External Windows Task Scheduler'},ensure_ascii=False,indent=2)); return 0
+        if args.command=='research-status':
+            from .research_polling import polling_status
+            record=polling_status(args.store)
+            print(json.dumps(record,ensure_ascii=False,indent=2))
+            return 3 if record['status']=='blocked_capacity' else 2 if record['status']=='needs_attention' else 0
         if args.command in {'research-poll','research-inbox'}:
             from .research_feeds import FEEDS
             from .research_inbox import poll_feed,research_inbox
             if args.command=='research-poll':
-                selected=args.feeds.split(',')
-                if not selected or len(set(selected))!=len(selected) or any(key not in FEEDS for key in selected):
-                    raise ValueError('Select unique registered research feed IDs.')
-                store=BoundedStore(args.store); results=[]
-                for key in selected:
-                    try: results.append(poll_feed(store,key))
-                    except (ValueError,RuntimeError,OSError) as exc:
-                        failure={'feed_id':key,'status':'failed','error':str(exc)[:1000]}
-                        try: failure.update(save_report(store,{'kind':'research_feed_poll_failure',**failure}))
-                        except (ValueError,RuntimeError,OSError): pass
-                        results.append(failure)
-                print(json.dumps({'results':results,'automatic_scheduling_enabled':False,'llm_calls':0},ensure_ascii=False,indent=2))
-                return 2 if any(r['status']=='failed' for r in results) else 0
+                from .research_polling import poll_sources
+                record=poll_sources(BoundedStore(args.store),args.feeds.split(','))
+                print(json.dumps(record,ensure_ascii=False,indent=2)); return record['exit_code']
             if args.store.is_symlink() or not args.store.is_dir(): raise ValueError('Inbox requires an existing ordinary research directory.')
             from types import SimpleNamespace
             record=research_inbox(SimpleNamespace(root=args.store.resolve()),args.limit,args.priority_only)

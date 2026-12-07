@@ -378,11 +378,13 @@ def render_report(record: dict, catalog: dict | None = None) -> str:
             '<main>' + "".join(sections) + '</main></html>')
 
 
-def save_report(store: BoundedStore, record: dict, catalog: dict | None = None, *, namespace=None) -> dict:
+def save_report(store: BoundedStore, record: dict, catalog: dict | None = None, *, namespace=None, json_only=False) -> dict:
     if namespace not in (None,'feed') or (namespace=='feed' and (record.get('kind')!='research_feed_delta' or _PUBLICATION.get() is not None)):
         raise ValueError('Feed report namespace is reserved for standalone research metadata deltas.')
+    if json_only and (namespace!='feed' or record.get('schema_version')!=2):
+        raise ValueError('JSON-only publication is reserved for schema 2 feed metadata.')
     now = datetime.now(timezone.utc)
-    prefix='run-feed' if namespace=='feed' else 'run'
+    prefix=('feed' if json_only else 'run-feed') if namespace=='feed' else 'run'
     run_id = f"{prefix}-{now.strftime('%Y%m%dT%H%M%SZ')}-{uuid4().hex[:8]}"
     record = {**record, "run_id": run_id, "created_utc": now.isoformat()}
     context = _PUBLICATION.get()
@@ -398,9 +400,13 @@ def save_report(store: BoundedStore, record: dict, catalog: dict | None = None, 
     # HTML is the reading view. Compact JSON preserves full precision/history
     # without repeatedly storing whitespace across thousands of period records.
     document = json.dumps(record, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    page = render_report(record, catalog)
+    page = '' if json_only else render_report(record, catalog)
     if max(len(document.encode("utf-8")), len(page.encode("utf-8"))) > 2 * 1024**2:
         raise ValueError("Report exceeds 2 MiB per artifact; reduce the experiment size.")
-    store.write_bundle({f"{run_id}.json": document, f"{run_id}.html": page})
-    return {"json": str(store.root / f"{run_id}.json"), "html": str(store.root / f"{run_id}.html"),
+    artifacts={f'{run_id}.json':document}
+    if not json_only: artifacts[f'{run_id}.html']=page
+    from .research_budget import KINDS
+    if record['kind'] in KINDS: store.write_bundle(artifacts,collection=True)
+    else: store.write_bundle(artifacts)
+    return {"json": str(store.root / f"{run_id}.json"), "html": None if json_only else str(store.root / f"{run_id}.html"),
             "storage_bytes": store.usage_bytes()}

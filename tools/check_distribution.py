@@ -229,6 +229,9 @@ print(json.dumps({'version':digalpha.__version__, 'metadata_version':distributio
         storage=cli('--store',empty_store,'storage')
         if storage['store_exists'] or storage['used_bytes']!=0 or empty_store.exists():
             raise ValueError('Storage query created or misreported an absent store.')
+        collection_status=cli('--store',empty_store,'research-status')
+        if collection_status['collection']['limit_bytes']!=2*1024**2 or collection_status['collection']['used_bytes']!=0 or empty_store.exists():
+            raise ValueError('Collection status query created or misreported an absent store.')
         workflow=cli('--store',store,'workflow',config)
         prior=_manifest(store)
         resumed=cli('--store',store,'workflow',config,'--resume',workflow['job_id'])
@@ -258,6 +261,7 @@ print(json.dumps({'version':digalpha.__version__, 'metadata_version':distributio
                   'installed_operations':sorted(operations),
                   'installed_resume_unchanged':True,'installed_snapshot_roundtrip':True,
                   'installed_storage_query_readonly':True,
+                  'installed_collection_status_readonly':True,
                   'catalog_cards':len(installed_catalog['factors']),
                   'network_attempts':0, 'import_cli_write_attempts':0,
                   'checkout_used_for_import':False, 'dependencies_downloaded':False,

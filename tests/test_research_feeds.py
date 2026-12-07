@@ -83,8 +83,12 @@ class ResearchInboxTests(unittest.TestCase):
         temporary=tempfile.TemporaryDirectory(); self.addCleanup(temporary.cleanup)
         self.root=Path(temporary.name); self.store=BoundedStore(self.root/'research')
 
-    def poll(self,payload=None,source='nber_ap'):
-        with patch('digalpha.research_inbox.request_bytes',return_value=payload or rss()) as network:
+    def poll(self,payload=None,source='nber_ap',legacy=False):
+        def publisher(store,record,**kwargs):
+            if legacy: record={**record,'schema_version':1}; kwargs['json_only']=False
+            return save_report(store,record,**kwargs)
+        with patch('digalpha.research_inbox.request_bytes',return_value=payload or rss()) as network, \
+                patch('digalpha.research_inbox.save_report',side_effect=publisher):
             result=poll_feed(self.store,source)
         network.assert_called_once_with(FEEDS[source]['url'],max_bytes=MAX_RESPONSE)
         return result
@@ -115,7 +119,7 @@ class ResearchInboxTests(unittest.TestCase):
         inbox=research_inbox(self.store); self.assertEqual(inbox['total_unique_papers'],2)
         departed=next(r for r in inbox['entries'] if r['paper']['url'].endswith('w1'))
         self.assertFalse(departed['sources'][0]['in_latest_feed_window'])
-        self.assertEqual(len(list(self.store.root.glob('run-feed-*.json'))),2)
+        self.assertEqual(len(list(self.store.root.glob('feed-*.json'))),2)
 
     def test_cross_source_dedup_and_general_research_retention(self):
         self.poll(rss(item(),item(2,title='Macroeconomics',summary='General research')))
@@ -127,7 +131,7 @@ class ResearchInboxTests(unittest.TestCase):
         self.assertEqual(research_inbox(self.store,limit=1)['total_unique_papers'],2)
 
     def test_partial_publication_is_quarantined_and_blocks_further_writes(self):
-        first=self.poll(); second=self.poll(rss(item(summary='Revision')))
+        first=self.poll(legacy=True); second=self.poll(rss(item(summary='Revision')),legacy=True)
         Path(second['html']).unlink(); before=self.inventory()
         inbox=research_inbox(self.store)
         self.assertEqual(inbox['status'],'needs_attention'); self.assertEqual(inbox['total_unique_papers'],1)
@@ -172,7 +176,7 @@ class ResearchInboxTests(unittest.TestCase):
             inbox=research_inbox(self.store)
         self.assertEqual(reads.call_count,1)
         self.assertNotEqual(reads.call_args.args[0],Path(unrelated['json']))
-        self.assertEqual(inbox['read_stats']['bytes_read'],sum(p.stat().st_size for p in self.store.root.glob('run-feed-*.json')))
+        self.assertEqual(inbox['read_stats']['bytes_read'],sum(p.stat().st_size for p in self.store.root.glob('feed-*.json')))
         library=build_library(self.store,{'sources':[],'factors':[]})
         self.assertEqual(library['evidence_count'],0)
 
@@ -221,8 +225,9 @@ class ResearchInboxTests(unittest.TestCase):
         self.assertFalse(missing.exists())
         with patch('digalpha.research_inbox.request_bytes',side_effect=RuntimeError('Feed unavailable')),redirect_stdout(io.StringIO()):
             self.assertEqual(main(['--store',str(self.store.root),'research-poll','--feeds','nber_ap']),2)
-        records=list(self.store.root.glob('run-*.json')); self.assertEqual(len(records),1)
-        self.assertEqual(json.loads(records[0].read_bytes())['kind'],'research_feed_poll_failure')
+        self.assertFalse(list(self.store.root.glob('run-*.json')))
+        from digalpha.research_polling import read_poll_state
+        self.assertEqual(read_poll_state(self.store.root)['feeds']['nber_ap']['total_failures'],1)
         self.assertEqual(research_inbox(self.store)['total_unique_papers'],0)
 
     def test_parent_network_denial_and_namespace_guards(self):

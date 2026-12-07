@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "digalpha"
-version = "0.27.0"
+version = "0.28.0"
 description = "Storage-conscious, research-driven equity factor laboratory"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.24,<3", "pandas>=2.0,<4"]

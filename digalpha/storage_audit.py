@@ -22,7 +22,7 @@ def _category(relative):
     if name.startswith(('workflow-', 'cancel-')): return 'workflow_records'
     if name == 'library-cache.json': return 'index_cache'
     if name == 'library.html': return 'index_page'
-    if name in {'.write.lease', '.experiment.lease', '.write.lock', '.experiment.lock'}: return 'locks'
+    if name in {'.write.lease', '.experiment.lease', '.write.lock', '.experiment.lock','.research-poll.lease'}: return 'locks'
     if name.startswith(('.pending-', '.usage-')): return 'pending'
     if name == 'llm_usage.json': return 'llm_ledger'
     return 'other'

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_scheduled_collection_smoke",
+  "project_version": "0.28.0",
+  "check_date": "2026-12-07",
+  "implementation_sha256": "7d54ace78a2d4267eecfed380539d25cc5fe0bd256f5d954d727f608a0c8a145",
+  "scope": "Windows local task configuration, one manually triggered execution of that task, and two foreground polling cycles; not a multi-day service certification.",
+  "unit_tests": {
+    "passed": 419,
+    "seconds": 97.865,
+    "new_polling_tests": 13,
+    "schedule_script_targeted_recheck_passed": 13
+  },
+  "installed_package": {
+    "passed": true,
+    "import_from_installed_target": true,
+    "dependencies_downloaded": false,
+    "temporary_artifacts_cleaned": true
+  },
+  "foreground_checks": {
+    "first_statuses": [
+      {
+        "feed_id": "nber_ap",
+        "status": "unchanged"
+      },
+      {
+        "feed_id": "nber_cf",
+        "status": "unchanged"
+      },
+      {
+        "feed_id": "fed_feds",
+        "status": "unchanged"
+      }
+    ],
+    "second_statuses": [
+      {
+        "feed_id": "nber_ap",
+        "status": "unchanged"
+      },
+      {
+        "feed_id": "nber_cf",
+        "status": "unchanged"
+      },
+      {
+        "feed_id": "fed_feds",
+        "status": "unchanged"
+      }
+    ],
+    "original_files_unchanged": true,
+    "new_files": [
+      ".research-poll.lease",
+      "research-poll-state.json"
+    ],
+    "repeat_new_files": [],
+    "repeat_changed_files": [
+      "research-poll-state.json"
+    ]
+  },
+  "storage": {
+    "before_bytes": 28696793,
+    "after_bytes": 28697668,
+    "added_bytes": 875,
+    "collection_bytes": 158746,
+    "collection_limit_bytes": 2097152,
+    "total_limit_bytes": 33554432,
+    "status_file_limit_bytes": 8192,
+    "status_reserve_bytes": 16384
+  },
+  "scheduled_execution": {
+    "task_name": "digAlpha-ResearchPoll-94a0d6c34d",
+    "installed": true,
+    "configuration_valid": true,
+    "state": "Ready",
+    "interval_minutes": 30,
+    "last_result": 0,
+    "last_run_utc": "2026-12-07T14:08:35.0000000Z",
+    "next_run_utc": "2026-12-07T14:36:45.0000000Z",
+    "requires_logged_in_user": true,
+    "wakes_computer": false,
+    "growing_log_file": false
+  },
+  "llm_calls": 0,
+  "pdfs_downloaded": 0,
+  "doctor_status": "healthy",
+  "limitations": [
+    "Computer must be awake, online and the configured user logged in; locking the screen is supported.",
+    "No wake-from-sleep or password-based unattended login is configured.",
+    "Status retains latest outcomes and failure counters, not a history of every polling cycle.",
+    "RSS recent windows cannot guarantee complete historical coverage.",
+    "At quota, refuse new writes and return nonzero; do not delete prior evidence.",
+    "Schedule is a Windows resource and is not installed by cloning or restoring research data."
+  ]
+}

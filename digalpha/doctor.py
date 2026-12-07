@@ -20,7 +20,7 @@ def inspect_store(root, max_bytes=32*1024**2):
             continue
         files_checked += 1
         bytes_used += path.stat().st_size
-        if path.name in {'.write.lease', '.experiment.lease'}:
+        if path.name in {'.write.lease', '.experiment.lease','.research-poll.lease'}:
             if path.stat().st_size != 0:
                 issues.append({'file': path.name, 'issue': 'invalid_kernel_lock_file'})
             else:
@@ -76,7 +76,7 @@ def inspect_store(root, max_bytes=32*1024**2):
     except (ValueError, OSError, TypeError, KeyError) as exc:
         issues.append({'issue': 'workflow_receipt_invalid', 'detail': str(exc)[:240]})
     feed_integrity = None
-    if any(root.glob('run-feed-*.json')) or any(root.glob('run-feed-*.html')):
+    if any(root.glob('run-feed-*')) or any(root.glob('feed-*.json')):
         try:
             from .research_inbox import feed_history
             states, stats = feed_history(SimpleNamespace(root=root))
@@ -84,10 +84,19 @@ def inspect_store(root, max_bytes=32*1024**2):
                               'unique_papers':len({key for state in states.values() for key in state['entries']})}
         except (ValueError,OSError,TypeError,KeyError) as exc:
             issues.append({'issue':'research_feed_history_invalid','detail':str(exc)[:240]})
+    collection=None
+    try:
+        from .research_budget import collection_usage
+        from .research_polling import read_poll_state
+        collection=collection_usage(root)
+        read_poll_state(root)
+        if collection['used_bytes']>collection['limit_bytes']: issues.append({'issue':'research_collection_budget_exceeded'})
+    except (ValueError,OSError) as exc:
+        issues.append({'issue':'research_collection_status_invalid','detail':str(exc)[:240]})
     return {'kind': 'local_store_health', 'status': 'healthy' if not issues else 'needs_attention',
         'files_checked': files_checked, 'reports_checked': reports_checked, 'storage_bytes': bytes_used,
         'storage_limit_bytes': max_bytes, 'issues': issues, 'network_calls': 0, 'mutations': 0,
-        'kernel_locks': locks, 'workflow_integrity': workflow_integrity, 'research_feed_integrity':feed_integrity,
+        'kernel_locks': locks, 'workflow_integrity': workflow_integrity, 'research_feed_integrity':feed_integrity,'research_collection':collection,
         'limitations': ['Structure and local workflow receipts only; numerical replay and source authenticity are separate checks.',
                        'Lock probes describe that instant only; inspect a quiescent store for a stable inventory.',
                        'A lock or incomplete artifact does not prove the owning process is stopped. No automatic cleanup occurs.']}

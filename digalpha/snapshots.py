@@ -16,7 +16,7 @@ from .storage import BoundedStore
 
 LIMIT=32*1024**2
 MANIFEST_LIMIT=1024**2
-EXCLUDED={'.write.lease','.experiment.lease','library-cache.json','library.html'}
+EXCLUDED={'.write.lease','.experiment.lease','.research-poll.lease','library-cache.json','library.html'}
 REVIEW_ISSUES={'report_not_admitted','incomplete_report_pair','uncommitted_temporary_artifact'}
 
 
@@ -25,6 +25,8 @@ def _limit(name):
     if re.fullmatch(r'workflow-[0-9a-f]{16}\.lease',name): return 1
     if re.fullmatch(r'\.pending-(?:derived-)?[0-9a-f]{32}',name): return 2*1024**2
     validate_artifact_name(name)
+    if re.fullmatch(r'feed-\d{8}T\d{6}Z-[0-9a-f]{8}\.json',name): return 256*1024
+    if name=='research-poll-state.json': return 8192
     if name.startswith('run-') and name.endswith(('.json','.html')): return 2*1024**2
     if re.fullmatch(r'plan-[0-9a-f]{16}\.json',name): return 128*1024
     if re.fullmatch(r'workflow-[0-9a-f]{16}-\d{4}\.json',name): return 64*1024

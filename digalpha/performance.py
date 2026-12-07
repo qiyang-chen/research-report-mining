@@ -20,14 +20,7 @@ from .data import read_panel_csv, synthetic_panel
 from .factors import compute_factors
 from .report import save_report
 from .storage import BoundedStore
-
-
-def implementation_digest() -> str:
-    digest = hashlib.sha256()
-    for path in sorted(Path(__file__).parent.glob("*.py")):
-        digest.update(path.name.encode())
-        digest.update(path.read_bytes())
-    return digest.hexdigest()
+from .integrity import implementation_digest
 
 
 def panel_to_long(panel):

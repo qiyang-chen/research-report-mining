@@ -29,7 +29,7 @@ class BoundedStore:
 
     @contextmanager
     def lock(self, name=".write.lock"):
-        if name not in {".write.lock", ".experiment.lock"}:
+        if name not in {".write.lock", ".experiment.lock", ".research-poll.lock"}:
             raise ValueError("Unknown managed lock name.")
         # Preserve legacy sentinel files for manual inspection. Never guess
         # liveness from their age or silently break an older process's lock.
@@ -42,7 +42,7 @@ class BoundedStore:
             reject_legacy()
             yield
 
-    def write_bundle(self, artifacts: dict[str, str]):
+    def write_bundle(self, artifacts: dict[str, str], *, collection=False):
         """Refuse over-budget writes before creating any artifact. Keep all past runs."""
         for name in artifacts:
             validate_artifact_name(name)
@@ -50,6 +50,9 @@ class BoundedStore:
             raise ValueError('Artifact names collide on a case-insensitive filesystem.')
         encoded = {name: text.encode("utf-8") for name, text in artifacts.items()}
         with self.lock():
+            if collection:
+                from .research_budget import require_collection_space
+                require_collection_space(self,sum(map(len,encoded.values())))
             if self.usage_bytes() + sum(map(len, encoded.values())) > self.max_bytes:
                 raise ValueError("32 MiB research storage budget reached. Export/archive records explicitly before continuing.")
             for name in encoded:
@@ -100,15 +103,17 @@ class BoundedStore:
         Reserve transient old+new bytes before writing, not just the final net size.
         Optional caches may be skipped at budget, but requested views report failure.
         """
-        if name not in {'library-cache.json', 'library.html'}:
+        from .research_budget import STATE_NAME,STATE_LIMIT,require_collection_space
+        if name not in {'library-cache.json', 'library.html', STATE_NAME}:
             raise ValueError('Only the reserved library cache or current view may be replaced.')
         encoded = content.encode('utf-8')
-        if len(encoded) > 2 * 1024**2:
+        if len(encoded) > (STATE_LIMIT if name==STATE_NAME else 2 * 1024**2):
             if optional:
                 return {'status': 'skipped_oversized', 'bytes_written': 0}
             raise ValueError('Derived index artifact exceeds 2 MiB.')
         with self.lock():
             usage = self.usage_bytes()
+            if name==STATE_NAME: require_collection_space(self,len(encoded),status_update=True)
             path = self.root / name
             if path.exists():
                 if not path.is_file() or path.is_symlink():

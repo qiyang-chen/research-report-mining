@@ -12,7 +12,7 @@ from .report import save_report
 MAX_DELTAS=256
 MAX_PAPERS=1000
 RECORD_LIMIT=256*1024
-NAME=re.compile(r'run-feed-\d{8}T\d{6}Z-[0-9a-f]{8}\.json')
+NAME=re.compile(r'(?:run-)?feed-\d{8}T\d{6}Z-[0-9a-f]{8}\.json')
 
 
 def _utc(value):
@@ -29,21 +29,22 @@ def _reference(path,payload):
 
 def feed_history(store):
     grouped={key:[] for key in FEEDS}; filenames=[]; read_bytes=0; quarantined=[]
-    paths=sorted(store.root.glob('run-feed-*.json'))
+    paths=sorted([*store.root.glob('run-feed-*.json'),*store.root.glob('feed-*.json')])
     if len(paths)>MAX_DELTAS: raise ValueError('Feed history exceeds 256 deltas; archive explicitly.')
     for companion in store.root.glob('run-feed-*.html'):
         if not companion.with_suffix('.json').is_file(): quarantined.append(companion.name)
     for path in paths:
         if not NAME.fullmatch(path.name): raise ValueError('Invalid feed report filename.')
         companion=path.with_suffix('.html')
-        if companion.is_symlink() or not companion.is_file() or not 0<companion.stat().st_size<=2*1024**2:
+        legacy=path.name.startswith('run-feed-')
+        if legacy and (companion.is_symlink() or not companion.is_file() or not 0<companion.stat().st_size<=2*1024**2):
             quarantined.append(path.name); continue
         record,payload=read_bounded_json(path,maximum=RECORD_LIMIT); read_bytes+=len(payload)
         fields={'kind','schema_version','feed_id','feed','sequence','previous_reference','retrieved_utc',
                 'response_bytes','response_sha256','window_ids','upserts','counts','engine_version','implementation_sha256',
                 'is_new_market_validation','raw_data_retained','run_id','created_utc','artifact_publication'}
         if (set(record)!=fields or record['kind']!='research_feed_delta' or type(record['schema_version']) is not int
-                or record['schema_version']!=1 or not isinstance(record['feed_id'],str) or record['feed_id'] not in FEEDS or record['feed']!=FEEDS[record['feed_id']]
+                or record['schema_version']!=(1 if legacy else 2) or not isinstance(record['feed_id'],str) or record['feed_id'] not in FEEDS or record['feed']!=FEEDS[record['feed_id']]
                 or record['run_id']!=path.stem or record['artifact_publication']!={'schema_version':1,'mode':'standalone'}
                 or type(record['sequence']) is not int or not 1<=record['sequence']<=MAX_DELTAS
                 or type(record['response_bytes']) is not int or not 1<=record['response_bytes']<=MAX_RESPONSE
@@ -115,9 +116,9 @@ def poll_feed(store,feed_id):
         known={key for value in states.values() for key in value['entries']}|set(window)
         if len(known)>MAX_PAPERS: raise ValueError('Inbox exceeds 1000 unique papers.')
         from . import __version__
-        from .performance import implementation_digest
+        from .integrity import implementation_digest
         added=sum(e['paper_id'] not in state['entries'] for e in upserts)
-        record={'kind':'research_feed_delta','schema_version':1,'feed_id':feed_id,'feed':dict(source),
+        record={'kind':'research_feed_delta','schema_version':2,'feed_id':feed_id,'feed':dict(source),
                 'sequence':state['sequence']+1,'previous_reference':state['reference'],'retrieved_utc':observed,
                 'response_bytes':len(payload),'response_sha256':hashlib.sha256(payload).hexdigest(),
                 'window_ids':window,'upserts':upserts,'counts':{'added':added,'revised':len(upserts)-added,
@@ -127,9 +128,9 @@ def poll_feed(store,feed_id):
         import json
         if len(json.dumps(record,ensure_ascii=False).encode())>RECORD_LIMIT-1024:
             raise ValueError('Feed delta exceeds its 256 KiB metadata budget.')
-        paths=save_report(store,record,namespace='feed')
+        paths=save_report(store,record,namespace='feed',json_only=True)
     return {'feed_id':feed_id,'status':'updated','counts':record['counts'],'response_bytes':len(payload),
-            'new_files':2,**paths}
+            'new_files':1,**paths}
 
 
 def research_inbox(store,limit=40,priority_only=False):
@@ -154,7 +155,8 @@ def research_inbox(store,limit=40,priority_only=False):
             'shown':min(len(entries),limit),'matching':len(entries),'entries':entries[:limit],
             'feed_status':{key:{'last_metadata_change_utc':state['last_change_utc'],'retained_papers':len(state['entries']),
                                 'latest_window_papers':len(state['window_ids'])} for key,state in states.items()},
-            'read_stats':stats,'network_calls':0,'automatic_scheduling_enabled':False,'llm_calls':0,
+            'read_stats':stats,'network_calls':0,'automatic_scheduling_enabled':None,
+            'scheduling_status':'External Windows task state must be queried with tools/research_schedule.ps1 -Mode Status.','llm_calls':0,
             'limitations':['RSS is a recent publication window, not a complete historical archive or real-time push.',
                            'Metadata and abstract excerpts only; no PDF downloaded, no original formula extracted.',
                            'Keyword hints are unreviewed; missing keywords do not imply irrelevance.',
