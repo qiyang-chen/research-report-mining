@@ -1,3 +1,3 @@
 """Reproducible factor research; no network or disk activity on import."""
 
-__version__ = "0.25.1"
+__version__ = "0.26.0"

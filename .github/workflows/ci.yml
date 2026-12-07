@@ -37,5 +37,7 @@ jobs:
         run: python -B -c "import pathlib, subprocess, sys, tomllib; p=tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8')); subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--no-input', *p['build-system']['requires'], 'wheel', *p['project']['dependencies']])"
       - name: Unit tests without network access
         run: python -B tools/check_distribution.py --unit-tests
+      - name: Check committed publication and documentation links
+        run: python -B tools/check_repository.py
       - name: Build and validate installed wheel outside the checkout
         run: python -B tools/check_distribution.py

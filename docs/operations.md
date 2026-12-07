@@ -8,6 +8,8 @@
 
 在工程目录执行，使用同一 Python 和同一份代码。LLM 保持关闭。
 
+0.26.0 可先运行 `python -B -m digalpha storage` 查看按类别统计的逻辑文件字节、MiB、剩余额度和最大文件。这个只读查询不读取报告内容，不会创建缺失目录，不会删除或写入任何记录；原始数据候选只依据文件扩展名。源码、Git 历史、Python 环境和内存不计入选定研究目录的 32 MiB。
+
 ```powershell
 python -B -m digalpha doctor
 python -B -m digalpha workflow examples/workflows/verify-existing.toml --validate-only

@@ -39,6 +39,12 @@ NETWORK_EVENTS = frozenset({
 # subprocesses. A caught attempt still fails at exit; silently swallowing the
 # guard exception cannot make an import or CLI smoke check pass.
 GUARD_SOURCE = '''import atexit, os, sys
+# Windows Python 3.11 can execute the standard-library `ver` probe when pandas
+# first asks platform.machine(). Prime only trusted stdlib OS metadata before
+# the guard; package/dependency imports and commands remain fully guarded.
+if os.name == 'nt':
+    import platform
+    platform.uname()
 _network_events = frozenset(%r)
 _mutations = frozenset({'os.mkdir', 'os.remove', 'os.rmdir', 'os.rename',
     'os.link', 'os.symlink', 'os.truncate', 'os.chmod', 'os.chown', 'os.utime'})
@@ -216,6 +222,10 @@ print(json.dumps({'version':digalpha.__version__, 'metadata_version':distributio
         def cli(*args):
             return json.loads(_run(['-m','digalpha',*map(str,args)],cwd=work,env=environment))
         operations=cli('operations')
+        empty_store=work/'not-created-by-storage-query'
+        storage=cli('--store',empty_store,'storage')
+        if storage['store_exists'] or storage['used_bytes']!=0 or empty_store.exists():
+            raise ValueError('Storage query created or misreported an absent store.')
         workflow=cli('--store',store,'workflow',config)
         prior=_manifest(store)
         resumed=cli('--store',store,'workflow',config,'--resume',workflow['job_id'])
@@ -239,11 +249,13 @@ print(json.dumps({'version':digalpha.__version__, 'metadata_version':distributio
                   'installed_workflow_steps':len(workflow['completed_steps']),
                   'installed_operations':sorted(operations),
                   'installed_resume_unchanged':True,'installed_snapshot_roundtrip':True,
+                  'installed_storage_query_readonly':True,
                   'catalog_cards':len(installed_catalog['factors']),
                   'network_attempts':0, 'import_cli_write_attempts':0,
                   'checkout_used_for_import':False, 'dependencies_downloaded':False,
                   'isolated_installation':'temporary --target; existing runtime dependencies reused, no venv',
                   'guard_scope':'Python network/file-mutation audit events; not an OS sandbox',
+                  'guard_bootstrap':'Windows standard-library platform metadata is primed before guard activation; project/dependency imports remain guarded.',
                   'temporary_artifacts_cleaned':True}
     return result
 

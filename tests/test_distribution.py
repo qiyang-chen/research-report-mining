@@ -104,12 +104,22 @@ class OfflineDeliveryGuardTests(unittest.TestCase):
             self.assertEqual(result.strip(), 'read-only input')
             operations = ['open("unexpected.txt", "w")',
                           '__import__("pathlib").Path("unexpected-dir").mkdir()',
+                          '__import__("subprocess").run([__import__("sys").executable,"-c","pass"])',
                           '__import__("sys").audit("socket.connect", None, ("example.invalid", 80))']
             for operation in operations:
                 code = 'try:\n '+operation+'\nexcept RuntimeError:\n pass\nprint("caught")\n'
                 with self.subTest(operation=operation), self.assertRaisesRegex(RuntimeError, 'audit violation'):
                     _run(['-c', code], cwd=work, env=env)
             self.assertEqual(sorted(p.name for p in work.iterdir()), ['existing.txt'])
+
+    def test_standard_platform_identification_works_inside_readonly_guard(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder); guard=root/'guard'; work=root/'work'; guard.mkdir(); work.mkdir()
+            (guard/'sitecustomize.py').write_text(GUARD_SOURCE,encoding='utf-8')
+            environment=offline_environment(guard,readonly=True)
+            result=_run(['-c','import platform,sys; assert sys._digalpha_distribution_guard; print(platform.machine())'],
+                        cwd=work,env=environment)
+            self.assertTrue(result.strip()); self.assertEqual(list(work.iterdir()),[])
 
     def test_unit_runner_fails_even_if_test_catches_denied_network_event(self):
         # Emits an audit event only: no socket or DNS request is made even if a

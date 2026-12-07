@@ -319,6 +319,11 @@ def main(argv=None):
             record = inspect_store(args.store)
             print(json.dumps(record, ensure_ascii=False, indent=2))
             return 0 if record['status'] == 'healthy' else 2
+        if args.command == 'storage':
+            from .storage_audit import inspect_storage
+            record = inspect_storage(args.store)
+            print(json.dumps(record, ensure_ascii=False, indent=2))
+            return 2 if record['status'] == 'over_budget' else 0
         if args.command in {'snapshot-export','snapshot-check','snapshot-restore'}:
             from .snapshots import export_snapshot,inspect_snapshot,restore_snapshot
             if args.command=='snapshot-export':
@@ -348,10 +353,6 @@ def main(argv=None):
             print(json.dumps(workflow_status(BoundedStore(args.store), args.job_id), ensure_ascii=False, indent=2))
             return 0
         store = BoundedStore(args.store)
-        if args.command == "storage":
-            print(json.dumps({"root": str(store.root), "used_bytes": store.usage_bytes(),
-                              "limit_bytes": store.max_bytes, "raw_cache_bytes": 0, "raw_data_persisted": False}, indent=2))
-            return 0
         if args.command == "runs":
             for path in sorted(store.root.glob("run-*.json"), reverse=True)[:10]:
                 record, _ = read_bounded_json(path)
