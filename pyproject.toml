@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digalpha"
+version = "0.25.1"
+description = "Storage-conscious, research-driven equity factor laboratory"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24,<3", "pandas>=2.0,<4"]
+
+[project.scripts]
+digalpha = "digalpha.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["digalpha*"]
+
+[tool.setuptools.package-data]
+digalpha = ["catalog.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

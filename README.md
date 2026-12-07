@@ -1,0 +1,64 @@
+# digAlpha — research-report-mining
+
+美国公开研究驱动的单机因子研究系统：**研究来源 → 明确公式 → 复现或代理实现 → 暴露与成本诊断 → 改良实验 → 独立复核 → 保留全部结果**。
+
+传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
+
+## 从空目录运行
+
+需要 Python 3.11+。依赖只有 NumPy、pandas；安装依赖需要访问包索引，下面的合成研究流程完全离线。
+
+```powershell
+git clone https://github.com/qiyang-chen/research-report-mining.git
+cd research-report-mining
+python -m pip install -e .
+
+python -B -m digalpha operations
+python -B -m digalpha --store .digalpha-demo workflow examples/workflows/synthetic-seasonality.toml
+python -B -m digalpha --store .digalpha-demo workflow-list
+python -B -m digalpha --store .digalpha-demo doctor
+python -B -m digalpha --store .digalpha-demo library --view
+python -B -m digalpha --store .digalpha-demo storage
+```
+
+打开生成的 `.digalpha-demo/library.html` 查看因子库。示例在内存中产生合成月度输入，再执行固定研究和独立数值复核；合成结果只证明工程逻辑，不证明真实市场收益。任务输出包含 `job_id`，再次使用相同配置和 `--resume JOB_ID` 可验证并复用成功步骤。
+
+`examples/workflows/us-seasonality.toml` 是明确允许网络的美国公开月度研究。`monthly-research.toml` 与 `verify-existing.toml` 引用原工作区已有报告，克隆后应先取得并核验自己的输入、替换文件名；它们不是无需数据的入门示例。
+
+## 已有能力
+
+- 35 张研究卡及文献来源；保留低表现因子、失败实验和未确认的改良假设。
+- 动量、季节性、波动率管理、因子融合、大小盘暴露、动态对冲及静态对照等研究；明确区分公开组合代理和个股严格复现。
+- 开发／评价分离、可用时间限制、成本情景、成对比较、联合区间和重复使用历史的登记。
+- 七种注册操作、严格 TOML 配置、科学契约、输入类型与覆盖检查、版本及内容哈希。
+- 不可变计划／任务事件、进程崩溃恢复、协作式取消、未提交结果隔离、有界备份和验证恢复。
+- 完整数值回放及摘要缓存；缓存命中仍核验内容与工作流提交记录。
+
+公式、数据、统计边界见 [数据契约](docs/data_contract.md)；日常命令、取消、恢复与归档见 [运行手册](docs/operations.md)。
+
+## 32 MiB 到底限制什么
+
+限制的是每个选定的**研究目录**（默认 `.digalpha`），不是源码目录、Git 历史、Python 安装或进程内存。1 MiB = 1,048,576 字节，32 MiB = 33,554,432 字节。
+
+研究目录保存 JSON／HTML 报告、实验计划、任务记录及可重建索引。部分研究 JSON 包含用于独立复算的精简月度输入和组合路径；不会批量保存原始股票、分钟行情或数据源 ZIP。报告和派生索引各有单文件上限，写入前还会检查替换过程中的临时占用。
+
+原工作区完成 0.25.1 验收并更新页面时为 28,538,922 字节，约 27.2 MiB。这个数不随仓库一起下载：`.digalpha*`、原始数据、生成输出和密钥文件均排除在 Git 之外。预算不足时拒绝新写入，不自动删除弱因子或失败实验；归档本身也不会自动释放源目录空间。
+
+## 验证和交付证据
+
+```powershell
+python -B tools/check_distribution.py --unit-tests
+python -B tools/check_distribution.py
+```
+
+测试禁止网络访问；安装验证在临时目录离线构建 wheel，从工作区外安装的包执行研究、独立复核、恢复和快照往返，随后清理临时产物。[GitHub Actions](.github/workflows/ci.yml) 配置 Windows/Linux × Python 3.11/3.13，远程结果以仓库 Actions 记录为准。
+
+[0.25.1 本机验收证据](docs/evidence/release-0.25.1.json)记录 378 项测试、八步真实研究、349 份工件归档恢复、五份真实研究复核和 64 个连续数值复核作业全部通过。它是原 Windows／Python 3.13.5 环境与当时源文件指纹的历史记录，不能代替新克隆、新依赖版本或新改动的测试。
+
+`tools/check_release.py --store PATH` 是绑定原环境和五份既有研究的完整本机验收，需要 [release-profile.json](release-profile.json) 指定的输入；不要求为运行单元测试或离线示例下载这些历史记录。完整范围见 [单机验收标准](docs/single_machine_acceptance.md)。
+
+## 研究边界与继续开发
+
+参考 Qlib、OpenSourceAP、Alphalens 的工作流、研究定义和覆盖审计设计，具体对应见 [工程设计](docs/industrialization.md)。当前支持公开月度组合研究与有界本地输入；任意研报的公式仍需人工核对。历史时点个股池、退市／公司行为、真实执行成本、跨目录搜索次数合并和多天服务可用性，不能用本次工程验收替代。
+
+本地历次研究及负面结果说明见 [研究历史](docs/research_history.md)和[优化记录](docs/optimization_log.md)。其中 `.digalpha` 链接依赖原工作区的本地报告，在 GitHub 上不会附带实验数据；可公开随仓库查看的验收摘要保存在 `docs/evidence/`。

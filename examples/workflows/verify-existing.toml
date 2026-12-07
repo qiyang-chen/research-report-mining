@@ -1,0 +1,15 @@
+schema_version = 1
+name = "Offline audit of saved seasonality and hedge controls"
+allow_network = false
+
+# These reports are present in this workspace. For another store, replace each
+# filename with its own saved study report; keep the original neighboring inputs.
+[[steps]]
+id = "seasonality_audit"
+operation = "verify_study"
+input_file = "run-20261207T112018Z-d6429d59.json"
+
+[[steps]]
+id = "hedge_audit"
+operation = "verify_study"
+input_file = "run-20261201T221906Z-cd05db09.json"

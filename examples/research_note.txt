@@ -1,0 +1,4 @@
+This is an original project research note, not an excerpt from a published paper.
+Hypothesis: compare a low-beta stock signal with a version residualized on point-in-time log market capitalization and industry.
+Keep the baseline and modified signal together. Compare turnover, portfolio industry exposure, and net returns on a later time period.
+The current OLS beta estimate is only a proxy. A complete BAB replication needs the paper's beta estimation and portfolio construction rules.

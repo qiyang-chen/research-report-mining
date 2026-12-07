@@ -1,0 +1,51 @@
+schema_version = 1
+name = "Saved US monthly input research and independent verification"
+allow_network = false
+
+[[steps]]
+id = "mixture"
+operation = "factor_mixture"
+input_file = "run-20261201T210925Z-bda1c4ba.json"
+[steps.parameters]
+bootstrap_repeats = 999
+
+[[steps]]
+id = "verify_mixture"
+operation = "verify_study"
+input_step = "mixture"
+
+[[steps]]
+id = "size"
+operation = "size_momentum"
+input_file = "run-20261201T213946Z-e5508584.json"
+[steps.parameters]
+bootstrap_repeats = 999
+
+[[steps]]
+id = "verify_size"
+operation = "verify_study"
+input_step = "size"
+
+[[steps]]
+id = "hedge"
+operation = "size_hedge"
+input_step = "size"
+[steps.parameters]
+bootstrap_repeats = 999
+
+[[steps]]
+id = "verify_hedge"
+operation = "verify_study"
+input_step = "hedge"
+
+[[steps]]
+id = "controls"
+operation = "hedge_controls"
+input_step = "size"
+[steps.parameters]
+bootstrap_repeats = 4999
+
+[[steps]]
+id = "verify_controls"
+operation = "verify_study"
+input_step = "controls"

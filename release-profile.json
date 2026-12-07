@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "profile": "windows_single_machine_monthly_research_v1",
+  "runtime": {
+    "platform": "Windows",
+    "python": "3.13.5",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3"
+  },
+  "storage_limit_bytes": 33554432,
+  "minimum_soak_jobs": 64,
+  "restoration_replays": [
+    "run-20261207T112018Z-d6429d59.json",
+    "run-20261201T210925Z-bda1c4ba.json",
+    "run-20261201T213946Z-e5508584.json",
+    "run-20261201T215734Z-d9d261cd.json",
+    "run-20261201T221906Z-cd05db09.json"
+  ],
+  "scope": "Single-machine U.S. published monthly portfolio research, local storage, no LLM and no live trading.",
+  "excluded_certifications": [
+    "Unattended Windows service availability or uninterrupted wall-clock operation",
+    "Power-loss durability and physical disk failure",
+    "Multi-machine or network-filesystem concurrency",
+    "Point-in-time constituent stock histories, executable trading costs or alpha profitability"
+  ]
+}

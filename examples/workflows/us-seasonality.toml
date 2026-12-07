@@ -1,0 +1,15 @@
+schema_version = 1
+name = "US monthly industry seasonality research"
+# Only the three fixed public Dartmouth monthly URLs are permitted.
+allow_network = true
+
+[[steps]]
+id = "study"
+operation = "seasonality_study"
+[steps.parameters]
+bootstrap_repeats = 1999
+
+[[steps]]
+id = "verify"
+operation = "verify_study"
+input_step = "study"

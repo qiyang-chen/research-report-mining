@@ -1,0 +1,987 @@
+{
+  "schema_version": 2,
+  "sources": [
+    {
+      "id": "french_momentum",
+      "title": "10 Portfolios Formed Monthly on Momentum",
+      "institution": "Dartmouth College, United States",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_10_port_form_pr_12_2.html",
+      "checked": "2026-12-01",
+      "note": "Prior months 2–12 signal; original portfolios use calendar months, NYSE breakpoints and the specified CRSP universe."
+    },
+    {
+      "id": "french_reversal",
+      "title": "Short-Term Reversal Factor",
+      "institution": "Dartmouth College, United States",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_st_rev_factor.html",
+      "checked": "2026-12-01",
+      "note": "Prior-month loser minus winner portfolios, with size sorts and value weighting. The stock signal alone is not ST_Rev."
+    },
+    {
+      "id": "aqr_bab",
+      "title": "Betting Against Beta",
+      "authors": "Andrea Frazzini; Lasse Heje Pedersen",
+      "year": 2014,
+      "institution": "AQR Capital Management, Connecticut, United States",
+      "url": "https://www.aqr.com/insights/research/journal-article/betting-against-beta",
+      "method_url": "https://pages.stern.nyu.edu/~afrazzin/pdf/Betting%20Against%20Beta%20-%20Frazzini%20and%20Pedersen.pdf",
+      "checked": "2026-12-01",
+      "note": "Paper uses separate volatility/correlation windows, shrinkage and beta-scaled portfolio legs. A short-window OLS signal is a proxy only."
+    },
+    {
+      "id": "aqr_industry",
+      "title": "Low-Risk Investing Without Industry Bets",
+      "authors": "Cliff Asness; Andrea Frazzini; Lasse Heje Pedersen",
+      "year": 2014,
+      "institution": "AQR Capital Management, Connecticut, United States",
+      "url": "https://www.aqr.com/insights/research/journal-article/low-risk-investing-without-industry-bets",
+      "checked": "2026-12-01",
+      "note": "Motivates diagnosing within-industry and between-industry effects. This project's residualization is a research variant, not their portfolio construction."
+    },
+    {
+      "id": "nyu_amihud",
+      "title": "Illiquidity and stock returns: cross-section and time-series effects",
+      "authors": "Yakov Amihud",
+      "year": 2002,
+      "institution": "NYU Stern, United States",
+      "url": "https://www.cis.upenn.edu/~mkearns/finread/amihud.pdf",
+      "checked": "2026-12-01",
+      "note": "Illiquidity measure: average absolute daily return divided by daily dollar trading volume. The original stock-level study uses annual measurement; this project tests a shorter rolling variant."
+    },
+    {
+      "id": "aqr_quality",
+      "title": "Quality Minus Junk datasets and research",
+      "institution": "AQR Capital Management, Connecticut, United States",
+      "url": "https://www.aqr.com/Insights/Datasets",
+      "checked": "2026-12-01",
+      "note": "Candidate family pending historical accounting statements and availability dates; no current-snapshot backfill."
+    },
+    {
+      "id": "french_profitability",
+      "title": "Portfolios Formed on Size and Operating Profitability",
+      "institution": "Dartmouth College, United States",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/Data_Library/six_portfolios_me_op.html",
+      "checked": "2026-12-01",
+      "note": "Candidate family pending historical fundamentals and original portfolio eligibility conventions."
+    },
+    {
+      "id": "nber_volatility_managed",
+      "title": "Volatility Managed Portfolios",
+      "authors": "Alan Moreira; Tyler Muir",
+      "year": 2016,
+      "institution": "Yale School of Management and NBER, United States",
+      "url": "https://www.nber.org/papers/w22208",
+      "method_url": "https://conference.nber.org/confer/2016/LTAMs16/Moreira_Muir.pdf",
+      "checked": "2026-12-01",
+      "note": "Monthly exposure proportional to inverse previous-calendar-month daily-return variance. Project freezes scale on calibration data; caps, inverse-volatility and an extra month of delay are explicitly separate variants."
+    },
+    {
+      "id": "french_factor_data",
+      "title": "U.S. Fama/French five factors and Momentum: daily and monthly research returns",
+      "institution": "Dartmouth College, United States",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+      "checked": "2026-12-01",
+      "note": "Official current-vintage research returns, not constituent holdings. Use official monthly returns directly; compounded daily long-short factor spreads need not reproduce monthly definitions."
+    },
+    {
+      "id": "aqr_industry_momentum",
+      "title": "Do Industries Explain Momentum?",
+      "authors": "Tobias Moskowitz; Mark Grinblatt",
+      "year": 1999,
+      "institution": "University of Chicago and UCLA; hosted by AQR, United States",
+      "url": "https://www.aqr.com/insights/research/journal-article/do-industries-explain-momentum",
+      "checked": "2026-12-01",
+      "note": "Source for further industry-momentum research. Current 12-industry daily-window experiment is not a strict replication of the paper's universe or portfolio design."
+    },
+    {
+      "id": "fed_open_asset_pricing",
+      "title": "Open Source Cross-Sectional Asset Pricing",
+      "authors": "Andrew Y. Chen; Tom Zimmermann",
+      "year": 2021,
+      "institution": "Federal Reserve Board research publication, United States; international coauthorship",
+      "url": "https://www.federalreserve.gov/econres/feds/open-source-cross-sectional-asset-pricing.htm",
+      "method_url": "https://github.com/OpenSourceAP/CrossSection",
+      "checked": "2026-12-01",
+      "note": "Public research and replication metadata. The current registry can differ from the 2021 publication. Imported entries are unreviewed leads; no raw stock characteristics or upstream scripts are downloaded or run."
+    },
+    {
+      "id": "nyu_max",
+      "title": "Maxing Out: Stocks as Lotteries and the Cross-Section of Expected Returns",
+      "authors": "Turan G. Bali; Nusret Cakici; Robert F. Whitelaw",
+      "year": 2011,
+      "institution": "NYU Stern author manuscript, United States",
+      "url": "https://www.nber.org/papers/w14804",
+      "method_url": "https://pages.stern.nyu.edu/~rwhitela/papers/max%20jfe.pdf",
+      "checked": "2026-12-01",
+      "note": "Calendar-month maximum daily return and top-five average; current project uses industry proxies with explicit rank weights, execution delay and coverage requirements."
+    },
+    {
+      "id": "columbia_idiov",
+      "title": "The Cross-Section of Volatility and Expected Returns",
+      "authors": "Andrew Ang; Robert J. Hodrick; Yuhang Xing; Xiaoyan Zhang",
+      "year": 2006,
+      "institution": "Columbia Business School author-hosted publication, United States",
+      "url": "https://business.columbia.edu/faculty/research/cross-section-volatility-and-expected-returns",
+      "method_url": "https://business.columbia.edu/sites/default/files-efs/pubfiles/1096/joff.pdf",
+      "checked": "2026-12-01",
+      "note": "Section II: within-month daily FF3 residual volatility, monthly value-weighted stock quintiles. Current industry study changes universe/weighting and declares sample standard-deviation and coverage conventions."
+    },
+    {
+      "id": "us_fip",
+      "title": "Frog in the Pan: Continuous Information and Momentum",
+      "authors": "Zhi Da; Umit G. Gurun; Mitch Warachka",
+      "year": 2014,
+      "institution": "University of Notre Dame, University of Texas at Dallas, Claremont McKenna College, United States",
+      "url": "https://digitalcommons.chapman.edu/business_articles/115/",
+      "method_url": "https://academicweb.nd.edu/~zda/Frog.pdf",
+      "checked": "2026-12-01",
+      "note": "Author manuscript section 1, equations (1)-(3). Path quality is conditioned on momentum. Project adopts literal printed IDMAG coefficients and explicitly declares its own tie rules and industry portfolio adaptation."
+    },
+    {
+      "id": "us_momentum_crashes",
+      "title": "Momentum Crashes (2016), Section 4.3 and author portfolio documentation",
+      "institution": "Columbia University / Yale University / NBER",
+      "url": "https://www.kentdaniel.net/papers/published/jfe_16.pdf",
+      "data_url": "https://kentdaniel.net/data.php",
+      "construction_url": "https://www.kentdaniel.net/data/momentum/mom_data.pdf"
+    },
+    {
+      "id": "french_monthly_momentum",
+      "title": "Ten portfolios formed monthly on momentum; NYSE breakpoints",
+      "institution": "Dartmouth / Kenneth R. French Data Library",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_10_port_form_pr_12_2.html",
+      "daily_non_equivalence_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_10_port_form_pr_12_2_daily.html"
+    },
+    {
+      "id": "us_value_momentum_everywhere",
+      "title": "Value and Momentum Everywhere (2013), US equity combination motivation",
+      "institution": "AQR / University of Chicago / NYU Stern",
+      "url": "https://w4.stern.nyu.edu/facdir/lpederse/papers/ValMomEverywhere.pdf",
+      "scope": "Only the US factor-combination motivation is used; this project does not reproduce the international portfolios."
+    },
+    {
+      "id": "aqr_momentum_fact_fiction",
+      "title": "Fact, Fiction and Momentum Investing",
+      "authors": "Clifford Asness; Andrea Frazzini; Ronen Israel; Tobias Moskowitz",
+      "year": 2014,
+      "institution": "AQR Capital Management and University of Chicago, United States",
+      "url": "https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/JPM-Fact-Fiction-and-Momentum-Investing.pdf",
+      "checked": "2026-12-01",
+      "note": "Myth 3 and Exhibits 5/6 discuss size-conditioned momentum and value using French portfolios. Original historical release is not reproduced by current revised data."
+    },
+    {
+      "id": "french_size_momentum",
+      "title": "6 Portfolios Formed Monthly on Size and Momentum",
+      "institution": "Dartmouth College, United States",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_6_port_form_sz_pr_12_2.html",
+      "checked": "2026-12-01",
+      "note": "Monthly NYSE median size and 30/70 prior (2-12) return breakpoints. Includes NYSE/AMEX/NASDAQ eligible stocks. Size labels are not microcap exclusions."
+    },
+    {
+      "id": "us_calendar_seasonality",
+      "title": "Seasonality in the Cross-Section of Stock Returns",
+      "authors": "Steven L. Heston; Ronnie Sadka",
+      "year": 2008,
+      "institution": "University of Maryland and University of Washington, United States",
+      "url": "https://doi.org/10.1016/j.jfineco.2007.02.003",
+      "method_url": "https://w4.stern.nyu.edu/finance/docs/pdfs/Seminars/063f-sadka.pdf",
+      "checked": "2026-12-01",
+      "note": "Verified October 2006 author draft hosted by NYU. Annual vs nonannual return lags through 20 years. Project uses industry proxies and separate custom controls, not the paper stock-decile portfolios."
+    },
+    {
+      "id": "french_49_industry_monthly",
+      "title": "49 Industry Portfolios, Monthly",
+      "institution": "Dartmouth College, United States",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_49_ind_port.html",
+      "checked": "2026-12-01",
+      "note": "June SIC classification for subsequent July-June portfolios. Monthly official value-weighted returns; current revised vintage. Full 49-industry slice begins July 1969 because Hlth has earlier missing entries."
+    }
+  ],
+  "factors": [
+    {
+      "id": "momentum_12_2",
+      "name": "跳过最近一个月的动量",
+      "status": "implemented_research",
+      "source_ids": [
+        "french_momentum"
+      ],
+      "parent": null,
+      "formula": "P[t-21] / P[t-252] - 1",
+      "fidelity": "Daily-session approximation of the stock signal; not an exact French portfolio replication.",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "risks": [
+        "calendar-month approximation",
+        "momentum crashes",
+        "size and industry exposures"
+      ],
+      "next_experiment": "Volatility scaling and point-in-time size/industry residualization."
+    },
+    {
+      "id": "reversal_21",
+      "name": "短期反转",
+      "status": "implemented_research",
+      "source_ids": [
+        "french_reversal"
+      ],
+      "parent": null,
+      "formula": "-(P[t] / P[t-21] - 1)",
+      "fidelity": "21-session loser signal; not the published ST_Rev portfolio.",
+      "required_fields": [
+        "total_return_close"
+      ],
+      "risks": [
+        "bid-ask bounce",
+        "turnover and transaction costs",
+        "small-cap exposure"
+      ],
+      "next_experiment": "Skip the latest return, then compare after costs and exposure controls."
+    },
+    {
+      "id": "low_beta_252_proxy",
+      "name": "低 beta 代理信号",
+      "status": "implemented_research",
+      "source_ids": [
+        "aqr_bab"
+      ],
+      "parent": null,
+      "formula": "-Cov_252(r_i, r_market) / Var_252(r_market); min observations 200",
+      "fidelity": "OLS proxy; does not implement the paper's beta estimator, shrinkage, leverage or BAB portfolio weights.",
+      "required_fields": [
+        "total_return_close",
+        "market_close"
+      ],
+      "risks": [
+        "benchmark dependence",
+        "estimation error",
+        "industry concentration"
+      ],
+      "next_experiment": "Industry controls; later implement the full BAB estimator against a separately versioned reference."
+    },
+    {
+      "id": "amihud_21",
+      "name": "非流动性溢价候选",
+      "status": "implemented_research",
+      "source_ids": [
+        "nyu_amihud"
+      ],
+      "parent": null,
+      "formula": "1e6 * mean_21(abs(daily_return) / dollar_volume); min observations 18",
+      "fidelity": "Original daily ratio with a 21-session aggregation research variant; not the paper's annual specification.",
+      "required_fields": [
+        "total_return_close",
+        "dollar_volume"
+      ],
+      "risks": [
+        "small-cap exposure",
+        "capacity and price impact",
+        "high illiquidity may be untradeable"
+      ],
+      "next_experiment": "Log transform, size/industry controls, and liquidity exclusions."
+    },
+    {
+      "id": "momentum_vol_neutral",
+      "name": "波动率调整并中性化的动量",
+      "status": "implemented_research",
+      "source_ids": [
+        "french_momentum"
+      ],
+      "parent": "momentum_12_2",
+      "formula": "neutralize(momentum_12_2 / std_63(daily_return))",
+      "fidelity": "Project hypothesis; not a result claimed by the source.",
+      "required_fields": [
+        "total_return_close",
+        "market_cap",
+        "sector"
+      ],
+      "risks": [
+        "scaling can amplify quiet stocks",
+        "neutral scores do not guarantee neutral portfolios"
+      ],
+      "next_experiment": "Compare parent/variant on a fresh time period without retuning on holdout."
+    },
+    {
+      "id": "reversal_skip1_neutral",
+      "name": "跳过最近一天并中性化的反转",
+      "status": "implemented_research",
+      "source_ids": [
+        "french_reversal"
+      ],
+      "parent": "reversal_21",
+      "formula": "neutralize(-(P[t-1] / P[t-21] - 1))",
+      "fidelity": "Project hypothesis to reduce very short-term effects.",
+      "required_fields": [
+        "total_return_close",
+        "market_cap",
+        "sector"
+      ],
+      "risks": [
+        "may remove genuine signal",
+        "cost sensitivity"
+      ],
+      "next_experiment": "Compare turnover and net returns with the unchanged parent."
+    },
+    {
+      "id": "low_beta_neutral",
+      "name": "市值与行业中性化的低 beta",
+      "status": "implemented_research",
+      "source_ids": [
+        "aqr_bab",
+        "aqr_industry"
+      ],
+      "parent": "low_beta_252_proxy",
+      "formula": "neutralize(low_beta_252_proxy)",
+      "fidelity": "Project residualization variant; not industry-neutral BAB replication.",
+      "required_fields": [
+        "total_return_close",
+        "market_close",
+        "market_cap",
+        "sector"
+      ],
+      "risks": [
+        "residualized ranking may change market beta",
+        "missing point-in-time industry classifications"
+      ],
+      "next_experiment": "Add explicit portfolio beta constraints after a reliable stock data source is selected."
+    },
+    {
+      "id": "amihud_neutral",
+      "name": "去市值与行业暴露的非流动性",
+      "status": "implemented_research",
+      "source_ids": [
+        "nyu_amihud"
+      ],
+      "parent": "amihud_21",
+      "formula": "neutralize(log1p(amihud_21))",
+      "fidelity": "Project hypothesis; a cleaner exposure is not proof of stronger alpha.",
+      "required_fields": [
+        "total_return_close",
+        "dollar_volume",
+        "market_cap",
+        "sector"
+      ],
+      "risks": [
+        "nonlinear size exposure",
+        "execution capacity"
+      ],
+      "next_experiment": "Stress transaction costs and liquidity thresholds on held-out data."
+    },
+    {
+      "id": "blend_equal_weight",
+      "name": "固定等权候选组合",
+      "status": "implemented_research",
+      "source_ids": [
+        "french_momentum",
+        "french_reversal",
+        "aqr_bab",
+        "nyu_amihud"
+      ],
+      "parent": null,
+      "formula": "Mean of centered cross-sectional ranks of the four variants; require at least 3 available components",
+      "fidelity": "Project baseline; fixed weights and directions, no optimization on holdout.",
+      "required_fields": [
+        "total_return_close",
+        "dollar_volume",
+        "market_close",
+        "market_cap",
+        "sector"
+      ],
+      "risks": [
+        "correlated components",
+        "weak single factors may dilute the blend"
+      ],
+      "next_experiment": "Use train-only fitting with nested validation before considering learned weights."
+    },
+    {
+      "id": "volatility_managed_inverse_variance",
+      "name": "方差倒数仓位管理",
+      "status": "implemented_overlay_research",
+      "source_ids": [
+        "nber_volatility_managed",
+        "french_factor_data"
+      ],
+      "parent": null,
+      "formula": "w[m]=c/variance(daily factor returns in month m-lag), lag in {1,2}; c calibrated strictly before holdout",
+      "fidelity": "Published factor-return overlay, not stock alpha. Training-only normalization differs from the paper's full-sample scale. Uncapped multiplier is research-only.",
+      "required_fields": [
+        "published daily factor returns",
+        "published monthly factor returns"
+      ],
+      "risks": [
+        "unbounded leverage",
+        "historical revisions",
+        "publication timing",
+        "unobserved implementation costs"
+      ],
+      "next_experiment": "Retain all six-factor outcomes with joint Sharpe uncertainty and capped counterparts."
+    },
+    {
+      "id": "volatility_managed_cap2",
+      "name": "仓位上限为二的方差倒数管理",
+      "status": "implemented_overlay_research",
+      "source_ids": [
+        "nber_volatility_managed",
+        "french_factor_data"
+      ],
+      "parent": "volatility_managed_inverse_variance",
+      "formula": "min(2, c/lagged monthly daily-return variance)",
+      "fidelity": "Project constrained variant; cap applied after train-only normalization, so volatility is not exactly matched.",
+      "required_fields": [
+        "published daily factor returns",
+        "published monthly factor returns"
+      ],
+      "risks": [
+        "cost proxies",
+        "factor construction costs",
+        "loss of volatility matching"
+      ],
+      "next_experiment": "Fixed one-month versus two-month lag, without selecting using holdout outcomes."
+    },
+    {
+      "id": "volatility_managed_inverse_vol_cap2",
+      "name": "波动率倒数仓位管理对照",
+      "status": "implemented_overlay_research",
+      "source_ids": [
+        "nber_volatility_managed",
+        "french_factor_data"
+      ],
+      "parent": "volatility_managed_inverse_variance",
+      "formula": "min(2, c/sqrt(lagged monthly daily-return variance))",
+      "fidelity": "Project alternative exponent, not the original inverse-variance specification.",
+      "required_fields": [
+        "published daily factor returns",
+        "published monthly factor returns"
+      ],
+      "risks": [
+        "weaker or different response to volatility",
+        "costs",
+        "shared historical test periods"
+      ],
+      "next_experiment": "Retain weak outcomes and compare all predeclared variants jointly."
+    },
+    {
+      "id": "beta_calendar_estimator",
+      "name": "分开估计波动率与相关性的 beta",
+      "status": "implemented_estimator_research",
+      "source_ids": [
+        "aqr_bab"
+      ],
+      "parent": "low_beta_252_proxy",
+      "formula": "beta_TS = corr_5_calendar_years(trailing_3day_log_returns) * std_1_calendar_year(asset_log_return) / std_1_calendar_year(market_log_return); beta_shrunk=0.6*beta_TS+0.4",
+      "fidelity": "Paper-informed estimator with explicit 120 daily volatility and 750 paired three-day correlation endpoint minimums. The industry study is not the original individual-stock replication.",
+      "required_fields": [
+        "total_return_close",
+        "market_close"
+      ],
+      "risks": [
+        "long warmup",
+        "missing paired returns",
+        "estimated beta need not predict realized beta"
+      ],
+      "next_experiment": "Retain OLS/separate-window and raw/shrunk ablations; common shrinkage alone leaves rank portfolios unchanged."
+    },
+    {
+      "id": "bab_rank_scaled",
+      "name": "按 beta 缩放的排名多空组合",
+      "status": "implemented_portfolio_research",
+      "source_ids": [
+        "aqr_bab"
+      ],
+      "parent": "beta_calendar_estimator",
+      "formula": "Long low-beta centered-rank leg / estimated beta_L; short high-beta centered-rank leg / estimated beta_H; cash offsets net stock investment",
+      "fidelity": "Uses monthly rank legs and beta matching in a daily funded research book. Current 12-industry universe, one-close execution delay and cost assumptions differ from the paper.",
+      "required_fields": [
+        "total_return_close",
+        "market_close",
+        "daily_risk_free_return"
+      ],
+      "risks": [
+        "near-zero leg beta creates extreme leverage",
+        "financing and borrow",
+        "bankruptcy",
+        "estimation error"
+      ],
+      "next_experiment": "Keep terminal bankruptcy evidence; do not silently floor beta denominators or discard failed trials."
+    },
+    {
+      "id": "bab_rank_scaled_cap2",
+      "name": "总目标敞口上限为二的 beta 组合",
+      "status": "implemented_portfolio_research",
+      "source_ids": [
+        "aqr_bab"
+      ],
+      "parent": "bab_rank_scaled",
+      "formula": "Uniformly scale BAB target weights by min(1, 2/sum(abs(weights)))",
+      "fidelity": "Project constraint variant. Preserves estimated beta neutrality at signal formation, while fees and intra-month drift can exceed the pre-fee target gross cap.",
+      "required_fields": [
+        "total_return_close",
+        "market_close",
+        "daily_risk_free_return"
+      ],
+      "risks": [
+        "cap does not constrain realized intra-month leverage",
+        "realized market exposure",
+        "weak or negative returns"
+      ],
+      "next_experiment": "Separate risk-control benefits from return improvement and retain all fixed comparisons."
+    },
+    {
+      "id": "quality_minus_junk_backlog",
+      "name": "Quality Minus Junk 待研究",
+      "status": "blocked_on_point_in_time_data",
+      "source_ids": [
+        "aqr_quality"
+      ],
+      "parent": null,
+      "formula": null,
+      "fidelity": "Catalog only; not implemented or evaluated.",
+      "required_fields": [
+        "historical accounting statements",
+        "announcement timestamps",
+        "restatement vintages"
+      ],
+      "risks": [
+        "accounting lookahead",
+        "survivorship bias"
+      ],
+      "next_experiment": "Define the data contract before implementing any signal."
+    },
+    {
+      "id": "operating_profitability_backlog",
+      "name": "经营盈利能力待研究",
+      "status": "blocked_on_point_in_time_data",
+      "source_ids": [
+        "french_profitability"
+      ],
+      "parent": null,
+      "formula": null,
+      "fidelity": "Catalog only; not implemented or evaluated.",
+      "required_fields": [
+        "revenue",
+        "COGS",
+        "SG&A",
+        "interest expense",
+        "book equity",
+        "public release date"
+      ],
+      "risks": [
+        "publication lag",
+        "definition differences"
+      ],
+      "next_experiment": "Reproduce source eligibility rules using publication-time data."
+    },
+    {
+      "id": "calendar_max1",
+      "name": "月内最大日收益反向信号",
+      "status": "implemented_calendar_research",
+      "source_ids": [
+        "nyu_max"
+      ],
+      "parent": null,
+      "formula": "-max(daily simple total returns within the completed month)",
+      "fidelity": "Independent project implementation. Published stock ideas tested as 12- or 49-industry proxies, with gross1 centered-rank weights, next-session execution and zero/one extra formation-month lag. Not exact published portfolios.",
+      "required_fields": [
+        "total_return_close",
+        "eligible"
+      ],
+      "risks": [
+        "12 or 49 aggregated industry portfolios, not individual stocks",
+        "shared historical tests",
+        "publication timing and historical revisions",
+        "costs and beta exposure"
+      ],
+      "next_experiment": "Retain every predeclared outcome; compare paired joint uncertainty and dependence before considering an independent stock-level test.",
+      "upstream_signal_id": "MaxRet"
+    },
+    {
+      "id": "calendar_max5",
+      "name": "月内最高五日收益均值反向信号",
+      "status": "implemented_calendar_research",
+      "source_ids": [
+        "nyu_max"
+      ],
+      "parent": "calendar_max1",
+      "formula": "-mean(five largest daily simple total returns within the completed month)",
+      "fidelity": "Independent project implementation. Published stock ideas tested as 12- or 49-industry proxies, with gross1 centered-rank weights, next-session execution and zero/one extra formation-month lag. Not exact published portfolios.",
+      "required_fields": [
+        "total_return_close",
+        "eligible"
+      ],
+      "risks": [
+        "12 or 49 aggregated industry portfolios, not individual stocks",
+        "shared historical tests",
+        "publication timing and historical revisions",
+        "costs and beta exposure"
+      ],
+      "next_experiment": "Retain every predeclared outcome; compare paired joint uncertainty and dependence before considering an independent stock-level test."
+    },
+    {
+      "id": "calendar_total_vol",
+      "name": "月内低总波动率对照",
+      "status": "implemented_calendar_research",
+      "source_ids": [
+        "columbia_idiov"
+      ],
+      "parent": null,
+      "formula": "-std(daily simple total returns within the completed month, ddof=1)",
+      "fidelity": "Independent project implementation. Published stock ideas tested as 12- or 49-industry proxies, with gross1 centered-rank weights, next-session execution and zero/one extra formation-month lag. Not exact published portfolios.",
+      "required_fields": [
+        "total_return_close",
+        "eligible"
+      ],
+      "risks": [
+        "12 or 49 aggregated industry portfolios, not individual stocks",
+        "shared historical tests",
+        "publication timing and historical revisions",
+        "costs and beta exposure"
+      ],
+      "next_experiment": "Retain every predeclared outcome; compare paired joint uncertainty and dependence before considering an independent stock-level test."
+    },
+    {
+      "id": "calendar_ivol_ff3",
+      "name": "月内 FF3 低特质波动率",
+      "status": "implemented_calendar_research",
+      "source_ids": [
+        "columbia_idiov"
+      ],
+      "parent": null,
+      "formula": "-std(OLS residuals of daily asset excess return ~ 1 + official FF3 Mkt-RF + SMB + HML, ddof=1)",
+      "fidelity": "Independent project implementation. Published stock ideas tested as 12- or 49-industry proxies, with gross1 centered-rank weights, next-session execution and zero/one extra formation-month lag. Not exact published portfolios.",
+      "required_fields": [
+        "total_return_close",
+        "eligible",
+        "official_FF3_daily_Mkt-RF_SMB_HML_RF"
+      ],
+      "risks": [
+        "12 or 49 aggregated industry portfolios, not individual stocks",
+        "shared historical tests",
+        "publication timing and historical revisions",
+        "costs and beta exposure"
+      ],
+      "next_experiment": "Retain every predeclared outcome; compare paired joint uncertainty and dependence before considering an independent stock-level test.",
+      "upstream_signal_id": "IdioVol3F"
+    },
+    {
+      "id": "calendar_max5_residual",
+      "name": "控制波动率和反转后的 MAX5 排名残差",
+      "status": "implemented_calendar_research",
+      "source_ids": [
+        "nyu_max"
+      ],
+      "parent": "calendar_max5",
+      "formula": "Residual of centered rank(max5) ~ 1 + centered rank(total_vol) + centered rank(prior-month reversal), cross-sectionally",
+      "fidelity": "Independent project implementation. Published stock ideas tested as 12- or 49-industry proxies, with gross1 centered-rank weights, next-session execution and zero/one extra formation-month lag. Not exact published portfolios.",
+      "required_fields": [
+        "total_return_close",
+        "eligible"
+      ],
+      "risks": [
+        "12 or 49 aggregated industry portfolios, not individual stocks",
+        "shared historical tests",
+        "publication timing and historical revisions",
+        "costs and beta exposure"
+      ],
+      "next_experiment": "Retain every predeclared outcome; compare paired joint uncertainty and dependence before considering an independent stock-level test."
+    },
+    {
+      "id": "calendar_mom_max5_blend",
+      "name": "动量与 MAX5 残差固定等权融合",
+      "status": "implemented_calendar_research",
+      "source_ids": [
+        "nyu_max",
+        "french_momentum"
+      ],
+      "parent": "calendar_max5_residual",
+      "formula": "0.5*centered rank(momentum_12_2) + 0.5*centered rank(max5_residual), same formation month",
+      "fidelity": "Independent project implementation. Published stock ideas tested as 12- or 49-industry proxies, with gross1 centered-rank weights, next-session execution and zero/one extra formation-month lag. Not exact published portfolios.",
+      "required_fields": [
+        "total_return_close",
+        "eligible"
+      ],
+      "risks": [
+        "12 or 49 aggregated industry portfolios, not individual stocks",
+        "shared historical tests",
+        "publication timing and historical revisions",
+        "costs and beta exposure"
+      ],
+      "next_experiment": "Retain every predeclared outcome; compare paired joint uncertainty and dependence before considering an independent stock-level test."
+    },
+    {
+      "id": "calendar_momentum_12_2",
+      "name": "自然月口径的 12-2 动量",
+      "status": "implemented_calendar_research",
+      "source_ids": [
+        "french_momentum"
+      ],
+      "parent": "momentum_12_2",
+      "formula": "month-end total-return price[m-1] / price[m-12] - 1",
+      "fidelity": "Independent project implementation. Published stock ideas tested as 12- or 49-industry proxies, with gross1 centered-rank weights, next-session execution and zero/one extra formation-month lag. Not exact published portfolios.",
+      "required_fields": [
+        "total_return_close",
+        "eligible"
+      ],
+      "risks": [
+        "12 or 49 aggregated industry portfolios, not individual stocks",
+        "shared historical tests",
+        "publication timing and historical revisions",
+        "costs and beta exposure"
+      ],
+      "next_experiment": "Retain every predeclared outcome; compare paired joint uncertainty and dependence before considering an independent stock-level test."
+    },
+    {
+      "id": "path_momentum_control",
+      "name": "收益路径实验：固定动量对照",
+      "status": "implemented_path_research",
+      "source_ids": [
+        "us_fip",
+        "french_momentum"
+      ],
+      "parent": "calendar_momentum_12_2",
+      "formula": "PRET12=P[end(m-1)]/P[end(m-13)]-1; separate PRET11=P[end(m-1)]/P[end(m-12)]-1. Twelve full months or eleven full months before skipped month m.",
+      "fidelity": "Independent industry adaptation: monthly holdings, momentum terciles and within-leg halves or rank tilts. Not the original stock quintiles and six-month overlapping portfolios. IDMAG uses project average-rank tie conventions.",
+      "required_fields": [
+        "total_return_close",
+        "eligible",
+        "daily_RF_for_funding"
+      ],
+      "risks": [
+        "Industry aggregation changes stock-level mechanisms",
+        "Shared historical tests and revised source vintages",
+        "Conditional sorts can change momentum strength and concentration",
+        "Borrow and trading costs are scenario assumptions, not measured constituent costs"
+      ],
+      "next_experiment": "Keep all eight predetermined books and three cost scenarios; compare ID tilt to the fixed twelve-month momentum baseline and continuous versus discrete without choosing a winner on reused holdout history."
+    },
+    {
+      "id": "path_id",
+      "name": "条件动量：收益方向连续性 ID",
+      "status": "implemented_path_research",
+      "source_ids": [
+        "us_fip"
+      ],
+      "parent": "path_momentum_control",
+      "formula": "ID=sign(PRET12)*(N_negative-N_positive)/N_valid; low ID preferred within both winner and loser momentum legs.",
+      "fidelity": "Independent industry adaptation: monthly holdings, momentum terciles and within-leg halves or rank tilts. Not the original stock quintiles and six-month overlapping portfolios. IDMAG uses project average-rank tie conventions.",
+      "required_fields": [
+        "total_return_close",
+        "eligible",
+        "daily_RF_for_funding"
+      ],
+      "risks": [
+        "Industry aggregation changes stock-level mechanisms",
+        "Shared historical tests and revised source vintages",
+        "Conditional sorts can change momentum strength and concentration",
+        "Borrow and trading costs are scenario assumptions, not measured constituent costs"
+      ],
+      "next_experiment": "Keep all eight predetermined books and three cost scenarios; compare ID tilt to the fixed twelve-month momentum baseline and continuous versus discrete without choosing a winner on reused holdout history."
+    },
+    {
+      "id": "path_idz",
+      "name": "条件动量：剔除零收益日的 IDZ",
+      "status": "implemented_path_research",
+      "source_ids": [
+        "us_fip"
+      ],
+      "parent": "path_id",
+      "formula": "IDZ=sign(PRET12)*(N_negative-N_positive)/(N_negative+N_positive); all-zero denominator is missing.",
+      "fidelity": "Independent industry adaptation: monthly holdings, momentum terciles and within-leg halves or rank tilts. Not the original stock quintiles and six-month overlapping portfolios. IDMAG uses project average-rank tie conventions.",
+      "required_fields": [
+        "total_return_close",
+        "eligible",
+        "daily_RF_for_funding"
+      ],
+      "risks": [
+        "Industry aggregation changes stock-level mechanisms",
+        "Shared historical tests and revised source vintages",
+        "Conditional sorts can change momentum strength and concentration",
+        "Borrow and trading costs are scenario assumptions, not measured constituent costs"
+      ],
+      "next_experiment": "Keep all eight predetermined books and three cost scenarios; compare ID tilt to the fixed twelve-month momentum baseline and continuous versus discrete without choosing a winner on reused holdout history."
+    },
+    {
+      "id": "path_idmag",
+      "name": "条件动量：幅度加权连续性 IDMAG",
+      "status": "implemented_path_research",
+      "source_ids": [
+        "us_fip"
+      ],
+      "parent": "path_id",
+      "formula": "IDMAG=-sign(PRET12)*sum_integer(sign(r)*(5-q))/(15*N); q=min(4,5*(2*average_rank(abs(r))-1)//(2*N)). Literal printed equation (2), no extra normalization; one division after integer summation preserves theoretical score ties.",
+      "fidelity": "Independent industry adaptation: monthly holdings, momentum terciles and within-leg halves or rank tilts. Not the original stock quintiles and six-month overlapping portfolios. Project average-rank tie conventions with integer coefficient aggregation; input returns are not rounded or repaired.",
+      "required_fields": [
+        "total_return_close",
+        "eligible",
+        "daily_RF_for_funding"
+      ],
+      "risks": [
+        "Industry aggregation changes stock-level mechanisms",
+        "Shared historical tests and revised source vintages",
+        "Conditional sorts can change momentum strength and concentration",
+        "Borrow and trading costs are scenario assumptions, not measured constituent costs"
+      ],
+      "next_experiment": "Keep all eight predetermined books and three cost scenarios; compare ID tilt to the fixed twelve-month momentum baseline and continuous versus discrete without choosing a winner on reused holdout history."
+    },
+    {
+      "id": "momentum_crash_overlay",
+      "name": "Momentum crash mean/variance overlay",
+      "status": "implemented_published_momentum_research",
+      "source_ids": [
+        "us_momentum_crashes"
+      ],
+      "parent": "momentum_12_2",
+      "formula": "mu = expanding OLS(WML ~ 1 + bear24m * marketVariance126); w = fixed calibrationScale * mu / WMLVariance126, capped to [-2,2] or [0,2].",
+      "fidelity": "Author-published US stock momentum deciles; two breakpoint conventions. Independent lag-2 adaptation with lag-1 diagnostic. Original 2017 portfolio vintage combined with current French market. Not an exact reproduction or new independent holdout.",
+      "required_fields": [
+        "author_daily_decile_returns",
+        "author_monthly_decile_returns",
+        "daily_market_excess_return",
+        "daily_RF"
+      ],
+      "risks": [
+        "Published daily/monthly legs differ beyond rounding",
+        "Historical sample already observed by authors and other research",
+        "Proxy constituent costs and uncertain borrow availability",
+        "Multiplier cap 2 means gross exposure up to 4"
+      ],
+      "next_experiment": "Keep all twelve fixed books, three cost scenarios and all 1/3/6-month uncertainty results; primary dynamic signed lag2 versus inverse volatility lag2, not just static momentum."
+    },
+    {
+      "id": "momentum_monthly_risk",
+      "name": "Monthly momentum risk adaptation",
+      "status": "implemented_published_monthly_momentum",
+      "source_ids": [
+        "us_momentum_crashes",
+        "french_monthly_momentum"
+      ],
+      "parent": "momentum_crash_overlay",
+      "formula": "Use 6/12-month sample variance of the same published monthly WML spread; fixed inverse-volatility, inverse-variance and expanding-mean/variance multipliers. Frozen 1950-1989 normalization and cap.",
+      "fidelity": "Monthly-risk adaptation, not the original daily-variance model. French daily momentum reforms daily and is not interchangeable with monthly momentum. Evaluation after publication uses revised, previously observed market history.",
+      "required_fields": [
+        "monthly_NYSE_breakpoint_decile_returns",
+        "daily_market_excess_return",
+        "daily_RF"
+      ],
+      "risks": [
+        "Few monthly observations create noisy risk estimates",
+        "Post-publication historical dates are not a fresh local holdout",
+        "Current data vintage includes revisions",
+        "Costs and leverage remain hypothetical spread scenarios"
+      ],
+      "next_experiment": "Keep one static and ten fixed overlays. Jointly report fourteen contrasts on 2017 onward history, including dynamic versus inverse-volatility and inverse-variance. Do not select a variance window using outcomes."
+    },
+    {
+      "id": "published_factor_mixture",
+      "name": "US momentum, value and operating profitability blends",
+      "status": "implemented_published_factor_mixture",
+      "source_ids": [
+        "us_value_momentum_everywhere",
+        "french_factor_data"
+      ],
+      "parent": "blend_equal_weight",
+      "formula": "Monthly spread=sum(weight_j*factor_j), factors Mom/HML/RMW. Nonnegative simplex weights: equal, calibration inverse-volatility, or 50%-diagonal-shrunk minimum variance; fixed and trailing 60-month lag2 controls.",
+      "fidelity": "Published US factor allocation, not original paper portfolios or combined stock signals. Operating profitability RMW is not full Quality Minus Junk.",
+      "required_fields": [
+        "monthly_US_Mom_HML_RMW",
+        "monthly_Mkt_RF_SMB_CMA_for_descriptive_diagnostics"
+      ],
+      "risks": [
+        "Input factor overlap and constituent costs unknown",
+        "Constant blends are algebraically spanned by their factors, not new alpha",
+        "Risk estimation and current revised histories",
+        "Inverse volatility does not generally equalize correlated risk contributions"
+      ],
+      "next_experiment": "Retain all ten predeclared books and thirteen joint comparisons, including simpler equal weights and single-factor controls; inspect realized contributions and reused post-2016 history without choosing weights on results."
+    },
+    {
+      "id": "size_conditioned_momentum",
+      "name": "Size-conditioned US momentum and weighting diagnostics",
+      "status": "implemented_published_size_momentum_diagnostic",
+      "source_ids": [
+        "aqr_momentum_fact_fiction",
+        "french_size_momentum"
+      ],
+      "parent": "momentum_12_2",
+      "formula": "Fixed small-share 0, 0.5 or 1 times small winner-minus-loser plus remaining share times big winner-minus-loser; compare value/equal weighted monthly 2x3 portfolios.",
+      "fidelity": "Published size/weighting decomposition, not original paper data release, stock IC, microcap exclusion or a learned neutralized signal.",
+      "required_fields": [
+        "monthly_size_momentum_value_and_equal_weighted_group_returns",
+        "monthly_RF_Mkt_RF_SMB",
+        "published_monthly_Mom_identity_control"
+      ],
+      "risks": [
+        "Current revised and reused historical data",
+        "No individual constituents, turnover or actual cost differences",
+        "NYSE median groups do not isolate microcaps",
+        "Descriptive regression alpha is not a tested new factor"
+      ],
+      "next_experiment": "Retain all six fixed books and seven joint comparisons. Primary: VW big versus VW size-balanced. Attribute winner/loser excess returns and compare historical, bridge and post-2016 periods without selecting size weights."
+    },
+    {
+      "id": "size_momentum_market_hedge",
+      "name": "Causal size-momentum market hedge with gross-normalized controls",
+      "status": "implemented_published_portfolio_market_hedge",
+      "source_ids": [
+        "us_momentum_crashes",
+        "french_size_momentum"
+      ],
+      "parent": "size_conditioned_momentum",
+      "formula": "b=cov(W-L,Mkt-RF)/var(Mkt-RF), w=2/(2+abs(b)), h=-b*w; monthly spread=w*(W-L)+h*(Mkt-RF). Frozen 1964-1989 and rolling 60-month lag2 estimates versus unhedged.",
+      "fidelity": "Past monthly aggregate estimates only. Not original daily-paper replication, future realized beta hedging, constituent neutrality or new stock alpha.",
+      "required_fields": [
+        "hash_verified_prior_size_momentum_input_report"
+      ],
+      "risks": [
+        "Monthly beta may miss rapid or nonlinear loser exposure changes",
+        "Market allocation can raise performance without new alpha",
+        "Target-cost proxies omit constituent turnover and real short constraints",
+        "Original input report must accompany referenced experiments"
+      ],
+      "next_experiment": "Retain nine fixed books and nine joint comparisons. Primary balanced rolling versus frozen hedge. Attribute market contribution and preserve all weak results."
+    },
+    {
+      "id": "causal_hedge_static_controls",
+      "name": "Pre-evaluation static controls for momentum market hedges",
+      "status": "implemented_causal_static_control_study",
+      "source_ids": [
+        "us_momentum_crashes",
+        "french_size_momentum"
+      ],
+      "parent": "size_momentum_market_hedge",
+      "formula": "Compare rolling 60-month lag2 targets with their launch-frozen target and their 1990-2016 mean target normalized to gross 2. Use no evaluation returns to fit static controls.",
+      "fidelity": "Follow-up after prior results; causal targets do not restore an untouched research holdout. Incremental updating and static market allocation are evaluated separately.",
+      "required_fields": [
+        "hash_verified_prior_size_momentum_input_report"
+      ],
+      "risks": [
+        "Same historical sample used to motivate these controls",
+        "Long bootstrap blocks have few effective chunks",
+        "Different seeds measure Monte Carlo variation, not independent markets",
+        "Proxy execution costs and revised source histories"
+      ],
+      "next_experiment": "Retain twelve books, fifteen contrasts, five block lengths and two seeds. Primary rolling versus launch-frozen; do not promote rolling solely for beating unhedged."
+    },
+    {
+      "id": "industry_calendar_seasonality",
+      "name": "Calendar-seasonal industry return proxies and controls",
+      "status": "implemented_fixed_industry_seasonality_study",
+      "source_ids": [
+        "us_calendar_seasonality",
+        "french_49_industry_monthly"
+      ],
+      "formula": "Compare 5/20-year annual-lag averages, nonannual reversal, annual-minus-nonannual gaps, contemporaneous momentum/volatility rank residuals and a fixed momentum blend. All inputs end no later than t-2.",
+      "fidelity": "Custom industry research adaptation, not stock-level paper replication. Funded monthly aggregate accounting does not establish investability.",
+      "required_fields": [
+        "complete_monthly_industry_total_returns",
+        "published_monthly_RF_FF3_Mom"
+      ],
+      "risks": [
+        "Revised sources and reused U.S. history",
+        "Industry aggregate proxies hide constituent costs and stock exposures",
+        "Twenty annual observations are a small effective sample",
+        "Experimental studentized inference does not certify market coverage"
+      ],
+      "next_experiment": "Retain eight books and ten fixed comparisons; evaluate costs, long-term reversal, momentum and volatility controls without choosing a winner on evaluation history."
+    }
+  ]
+}

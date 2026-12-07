@@ -1,0 +1,15 @@
+schema_version = 1
+name = "Synthetic seasonality engineering check"
+allow_network = false
+
+[[steps]]
+id = "study"
+operation = "synthetic_seasonality"
+[steps.parameters]
+seed = 781
+bootstrap_repeats = 99
+
+[[steps]]
+id = "verify"
+operation = "verify_study"
+input_step = "study"

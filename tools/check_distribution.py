@@ -1,0 +1,280 @@
+"""Offline wheel delivery gate; uses installed build tools, never creates a venv.
+
+Run ``python -B tools/check_distribution.py`` to build/install/smoke-test a wheel
+in a disposable directory outside the checkout. Run with ``--unit-tests`` for
+the repository suite with Python network audit events denied. Dependency setup
+is a separate CI step; this tool neither resolves nor downloads dependencies.
+
+Python audit hooks are regression guards, not an operating-system sandbox.
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import configparser
+from email.parser import BytesParser
+import hashlib
+import importlib.metadata
+import json
+import os
+from pathlib import Path, PurePosixPath
+import platform
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import tomllib
+import unittest
+import zipfile
+
+
+NETWORK_EVENTS = frozenset({
+    'socket.connect', 'socket.sendto', 'socket.sendmsg',
+    'socket.getaddrinfo', 'socket.gethostbyname', 'socket.gethostbyaddr',
+    'urllib.Request',
+})
+
+# Installed via PYTHONPATH into fresh child interpreters, including pip's build
+# subprocesses. A caught attempt still fails at exit; silently swallowing the
+# guard exception cannot make an import or CLI smoke check pass.
+GUARD_SOURCE = '''import atexit, os, sys
+_network_events = frozenset(%r)
+_mutations = frozenset({'os.mkdir', 'os.remove', 'os.rmdir', 'os.rename',
+    'os.link', 'os.symlink', 'os.truncate', 'os.chmod', 'os.chown', 'os.utime'})
+_readonly = os.environ.get('DIGALPHA_DIST_READ_ONLY') == '1'
+_violations = []
+def _audit(event, args):
+    forbidden = event in _network_events
+    if _readonly:
+        forbidden = forbidden or event in _mutations or event in {'subprocess.Popen', 'socket.bind'}
+        if event == 'open':
+            mode = args[1] or ''
+            flags = args[2] or 0
+            forbidden = forbidden or any(c in mode for c in 'wax+') or bool(
+                flags & (os.O_WRONLY | os.O_RDWR | os.O_APPEND | os.O_CREAT | os.O_TRUNC))
+    if forbidden:
+        _violations.append(event)
+        raise RuntimeError('Distribution audit denied: ' + event)
+def _finish():
+    if _violations:
+        sys.stderr.write('Distribution audit violation(s): ' + ', '.join(_violations) + '\\n')
+        sys.stderr.flush()
+        os._exit(91)
+sys.addaudithook(_audit)
+sys._digalpha_distribution_guard = True
+atexit.register(_finish)
+''' % sorted(NETWORK_EVENTS)
+
+
+def project_metadata(root: Path) -> dict:
+    """Read version declarations without executing source package code."""
+    config = tomllib.loads((root / 'pyproject.toml').read_text(encoding='utf-8'))
+    project = config['project']
+    tree = ast.parse((root / 'digalpha' / '__init__.py').read_text(encoding='utf-8'))
+    versions = [node.value.value for node in tree.body if isinstance(node, ast.Assign)
+                and any(isinstance(t, ast.Name) and t.id == '__version__' for t in node.targets)
+                and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str)]
+    if project.get('name') != 'digalpha' or versions != [project.get('version')]:
+        raise ValueError('Project and package version declarations must agree.')
+    if project.get('scripts', {}).get('digalpha') != 'digalpha.cli:main':
+        raise ValueError('The digalpha console entry point is missing or changed.')
+    return {'name': project['name'], 'version': versions[0],
+            'requires_python': project['requires-python']}
+
+
+def verify_wheel(wheel: Path, expected: dict, catalog: bytes) -> dict:
+    """Reject missing resources, inconsistent versions and unrelated payloads."""
+    with zipfile.ZipFile(wheel) as archive:
+        members = archive.infolist()
+        names = [member.filename for member in members]
+        if len(names) != len(set(names)) or sum(m.file_size for m in members) > 8*1024**2:
+            raise ValueError('Duplicate or oversized wheel payload.')
+        dist_info = {PurePosixPath(name).parts[0] for name in names if '.dist-info/' in name}
+        if len(dist_info) != 1:
+            raise ValueError('Expected one wheel metadata directory.')
+        metadata_root = next(iter(dist_info))
+        for member in members:
+            path = PurePosixPath(member.filename)
+            if (path.is_absolute() or '..' in path.parts or '\\' in member.filename
+                    or not path.parts or path.parts[0] not in {'digalpha', metadata_root}
+                    or stat.S_ISLNK(member.external_attr >> 16)):
+                raise ValueError('Unexpected or unsafe wheel member: ' + member.filename)
+        required = {'digalpha/__init__.py', 'digalpha/__main__.py', 'digalpha/catalog.json',
+                    metadata_root+'/METADATA', metadata_root+'/entry_points.txt'}
+        if not required.issubset(names):
+            raise ValueError('Wheel is missing the module, catalog or entry point metadata.')
+        metadata = BytesParser().parsebytes(archive.read(metadata_root+'/METADATA'))
+        for field, value in (('Name', expected['name']), ('Version', expected['version']),
+                             ('Requires-Python', expected['requires_python'])):
+            if metadata.get_all(field) != [value]:
+                raise ValueError('Wheel metadata mismatch: ' + field)
+        entries = configparser.ConfigParser(interpolation=None)
+        entries.read_string(archive.read(metadata_root+'/entry_points.txt').decode('utf-8'))
+        if entries.get('console_scripts', 'digalpha', fallback=None) != 'digalpha.cli:main':
+            raise ValueError('Wheel console entry point does not target digalpha.cli:main.')
+        if archive.read('digalpha/catalog.json') != catalog:
+            raise ValueError('Packaged catalog differs from the source resource.')
+        return {'wheel_bytes': wheel.stat().st_size, 'wheel_members': len(names),
+                'catalog_sha256': hashlib.sha256(catalog).hexdigest()}
+
+
+def offline_environment(guard: Path, target: Path | None = None, *, readonly=False) -> dict:
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith('PIP_')}
+    env.update({'PIP_NO_INDEX': '1', 'PIP_DISABLE_PIP_VERSION_CHECK': '1',
+                'PIP_NO_CACHE_DIR': '1', 'PIP_CONFIG_FILE': os.devnull,
+                'PYTHONPATH': os.pathsep.join(str(p) for p in (guard, target) if p is not None),
+                'PYTHONNOUSERSITE': '1', 'PYTHONDONTWRITEBYTECODE': '1',
+                'PYTHONIOENCODING': 'utf-8', 'PYTHONUTF8': '1',
+                'DIGALPHA_DIST_READ_ONLY': '1' if readonly else '0'})
+    return env
+
+
+def _run(arguments: list[str], *, cwd: Path, env: dict, timeout=180) -> str:
+    result = subprocess.run([sys.executable, '-B', *arguments], cwd=cwd, env=env,
+                            capture_output=True, text=True, encoding='utf-8', timeout=timeout)
+    if result.returncode:
+        raise RuntimeError('Delivery check subprocess failed (' + str(result.returncode) + '):\n'
+                           + result.stderr[-4000:] + '\n' + result.stdout[-2000:])
+    return result.stdout
+
+
+def _manifest(directory: Path) -> dict:
+    return {str(p.relative_to(directory)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in directory.rglob('*') if p.is_file()}
+
+
+def check_distribution(root: Path) -> dict:
+    root = root.resolve()
+    expected = project_metadata(root)
+    catalog = (root/'digalpha'/'catalog.json').read_bytes()
+    if len(catalog) > 2*1024**2:
+        raise ValueError('Catalog exceeds the resource size limit.')
+    # Build outputs and installation never touch the checkout or current Python
+    # environment. TemporaryDirectory only removes the directory it created.
+    with tempfile.TemporaryDirectory(prefix='digalpha-distribution-') as temporary:
+        temporary_root = Path(temporary).resolve()
+        if temporary_root.is_relative_to(root):
+            raise ValueError('Set the system temporary directory outside the checkout for this check.')
+        staging, wheelhouse, target, work, guard = [temporary_root/name for name in
+                                                   ('source', 'wheels', 'installed', 'work', 'guard')]
+        for path in (staging, wheelhouse, target, work, guard):
+            path.mkdir()
+        package_files = list((root/'digalpha').rglob('*'))
+        if any(p.is_symlink() for p in package_files) or sum(p.stat().st_size for p in package_files if p.is_file()) > 8*1024**2:
+            raise ValueError('Refusing a symlinked or oversized package source tree.')
+        shutil.copytree(root/'digalpha', staging/'digalpha',
+                        ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '*.pyo'))
+        for name in ('pyproject.toml', 'README.md', 'LICENSE', 'LICENSE.txt', 'LICENSE.md'):
+            source = root/name
+            if source.exists():
+                if source.is_symlink() or source.stat().st_size > 2*1024**2:
+                    raise ValueError('Unexpected build metadata file: ' + name)
+                shutil.copy2(source, staging/name)
+        (guard/'sitecustomize.py').write_text(GUARD_SOURCE, encoding='utf-8')
+        environment = offline_environment(guard)
+        _run(['-m', 'pip', 'wheel', '--no-build-isolation', '--no-deps', '--no-index',
+              '--no-cache-dir', '--wheel-dir', str(wheelhouse), str(staging)], cwd=work, env=environment)
+        wheels = list(wheelhouse.glob('*.whl'))
+        if len(wheels) != 1:
+            raise ValueError('Expected exactly one built wheel.')
+        wheel_info = verify_wheel(wheels[0], expected, catalog)
+        _run(['-m', 'pip', 'install', '--no-deps', '--no-index', '--no-cache-dir', '--no-compile',
+              '--target', str(target), str(wheels[0])], cwd=work, env=environment)
+        baseline = _manifest(target)
+        environment = offline_environment(guard, target, readonly=True)
+        probe = '''import hashlib, importlib.metadata, importlib.resources, json, pathlib, sys
+import digalpha
+target = pathlib.Path(sys.argv[1]).resolve()
+assert getattr(sys, '_digalpha_distribution_guard', False), 'Audit guard did not load'
+assert pathlib.Path(digalpha.__file__).resolve().is_relative_to(target), 'Imported checkout instead of installed wheel'
+distribution = importlib.metadata.distribution('digalpha')
+assert pathlib.Path(distribution.locate_file('')).resolve() == target, 'Metadata came from another installation'
+resource = importlib.resources.files('digalpha').joinpath('catalog.json').read_bytes()
+print(json.dumps({'version':digalpha.__version__, 'metadata_version':distribution.version,
+ 'catalog_sha256':hashlib.sha256(resource).hexdigest(), 'guard_loaded':True,
+ 'import_from_installed_target':True}))
+'''
+        imported = json.loads(_run(['-c', probe, str(target)], cwd=work, env=environment))
+        if (imported['version'] != expected['version'] or imported['metadata_version'] != expected['version']
+                or imported['catalog_sha256'] != wheel_info['catalog_sha256']):
+            raise ValueError('Installed import/resource/version disagrees with the built wheel.')
+        help_output = _run(['-m', 'digalpha', '--help'], cwd=work, env=environment)
+        if 'usage:' not in help_output or 'catalog' not in help_output:
+            raise ValueError('Installed module did not expose the expected help interface.')
+        installed_catalog = json.loads(_run(['-m', 'digalpha', 'catalog'], cwd=work, env=environment))
+        if installed_catalog != json.loads(catalog):
+            raise ValueError('Installed catalog command did not return the packaged resource.')
+        if _manifest(target) != baseline or any(work.iterdir()):
+            raise ValueError('Import/help/catalog modified the installation or working directory.')
+        # Exercise the installed package as a complete offline application.
+        # Research writes are confined to this disposable working directory.
+        config=work/'workflow.toml'
+        config.write_text((root/'examples/workflows/synthetic-seasonality.toml').read_text(encoding='utf-8'),encoding='utf-8')
+        environment=offline_environment(guard,target,readonly=False)
+        store=work/'research'
+        def cli(*args):
+            return json.loads(_run(['-m','digalpha',*map(str,args)],cwd=work,env=environment))
+        operations=cli('operations')
+        workflow=cli('--store',store,'workflow',config)
+        prior=_manifest(store)
+        resumed=cli('--store',store,'workflow',config,'--resume',workflow['job_id'])
+        if workflow['status']!='completed' or resumed['reused_completed_steps']!=2 or _manifest(store)!=prior:
+            raise ValueError('Installed workflow completion or idempotent resume failed.')
+        if cli('--store',store,'doctor')['status']!='healthy':
+            raise ValueError('Installed workflow store failed health verification.')
+        snapshot=work/'snapshot.zip'; restored=work/'restored'
+        cli('--store',store,'snapshot-export',snapshot)
+        restored_result=cli('snapshot-restore',snapshot,restored)
+        if restored_result['health']['status']!='healthy':
+            raise ValueError('Installed snapshot restoration failed health verification.')
+        if cli('--store',restored,'workflow-status',workflow['job_id'])['status']!='completed':
+            raise ValueError('Installed restored workflow receipt is not valid.')
+        if _manifest(target)!=baseline:
+            raise ValueError('Research commands changed the installed package.')
+        result = {'status':'passed', 'project':expected, **wheel_info, **imported,
+                  'python':platform.python_version(), 'platform':platform.system(),
+                  'build_tools':{name:importlib.metadata.version(name) for name in ('pip','setuptools','wheel')},
+                  'commands_verified':['python -m digalpha --help','python -m digalpha catalog'],
+                  'installed_workflow_steps':len(workflow['completed_steps']),
+                  'installed_operations':sorted(operations),
+                  'installed_resume_unchanged':True,'installed_snapshot_roundtrip':True,
+                  'catalog_cards':len(installed_catalog['factors']),
+                  'network_attempts':0, 'import_cli_write_attempts':0,
+                  'checkout_used_for_import':False, 'dependencies_downloaded':False,
+                  'isolated_installation':'temporary --target; existing runtime dependencies reused, no venv',
+                  'guard_scope':'Python network/file-mutation audit events; not an OS sandbox',
+                  'temporary_artifacts_cleaned':True}
+    return result
+
+
+def run_unit_tests(root: Path, pattern='test*.py') -> bool:
+    root = root.resolve()
+    sys.path.insert(0, str(root))
+    violations = []
+    def deny_network(event, args):
+        if event in NETWORK_EVENTS:
+            violations.append(event)
+            raise RuntimeError('Unit-test network access denied: ' + event)
+    sys.addaudithook(deny_network)
+    suite = unittest.defaultTestLoader.discover(str(root/'tests'), pattern=pattern)
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    if violations:
+        print('Network attempts during unit tests: '+', '.join(violations), file=sys.stderr)
+    return result.wasSuccessful() and not violations
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source-root', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--unit-tests', action='store_true')
+    parser.add_argument('--pattern', default='test*.py')
+    args = parser.parse_args(argv)
+    if args.unit_tests:
+        return 0 if run_unit_tests(args.source_root, args.pattern) else 1
+    print(json.dumps(check_distribution(args.source_root), ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

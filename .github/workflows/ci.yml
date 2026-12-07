@@ -1,0 +1,41 @@
+name: Python delivery checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: delivery-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-package:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ['3.11', '3.13']
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # Only environment setup uses the package index. Both checks below deny
+      # Python network events; the wheel build/install also use --no-index.
+      - name: Install declared runtime and build dependencies
+        run: python -B -c "import pathlib, subprocess, sys, tomllib; p=tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8')); subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--no-input', *p['build-system']['requires'], 'wheel', *p['project']['dependencies']])"
+      - name: Unit tests without network access
+        run: python -B tools/check_distribution.py --unit-tests
+      - name: Build and validate installed wheel outside the checkout
+        run: python -B tools/check_distribution.py
