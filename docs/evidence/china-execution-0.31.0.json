@@ -1,0 +1,3340 @@
+{
+  "release": "0.31.0",
+  "checked_date": "2026-12-07",
+  "report_file": "run-20261207T153957Z-d8416282.json",
+  "report_sha256": "43e1b8978f78428380f55ec3bd238d40acad2499597605c74e62424e720f7d20",
+  "implementation_sha256": "ded6da797053d9c8474af0f5bccd19eae08a2ac26ab367ebcf99a2e9b0fc1a82",
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3"
+  },
+  "scope": "Quote-gap diagnosis and conditional long-only accounting; not certified historical execution",
+  "protocol": {
+    "id": "cn_amplitude_execution_v1",
+    "signals": {
+      "schema_version": 1,
+      "id": "cn_ideal_amplitude_v3",
+      "lookback": 20,
+      "tail_fraction": 0.25,
+      "minimum_valid_window_days": 20,
+      "minimum_cross_section": 40,
+      "winsor_percentiles": [
+        1,
+        99
+      ],
+      "calendar": "Union of Qlib and mutually matching context calendars; absent Qlib sessions have unknown prices, never compressed away.",
+      "signal_timing": "Month-end close; entry next session open; exit session after following month-end.",
+      "membership": "Recorded membership at signal date only; never extrapolate terminal membership.",
+      "universe_filter": "All candidates share finite past features, positive market cap, known industry and restriction=0 at signal.",
+      "ties": "Fractional boundary weights shared equally among all ties; no security-code tiebreak.",
+      "development_signal_last": "2016-12-31",
+      "historical_evaluation_signal_last": "2020-05-15",
+      "post_publication_signal_first": "2020-05-16",
+      "selection": "None: fixed candidates and parameters; no model search.",
+      "primary_comparison": [
+        "ideal_controls",
+        "ideal_size_industry"
+      ],
+      "comparisons": [
+        [
+          "ideal",
+          "amplitude"
+        ],
+        [
+          "ideal_size_industry",
+          "ideal"
+        ],
+        [
+          "ideal_controls",
+          "ideal_size_industry"
+        ]
+      ],
+      "costs_bps_per_side": [
+        0,
+        10,
+        30
+      ],
+      "cost_basis": "Monthly target changes versus drifted prior holdings; initial entry and final liquidation charged.",
+      "inference": "Joint circular-block mean bands on three paired top-quintile gross-return differences; 3-month blocks.",
+      "bootstrap_repeats": 999,
+      "seed": 829,
+      "market_validation": "historical_exploration_not_untouched_holdout",
+      "missing_outcomes": "A common-universe missing future endpoint invalidates all outcomes for that month; no outcome-based stock filtering.",
+      "insufficient_universe": "Retain the month as unavailable for every candidate; never silently remove calendar periods.",
+      "execution": "Theoretical marked-price research: limit/suspension restrictions audited, no claim of fillable portfolios or borrow availability."
+    },
+    "costs_bps_per_side": [
+      0,
+      10,
+      30
+    ],
+    "selection": "None; four unchanged signals, one equal-weight reference, all fee scenarios.",
+    "orders": "Targets fixed at signal close; one rebalance attempt at next calendar-session open; no intramonth retries.",
+    "execution": "Conditional quote/restriction scenario: opening quote positive and combined restriction=0; sells before proportional cash-limited buys.",
+    "timing_limitation": "The snapshot does not certify pre-open availability of restriction flags; results are conditional scenarios, not verified fills.",
+    "valuation": "Only held positions require marks. Carry prior close only with explicit confirmed suspension; unresolved held quote freezes rebalance and makes NAV unknown.",
+    "unavailable_signal": "Hold existing positions and cash; do not restart, liquidate or exclude the calendar month.",
+    "fees": "Actual scenario cash debit on executed notional; no leverage, no shorting, no redistribution of blocked buy targets.",
+    "units": "Fractional units of the adjusted source price, not exchange shares; lot sizes and corporate-action cash flows are not certified.",
+    "returns": "Pre-rebalance NAV to next pre-rebalance NAV; initial fees included, final attempted liquidation fees included in final interval.",
+    "terminal": "Blocked final sales remain held; terminal marked wealth is distinct from realized cash.",
+    "inference": "Joint block mean bands over nine predeclared paired improvements (three contrasts times three costs); no gap compression.",
+    "market_validation": "reused_history_conditional_execution_not_promoted",
+    "bootstrap_repeats": 999
+  },
+  "data_identity": {
+    "provider": "user_supplied_qlib_zip_and_wide_csv",
+    "research_domain": "cn_equity",
+    "source_scope": "cn_csi500_ideal_amplitude_v1",
+    "archive": {
+      "file": "qlib_data_cn_1d_v3_latest.zip",
+      "bytes": 240739135,
+      "sha256": "018a0ce1b7f7c8c429f19d1cdbe1429d0297c6c4a881c631dfaeb95ecd05306a"
+    },
+    "context_references": [
+      {
+        "file": "S_DQ_MV.csv",
+        "bytes": 201510176,
+        "sha256": "fb04a18fa43da546e5146dd3affef425ebc520c374ab30e6bd8f6e18700e6414",
+        "columns_loaded": 147,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      },
+      {
+        "file": "SW_IND_CODE.csv",
+        "bytes": 175241578,
+        "sha256": "261a8d32fdce7b9429f2597ce24878155f94218dbacb0cffd91fbc4b98b38c41",
+        "columns_loaded": 147,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      },
+      {
+        "file": "S_RESTRICT.csv",
+        "bytes": 147297168,
+        "sha256": "619d419ab0108d3508f95471ba20d0b7ba0944a1a0b96c320b226ac15e7e2a9e",
+        "columns_loaded": 294,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      },
+      {
+        "file": "S_DQ_VWAP_0930_1000.csv",
+        "bytes": 227016293,
+        "sha256": "6106dc0e4fb107388e21ca0f1e111f1366a924356d31ab7c30180e9475370026",
+        "columns_loaded": 148,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      }
+    ],
+    "feature_bytes_read": 126752420,
+    "raw_data_retained": false,
+    "download_bytes": 0
+  },
+  "gap_audit": {
+    "kind": "china_gap_audit",
+    "scope": "All signal-qualified stock/entry-or-exit observations, including insufficient cross-sections.",
+    "missing_endpoint_observations": 1648,
+    "cause_counts": {
+      "calendar_date_absent": 798,
+      "internal_quote_gap": 850
+    },
+    "restriction_alternative_crosscheck": {
+      "restricted:alternative_absent": 854,
+      "restricted:alternative_present": 17,
+      "unrestricted:alternative_absent": 337,
+      "unrestricted:alternative_present": 440
+    },
+    "affected_symbols": 850,
+    "top_symbols": [
+      [
+        "SH600122",
+        7
+      ],
+      [
+        "SZ000998",
+        7
+      ],
+      [
+        "SH600525",
+        7
+      ],
+      [
+        "SH600151",
+        7
+      ],
+      [
+        "SH600614",
+        7
+      ],
+      [
+        "SH600780",
+        6
+      ],
+      [
+        "SH600759",
+        6
+      ],
+      [
+        "SH600112",
+        5
+      ],
+      [
+        "SH600260",
+        5
+      ],
+      [
+        "SH600478",
+        5
+      ],
+      [
+        "SH600481",
+        5
+      ],
+      [
+        "SH600521",
+        5
+      ],
+      [
+        "SH600651",
+        5
+      ],
+      [
+        "SH600673",
+        5
+      ],
+      [
+        "SZ000066",
+        5
+      ],
+      [
+        "SZ000541",
+        5
+      ],
+      [
+        "SZ000616",
+        5
+      ],
+      [
+        "SZ000816",
+        5
+      ],
+      [
+        "SZ002161",
+        5
+      ],
+      [
+        "SZ002249",
+        5
+      ]
+    ],
+    "examples": [
+      {
+        "signal": "2010-01-29",
+        "side": "exit",
+        "date": "2010-03-01",
+        "symbol": "SH600012",
+        "gap": "calendar_date_absent",
+        "restriction": "unrestricted",
+        "alternative_vwap": "absent",
+        "last_close_age_sessions": 2
+      },
+      {
+        "signal": "2010-01-29",
+        "side": "exit",
+        "date": "2010-03-01",
+        "symbol": "SH600035",
+        "gap": "calendar_date_absent",
+        "restriction": "unrestricted",
+        "alternative_vwap": "absent",
+        "last_close_age_sessions": 2
+      },
+      {
+        "signal": "2010-01-29",
+        "side": "exit",
+        "date": "2010-03-01",
+        "symbol": "SH600038",
+        "gap": "calendar_date_absent",
+        "restriction": "unrestricted",
+        "alternative_vwap": "absent",
+        "last_close_age_sessions": 2
+      },
+      {
+        "signal": "2010-01-29",
+        "side": "exit",
+        "date": "2010-03-01",
+        "symbol": "SH600110",
+        "gap": "calendar_date_absent",
+        "restriction": "restricted",
+        "alternative_vwap": "absent",
+        "last_close_age_sessions": 2
+      },
+      {
+        "signal": "2010-01-29",
+        "side": "exit",
+        "date": "2010-03-01",
+        "symbol": "SH600112",
+        "gap": "calendar_date_absent",
+        "restriction": "restricted",
+        "alternative_vwap": "absent",
+        "last_close_age_sessions": 2
+      },
+      {
+        "signal": "2010-01-29",
+        "side": "exit",
+        "date": "2010-03-01",
+        "symbol": "SH600120",
+        "gap": "calendar_date_absent",
+        "restriction": "restricted",
+        "alternative_vwap": "absent",
+        "last_close_age_sessions": 2
+      },
+      {
+        "signal": "2010-05-31",
+        "side": "exit",
+        "date": "2010-07-01",
+        "symbol": "SH600122",
+        "gap": "internal_quote_gap",
+        "restriction": "restricted",
+        "alternative_vwap": "absent",
+        "last_close_age_sessions": 1
+      },
+      {
+        "signal": "2010-06-30",
+        "side": "exit",
+        "date": "2010-08-02",
+        "symbol": "SH600267",
+        "gap": "internal_quote_gap",
+        "restriction": "restricted",
+        "alternative_vwap": "absent",
+        "last_close_age_sessions": 2
+      },
+      {
+        "signal": "2010-06-30",
+        "side": "exit",
+        "date": "2010-08-02",
+        "symbol": "SH600292",
+        "gap": "internal_quote_gap",
+        "restriction": "restricted",
+        "alternative_vwap": "absent",
+        "last_close_age_sessions": 6
+      },
+      {
+        "signal": "2012-08-31",
+        "side": "entry",
+        "date": "2012-09-03",
+        "symbol": "SH600270",
+        "gap": "internal_quote_gap",
+        "restriction": "unrestricted",
+        "alternative_vwap": "absent",
+        "last_close_age_sessions": 1
+      },
+      {
+        "signal": "2012-08-31",
+        "side": "entry",
+        "date": "2012-09-03",
+        "symbol": "SZ000511",
+        "gap": "internal_quote_gap",
+        "restriction": "unrestricted",
+        "alternative_vwap": "absent",
+        "last_close_age_sessions": 1
+      },
+      {
+        "signal": "2012-08-31",
+        "side": "entry",
+        "date": "2012-09-03",
+        "symbol": "SZ000522",
+        "gap": "internal_quote_gap",
+        "restriction": "unrestricted",
+        "alternative_vwap": "absent",
+        "last_close_age_sessions": 1
+      },
+      {
+        "signal": "2016-01-29",
+        "side": "exit",
+        "date": "2016-03-01",
+        "symbol": "SH600004",
+        "gap": "calendar_date_absent",
+        "restriction": "unrestricted",
+        "alternative_vwap": "present",
+        "last_close_age_sessions": 11
+      },
+      {
+        "signal": "2016-01-29",
+        "side": "exit",
+        "date": "2016-03-01",
+        "symbol": "SH600017",
+        "gap": "calendar_date_absent",
+        "restriction": "unrestricted",
+        "alternative_vwap": "present",
+        "last_close_age_sessions": 11
+      },
+      {
+        "signal": "2016-01-29",
+        "side": "exit",
+        "date": "2016-03-01",
+        "symbol": "SH600022",
+        "gap": "calendar_date_absent",
+        "restriction": "unrestricted",
+        "alternative_vwap": "present",
+        "last_close_age_sessions": 11
+      },
+      {
+        "signal": "2016-01-29",
+        "side": "exit",
+        "date": "2016-03-01",
+        "symbol": "SH600143",
+        "gap": "calendar_date_absent",
+        "restriction": "restricted",
+        "alternative_vwap": "present",
+        "last_close_age_sessions": 11
+      },
+      {
+        "signal": "2016-01-29",
+        "side": "exit",
+        "date": "2016-03-01",
+        "symbol": "SH600161",
+        "gap": "calendar_date_absent",
+        "restriction": "restricted",
+        "alternative_vwap": "present",
+        "last_close_age_sessions": 11
+      },
+      {
+        "signal": "2016-01-29",
+        "side": "exit",
+        "date": "2016-03-01",
+        "symbol": "SH600416",
+        "gap": "calendar_date_absent",
+        "restriction": "restricted",
+        "alternative_vwap": "present",
+        "last_close_age_sessions": 11
+      },
+      {
+        "signal": "2017-10-31",
+        "side": "exit",
+        "date": "2017-12-01",
+        "symbol": "SH600460",
+        "gap": "internal_quote_gap",
+        "restriction": "unrestricted",
+        "alternative_vwap": "present",
+        "last_close_age_sessions": 1
+      },
+      {
+        "signal": "2017-11-30",
+        "side": "entry",
+        "date": "2017-12-01",
+        "symbol": "SH600460",
+        "gap": "internal_quote_gap",
+        "restriction": "unrestricted",
+        "alternative_vwap": "present",
+        "last_close_age_sessions": 1
+      },
+      {
+        "signal": "2017-11-30",
+        "side": "exit",
+        "date": "2018-01-02",
+        "symbol": "SH600426",
+        "gap": "internal_quote_gap",
+        "restriction": "unrestricted",
+        "alternative_vwap": "present",
+        "last_close_age_sessions": 1
+      },
+      {
+        "signal": "2017-12-29",
+        "side": "exit",
+        "date": "2018-02-01",
+        "symbol": "SH600179",
+        "gap": "internal_quote_gap",
+        "restriction": "restricted",
+        "alternative_vwap": "present",
+        "last_close_age_sessions": 1
+      },
+      {
+        "signal": "2018-01-31",
+        "side": "entry",
+        "date": "2018-02-01",
+        "symbol": "SH600179",
+        "gap": "internal_quote_gap",
+        "restriction": "restricted",
+        "alternative_vwap": "present",
+        "last_close_age_sessions": 1
+      },
+      {
+        "signal": "2018-08-31",
+        "side": "exit",
+        "date": "2018-10-08",
+        "symbol": "SH600240",
+        "gap": "internal_quote_gap",
+        "restriction": "restricted",
+        "alternative_vwap": "present",
+        "last_close_age_sessions": 2
+      }
+    ],
+    "example_limit": 40,
+    "example_selection": "First three per cause/restriction/alternative-quote category, subject to total cap.",
+    "examples_truncated": true,
+    "all_observations_sha256": "f051d4773c76747cbcdfccc802d4520041bb4ed7055ef3c1fbddbbe827e025ae",
+    "insufficient_signal_months": [
+      "2010-02-26",
+      "2010-03-31",
+      "2010-04-30",
+      "2010-09-30",
+      "2011-04-29",
+      "2012-06-29",
+      "2014-03-31",
+      "2015-06-30",
+      "2015-10-30",
+      "2016-02-29",
+      "2016-03-31",
+      "2019-04-30",
+      "2019-05-31"
+    ],
+    "missing_feature_symbols": [
+      "SH600087",
+      "SH600102",
+      "SH600263",
+      "SH600401",
+      "SH600553",
+      "SH600607",
+      "SH600747",
+      "SH600840",
+      "SH600991",
+      "SH688002",
+      "SH688005",
+      "SH688006",
+      "SH688029",
+      "SH688065",
+      "SH688088",
+      "SH688099",
+      "SH688188",
+      "SH688208",
+      "SH688289",
+      "SH688321",
+      "SH688521",
+      "SH688536",
+      "SZ000022",
+      "SZ000033",
+      "SZ000043",
+      "SZ000418",
+      "SZ000515",
+      "SZ000594",
+      "SZ000693",
+      "SZ000748",
+      "SZ000916",
+      "SZ002018",
+      "SZ002143",
+      "SZ002477"
+    ],
+    "confirmed_suspension_count": 0,
+    "confirmed_delisting_count": 0,
+    "classification_is_retrospective": true,
+    "used_to_form_targets_or_fills": false,
+    "limitations": [
+      "A combined restriction flag does not identify suspension or price-limit reasons.",
+      "A last observed quote is not proof of delisting; missing quotes are never assigned zero returns.",
+      "Alternative VWAP presence corroborates data disagreement only; its price/time/adjustment basis differs.",
+      "Counts describe endpoint observations, not unique halted stocks or confirmed root causes."
+    ]
+  },
+  "coverage": {
+    "0": {
+      "amplitude": {
+        "observed_months": 35,
+        "postpublication_observed_months": 18,
+        "terminal_held_count": 1,
+        "terminal_nav": 1.4940390518750648,
+        "terminal_cash": 1.471747756611241,
+        "unknown_nav_events": 100,
+        "valuation_blockers": [
+          {
+            "symbol": "SZ000831",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 24,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2013-02-01"
+          },
+          {
+            "symbol": "SH600277",
+            "first_unknown_event": "2015-06-01",
+            "unknown_events": 12,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2017-09-01"
+          },
+          {
+            "symbol": "SH600469",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 12,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-01-02"
+          },
+          {
+            "symbol": "SZ000005",
+            "first_unknown_event": "2011-05-03",
+            "unknown_events": 12,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2012-04-05"
+          },
+          {
+            "symbol": "SZ000426",
+            "first_unknown_event": "2015-01-05",
+            "unknown_events": 12,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 16,
+            "last_unknown_event": "2018-08-01"
+          },
+          {
+            "symbol": "SZ000608",
+            "first_unknown_event": "2015-06-01",
+            "unknown_events": 11,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 6,
+            "last_unknown_event": "2017-12-01"
+          },
+          {
+            "symbol": "SH600315",
+            "first_unknown_event": "2011-01-04",
+            "unknown_events": 10,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 21,
+            "last_unknown_event": "2012-04-05"
+          },
+          {
+            "symbol": "SZ000031",
+            "first_unknown_event": "2016-03-01",
+            "unknown_events": 10,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 11,
+            "last_unknown_event": "2018-04-02"
+          },
+          {
+            "symbol": "SZ000935",
+            "first_unknown_event": "2016-03-01",
+            "unknown_events": 10,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 11,
+            "last_unknown_event": "2017-09-01"
+          },
+          {
+            "symbol": "SZ000987",
+            "first_unknown_event": "2014-09-01",
+            "unknown_events": 10,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2017-01-03"
+          }
+        ]
+      },
+      "ideal": {
+        "observed_months": 2,
+        "postpublication_observed_months": 0,
+        "terminal_held_count": 94,
+        "terminal_nav": null,
+        "terminal_cash": 0.0,
+        "unknown_nav_events": 136,
+        "valuation_blockers": [
+          {
+            "symbol": "SH600806",
+            "first_unknown_event": "2012-09-03",
+            "unknown_events": 72,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600614",
+            "first_unknown_event": "2014-02-07",
+            "unknown_events": 45,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 10,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600086",
+            "first_unknown_event": "2015-04-01",
+            "unknown_events": 35,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 10,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600240",
+            "first_unknown_event": "2014-11-03",
+            "unknown_events": 34,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 13,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SZ000982",
+            "first_unknown_event": "2014-05-05",
+            "unknown_events": 29,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 3,
+            "last_unknown_event": "2017-06-01"
+          },
+          {
+            "symbol": "SZ002252",
+            "first_unknown_event": "2013-04-01",
+            "unknown_events": 25,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 5,
+            "last_unknown_event": "2018-12-03"
+          },
+          {
+            "symbol": "SH600490",
+            "first_unknown_event": "2014-04-01",
+            "unknown_events": 24,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2018-09-03"
+          },
+          {
+            "symbol": "SH600645",
+            "first_unknown_event": "2014-02-07",
+            "unknown_events": 21,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2018-06-01"
+          },
+          {
+            "symbol": "SZ000540",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 21,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-12-03"
+          },
+          {
+            "symbol": "SZ000780",
+            "first_unknown_event": "2016-03-01",
+            "unknown_events": 20,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 11,
+            "last_unknown_event": "2022-04-01"
+          }
+        ]
+      },
+      "ideal_size_industry": {
+        "observed_months": 5,
+        "postpublication_observed_months": 0,
+        "terminal_held_count": 103,
+        "terminal_nav": null,
+        "terminal_cash": 0.0,
+        "unknown_nav_events": 133,
+        "valuation_blockers": [
+          {
+            "symbol": "SZ000939",
+            "first_unknown_event": "2014-08-01",
+            "unknown_events": 51,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 13,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600759",
+            "first_unknown_event": "2013-10-08",
+            "unknown_events": 23,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 6,
+            "last_unknown_event": "2018-10-08"
+          },
+          {
+            "symbol": "SZ300156",
+            "first_unknown_event": "2020-05-06",
+            "unknown_events": 23,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SZ002168",
+            "first_unknown_event": "2014-12-01",
+            "unknown_events": 20,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-05-02"
+          },
+          {
+            "symbol": "SH600139",
+            "first_unknown_event": "2013-10-08",
+            "unknown_events": 18,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 10,
+            "last_unknown_event": "2017-05-02"
+          },
+          {
+            "symbol": "SH600258",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 17,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2016-04-01"
+          },
+          {
+            "symbol": "SZ000975",
+            "first_unknown_event": "2011-04-01",
+            "unknown_events": 16,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 10,
+            "last_unknown_event": "2016-11-01"
+          },
+          {
+            "symbol": "SH600122",
+            "first_unknown_event": "2015-07-01",
+            "unknown_events": 15,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2018-11-01"
+          },
+          {
+            "symbol": "SH600685",
+            "first_unknown_event": "2013-06-03",
+            "unknown_events": 15,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 16,
+            "last_unknown_event": "2018-03-01"
+          },
+          {
+            "symbol": "SZ000893",
+            "first_unknown_event": "2014-04-01",
+            "unknown_events": 15,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 5,
+            "last_unknown_event": "2018-05-02"
+          }
+        ]
+      },
+      "ideal_controls": {
+        "observed_months": 17,
+        "postpublication_observed_months": 3,
+        "terminal_held_count": 103,
+        "terminal_nav": null,
+        "terminal_cash": 0.0,
+        "unknown_nav_events": 117,
+        "valuation_blockers": [
+          {
+            "symbol": "SH600490",
+            "first_unknown_event": "2014-04-01",
+            "unknown_events": 24,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2018-09-03"
+          },
+          {
+            "symbol": "SZ002129",
+            "first_unknown_event": "2015-02-02",
+            "unknown_events": 22,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 14,
+            "last_unknown_event": "2018-05-02"
+          },
+          {
+            "symbol": "SH600687",
+            "first_unknown_event": "2019-05-06",
+            "unknown_events": 20,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 3,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600139",
+            "first_unknown_event": "2014-02-07",
+            "unknown_events": 17,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 14,
+            "last_unknown_event": "2017-05-02"
+          },
+          {
+            "symbol": "SZ002006",
+            "first_unknown_event": "2014-10-08",
+            "unknown_events": 16,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 16,
+            "last_unknown_event": "2017-11-01"
+          },
+          {
+            "symbol": "SZ002638",
+            "first_unknown_event": "2014-07-01",
+            "unknown_events": 16,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 16,
+            "last_unknown_event": "2017-11-01"
+          },
+          {
+            "symbol": "SH600643",
+            "first_unknown_event": "2011-05-03",
+            "unknown_events": 14,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2017-08-01"
+          },
+          {
+            "symbol": "SH600685",
+            "first_unknown_event": "2014-05-05",
+            "unknown_events": 14,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 18,
+            "last_unknown_event": "2018-03-01"
+          },
+          {
+            "symbol": "SZ000503",
+            "first_unknown_event": "2015-04-01",
+            "unknown_events": 13,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 8,
+            "last_unknown_event": "2018-03-01"
+          },
+          {
+            "symbol": "SZ000793",
+            "first_unknown_event": "2014-04-01",
+            "unknown_events": 13,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 15,
+            "last_unknown_event": "2018-07-02"
+          }
+        ]
+      },
+      "equal_weight": {
+        "observed_months": 3,
+        "postpublication_observed_months": 0,
+        "terminal_held_count": 501,
+        "terminal_nav": null,
+        "terminal_cash": 0.0,
+        "unknown_nav_events": 140,
+        "valuation_blockers": [
+          {
+            "symbol": "SH600652",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 31,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600654",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 31,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2019-05-06"
+          },
+          {
+            "symbol": "SZ000520",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 30,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2017-01-03"
+          },
+          {
+            "symbol": "SZ000155",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 28,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2017-12-01"
+          },
+          {
+            "symbol": "SH600291",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 27,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SZ000831",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 27,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2017-05-02"
+          },
+          {
+            "symbol": "SH601005",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 26,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-03-01"
+          },
+          {
+            "symbol": "SZ000068",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 26,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2016-03-01"
+          },
+          {
+            "symbol": "SH600710",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 24,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2017-07-03"
+          },
+          {
+            "symbol": "SZ002129",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 23,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-05-02"
+          }
+        ]
+      }
+    },
+    "10": {
+      "amplitude": {
+        "observed_months": 35,
+        "postpublication_observed_months": 18,
+        "terminal_held_count": 1,
+        "terminal_nav": 1.4364385720360011,
+        "terminal_cash": 1.414402499021793,
+        "unknown_nav_events": 100,
+        "valuation_blockers": [
+          {
+            "symbol": "SZ000831",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 24,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2013-02-01"
+          },
+          {
+            "symbol": "SH600277",
+            "first_unknown_event": "2015-06-01",
+            "unknown_events": 12,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2017-09-01"
+          },
+          {
+            "symbol": "SH600469",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 12,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-01-02"
+          },
+          {
+            "symbol": "SZ000005",
+            "first_unknown_event": "2011-05-03",
+            "unknown_events": 12,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2012-04-05"
+          },
+          {
+            "symbol": "SZ000426",
+            "first_unknown_event": "2015-01-05",
+            "unknown_events": 12,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 16,
+            "last_unknown_event": "2018-08-01"
+          },
+          {
+            "symbol": "SZ000608",
+            "first_unknown_event": "2015-06-01",
+            "unknown_events": 11,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 6,
+            "last_unknown_event": "2017-12-01"
+          },
+          {
+            "symbol": "SH600315",
+            "first_unknown_event": "2011-01-04",
+            "unknown_events": 10,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 21,
+            "last_unknown_event": "2012-04-05"
+          },
+          {
+            "symbol": "SZ000031",
+            "first_unknown_event": "2016-03-01",
+            "unknown_events": 10,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 11,
+            "last_unknown_event": "2018-04-02"
+          },
+          {
+            "symbol": "SZ000935",
+            "first_unknown_event": "2016-03-01",
+            "unknown_events": 10,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 11,
+            "last_unknown_event": "2017-09-01"
+          },
+          {
+            "symbol": "SZ000987",
+            "first_unknown_event": "2014-09-01",
+            "unknown_events": 10,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2017-01-03"
+          }
+        ]
+      },
+      "ideal": {
+        "observed_months": 2,
+        "postpublication_observed_months": 0,
+        "terminal_held_count": 94,
+        "terminal_nav": null,
+        "terminal_cash": 2.220446049250313e-16,
+        "unknown_nav_events": 136,
+        "valuation_blockers": [
+          {
+            "symbol": "SH600806",
+            "first_unknown_event": "2012-09-03",
+            "unknown_events": 72,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600614",
+            "first_unknown_event": "2014-02-07",
+            "unknown_events": 45,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 10,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600086",
+            "first_unknown_event": "2015-04-01",
+            "unknown_events": 35,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 10,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600240",
+            "first_unknown_event": "2014-11-03",
+            "unknown_events": 34,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 13,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SZ000982",
+            "first_unknown_event": "2014-05-05",
+            "unknown_events": 29,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 3,
+            "last_unknown_event": "2017-06-01"
+          },
+          {
+            "symbol": "SZ002252",
+            "first_unknown_event": "2013-04-01",
+            "unknown_events": 25,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 5,
+            "last_unknown_event": "2018-12-03"
+          },
+          {
+            "symbol": "SH600490",
+            "first_unknown_event": "2014-04-01",
+            "unknown_events": 24,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2018-09-03"
+          },
+          {
+            "symbol": "SH600645",
+            "first_unknown_event": "2014-02-07",
+            "unknown_events": 21,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2018-06-01"
+          },
+          {
+            "symbol": "SZ000540",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 21,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-12-03"
+          },
+          {
+            "symbol": "SZ000780",
+            "first_unknown_event": "2016-03-01",
+            "unknown_events": 20,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 11,
+            "last_unknown_event": "2022-04-01"
+          }
+        ]
+      },
+      "ideal_size_industry": {
+        "observed_months": 5,
+        "postpublication_observed_months": 0,
+        "terminal_held_count": 103,
+        "terminal_nav": null,
+        "terminal_cash": 0.0,
+        "unknown_nav_events": 133,
+        "valuation_blockers": [
+          {
+            "symbol": "SZ000939",
+            "first_unknown_event": "2014-08-01",
+            "unknown_events": 51,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 13,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600759",
+            "first_unknown_event": "2013-10-08",
+            "unknown_events": 23,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 6,
+            "last_unknown_event": "2018-10-08"
+          },
+          {
+            "symbol": "SZ300156",
+            "first_unknown_event": "2020-05-06",
+            "unknown_events": 23,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SZ002168",
+            "first_unknown_event": "2014-12-01",
+            "unknown_events": 20,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-05-02"
+          },
+          {
+            "symbol": "SH600139",
+            "first_unknown_event": "2013-10-08",
+            "unknown_events": 18,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 10,
+            "last_unknown_event": "2017-05-02"
+          },
+          {
+            "symbol": "SH600258",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 17,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2016-04-01"
+          },
+          {
+            "symbol": "SZ000975",
+            "first_unknown_event": "2011-04-01",
+            "unknown_events": 16,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 10,
+            "last_unknown_event": "2016-11-01"
+          },
+          {
+            "symbol": "SH600122",
+            "first_unknown_event": "2015-07-01",
+            "unknown_events": 15,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2018-11-01"
+          },
+          {
+            "symbol": "SH600685",
+            "first_unknown_event": "2013-06-03",
+            "unknown_events": 15,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 16,
+            "last_unknown_event": "2018-03-01"
+          },
+          {
+            "symbol": "SZ000893",
+            "first_unknown_event": "2014-04-01",
+            "unknown_events": 15,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 5,
+            "last_unknown_event": "2018-05-02"
+          }
+        ]
+      },
+      "ideal_controls": {
+        "observed_months": 17,
+        "postpublication_observed_months": 3,
+        "terminal_held_count": 103,
+        "terminal_nav": null,
+        "terminal_cash": 0.0,
+        "unknown_nav_events": 117,
+        "valuation_blockers": [
+          {
+            "symbol": "SH600490",
+            "first_unknown_event": "2014-04-01",
+            "unknown_events": 24,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2018-09-03"
+          },
+          {
+            "symbol": "SZ002129",
+            "first_unknown_event": "2015-02-02",
+            "unknown_events": 22,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 14,
+            "last_unknown_event": "2018-05-02"
+          },
+          {
+            "symbol": "SH600687",
+            "first_unknown_event": "2019-05-06",
+            "unknown_events": 20,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 3,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600139",
+            "first_unknown_event": "2014-02-07",
+            "unknown_events": 17,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 14,
+            "last_unknown_event": "2017-05-02"
+          },
+          {
+            "symbol": "SZ002006",
+            "first_unknown_event": "2014-10-08",
+            "unknown_events": 16,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 16,
+            "last_unknown_event": "2017-11-01"
+          },
+          {
+            "symbol": "SZ002638",
+            "first_unknown_event": "2014-07-01",
+            "unknown_events": 16,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 16,
+            "last_unknown_event": "2017-11-01"
+          },
+          {
+            "symbol": "SH600643",
+            "first_unknown_event": "2011-05-03",
+            "unknown_events": 14,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2017-08-01"
+          },
+          {
+            "symbol": "SH600685",
+            "first_unknown_event": "2014-05-05",
+            "unknown_events": 14,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 18,
+            "last_unknown_event": "2018-03-01"
+          },
+          {
+            "symbol": "SZ000503",
+            "first_unknown_event": "2015-04-01",
+            "unknown_events": 13,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 8,
+            "last_unknown_event": "2018-03-01"
+          },
+          {
+            "symbol": "SZ000793",
+            "first_unknown_event": "2014-04-01",
+            "unknown_events": 13,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 15,
+            "last_unknown_event": "2018-07-02"
+          }
+        ]
+      },
+      "equal_weight": {
+        "observed_months": 3,
+        "postpublication_observed_months": 0,
+        "terminal_held_count": 501,
+        "terminal_nav": null,
+        "terminal_cash": 1.1102230246251565e-16,
+        "unknown_nav_events": 140,
+        "valuation_blockers": [
+          {
+            "symbol": "SH600652",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 31,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600654",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 31,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2019-05-06"
+          },
+          {
+            "symbol": "SZ000520",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 30,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2017-01-03"
+          },
+          {
+            "symbol": "SZ000155",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 28,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2017-12-01"
+          },
+          {
+            "symbol": "SH600291",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 27,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SZ000831",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 27,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2017-05-02"
+          },
+          {
+            "symbol": "SH601005",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 26,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-03-01"
+          },
+          {
+            "symbol": "SZ000068",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 26,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2016-03-01"
+          },
+          {
+            "symbol": "SH600710",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 24,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2017-07-03"
+          },
+          {
+            "symbol": "SZ002129",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 23,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-05-02"
+          }
+        ]
+      }
+    },
+    "30": {
+      "amplitude": {
+        "observed_months": 35,
+        "postpublication_observed_months": 18,
+        "terminal_held_count": 1,
+        "terminal_nav": 1.3280420966414435,
+        "terminal_cash": 1.3065072069153996,
+        "unknown_nav_events": 100,
+        "valuation_blockers": [
+          {
+            "symbol": "SZ000831",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 24,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2013-02-01"
+          },
+          {
+            "symbol": "SH600277",
+            "first_unknown_event": "2015-06-01",
+            "unknown_events": 12,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2017-09-01"
+          },
+          {
+            "symbol": "SH600469",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 12,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-01-02"
+          },
+          {
+            "symbol": "SZ000005",
+            "first_unknown_event": "2011-05-03",
+            "unknown_events": 12,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2012-04-05"
+          },
+          {
+            "symbol": "SZ000426",
+            "first_unknown_event": "2015-01-05",
+            "unknown_events": 12,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 16,
+            "last_unknown_event": "2018-08-01"
+          },
+          {
+            "symbol": "SZ000608",
+            "first_unknown_event": "2015-06-01",
+            "unknown_events": 11,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 6,
+            "last_unknown_event": "2017-12-01"
+          },
+          {
+            "symbol": "SH600315",
+            "first_unknown_event": "2011-01-04",
+            "unknown_events": 10,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 21,
+            "last_unknown_event": "2012-04-05"
+          },
+          {
+            "symbol": "SZ000031",
+            "first_unknown_event": "2016-03-01",
+            "unknown_events": 10,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 11,
+            "last_unknown_event": "2018-04-02"
+          },
+          {
+            "symbol": "SZ000935",
+            "first_unknown_event": "2016-03-01",
+            "unknown_events": 10,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 11,
+            "last_unknown_event": "2017-09-01"
+          },
+          {
+            "symbol": "SZ000987",
+            "first_unknown_event": "2014-09-01",
+            "unknown_events": 10,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2017-01-03"
+          }
+        ]
+      },
+      "ideal": {
+        "observed_months": 2,
+        "postpublication_observed_months": 0,
+        "terminal_held_count": 94,
+        "terminal_nav": null,
+        "terminal_cash": 0.0,
+        "unknown_nav_events": 136,
+        "valuation_blockers": [
+          {
+            "symbol": "SH600806",
+            "first_unknown_event": "2012-09-03",
+            "unknown_events": 72,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600614",
+            "first_unknown_event": "2014-02-07",
+            "unknown_events": 45,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 10,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600086",
+            "first_unknown_event": "2015-04-01",
+            "unknown_events": 35,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 10,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600240",
+            "first_unknown_event": "2014-11-03",
+            "unknown_events": 34,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 13,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SZ000982",
+            "first_unknown_event": "2014-05-05",
+            "unknown_events": 29,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 3,
+            "last_unknown_event": "2017-06-01"
+          },
+          {
+            "symbol": "SZ002252",
+            "first_unknown_event": "2013-04-01",
+            "unknown_events": 25,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 5,
+            "last_unknown_event": "2018-12-03"
+          },
+          {
+            "symbol": "SH600490",
+            "first_unknown_event": "2014-04-01",
+            "unknown_events": 24,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2018-09-03"
+          },
+          {
+            "symbol": "SH600645",
+            "first_unknown_event": "2014-02-07",
+            "unknown_events": 21,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2018-06-01"
+          },
+          {
+            "symbol": "SZ000540",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 21,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-12-03"
+          },
+          {
+            "symbol": "SZ000780",
+            "first_unknown_event": "2016-03-01",
+            "unknown_events": 20,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 11,
+            "last_unknown_event": "2022-04-01"
+          }
+        ]
+      },
+      "ideal_size_industry": {
+        "observed_months": 5,
+        "postpublication_observed_months": 0,
+        "terminal_held_count": 103,
+        "terminal_nav": null,
+        "terminal_cash": 0.0,
+        "unknown_nav_events": 133,
+        "valuation_blockers": [
+          {
+            "symbol": "SZ000939",
+            "first_unknown_event": "2014-08-01",
+            "unknown_events": 51,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 13,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600759",
+            "first_unknown_event": "2013-10-08",
+            "unknown_events": 23,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 6,
+            "last_unknown_event": "2018-10-08"
+          },
+          {
+            "symbol": "SZ300156",
+            "first_unknown_event": "2020-05-06",
+            "unknown_events": 23,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SZ002168",
+            "first_unknown_event": "2014-12-01",
+            "unknown_events": 20,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-05-02"
+          },
+          {
+            "symbol": "SH600139",
+            "first_unknown_event": "2013-10-08",
+            "unknown_events": 18,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 10,
+            "last_unknown_event": "2017-05-02"
+          },
+          {
+            "symbol": "SH600258",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 17,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2016-04-01"
+          },
+          {
+            "symbol": "SZ000975",
+            "first_unknown_event": "2011-04-01",
+            "unknown_events": 16,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 10,
+            "last_unknown_event": "2016-11-01"
+          },
+          {
+            "symbol": "SH600122",
+            "first_unknown_event": "2015-07-01",
+            "unknown_events": 15,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2018-11-01"
+          },
+          {
+            "symbol": "SH600685",
+            "first_unknown_event": "2013-06-03",
+            "unknown_events": 15,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 16,
+            "last_unknown_event": "2018-03-01"
+          },
+          {
+            "symbol": "SZ000893",
+            "first_unknown_event": "2014-04-01",
+            "unknown_events": 15,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 5,
+            "last_unknown_event": "2018-05-02"
+          }
+        ]
+      },
+      "ideal_controls": {
+        "observed_months": 17,
+        "postpublication_observed_months": 3,
+        "terminal_held_count": 103,
+        "terminal_nav": null,
+        "terminal_cash": 0.0,
+        "unknown_nav_events": 117,
+        "valuation_blockers": [
+          {
+            "symbol": "SH600490",
+            "first_unknown_event": "2014-04-01",
+            "unknown_events": 24,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2018-09-03"
+          },
+          {
+            "symbol": "SZ002129",
+            "first_unknown_event": "2015-02-02",
+            "unknown_events": 22,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 14,
+            "last_unknown_event": "2018-05-02"
+          },
+          {
+            "symbol": "SH600687",
+            "first_unknown_event": "2019-05-06",
+            "unknown_events": 20,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 3,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600139",
+            "first_unknown_event": "2014-02-07",
+            "unknown_events": 17,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 14,
+            "last_unknown_event": "2017-05-02"
+          },
+          {
+            "symbol": "SZ002006",
+            "first_unknown_event": "2014-10-08",
+            "unknown_events": 16,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 16,
+            "last_unknown_event": "2017-11-01"
+          },
+          {
+            "symbol": "SZ002638",
+            "first_unknown_event": "2014-07-01",
+            "unknown_events": 16,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 16,
+            "last_unknown_event": "2017-11-01"
+          },
+          {
+            "symbol": "SH600643",
+            "first_unknown_event": "2011-05-03",
+            "unknown_events": 14,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 1,
+            "last_unknown_event": "2017-08-01"
+          },
+          {
+            "symbol": "SH600685",
+            "first_unknown_event": "2014-05-05",
+            "unknown_events": 14,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 18,
+            "last_unknown_event": "2018-03-01"
+          },
+          {
+            "symbol": "SZ000503",
+            "first_unknown_event": "2015-04-01",
+            "unknown_events": 13,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 8,
+            "last_unknown_event": "2018-03-01"
+          },
+          {
+            "symbol": "SZ000793",
+            "first_unknown_event": "2014-04-01",
+            "unknown_events": 13,
+            "first_gap_evidence": "internal_quote_gap",
+            "prior_close_age_at_first": 15,
+            "last_unknown_event": "2018-07-02"
+          }
+        ]
+      },
+      "equal_weight": {
+        "observed_months": 3,
+        "postpublication_observed_months": 0,
+        "terminal_held_count": 501,
+        "terminal_nav": null,
+        "terminal_cash": 0.0,
+        "unknown_nav_events": 140,
+        "valuation_blockers": [
+          {
+            "symbol": "SH600652",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 31,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SH600654",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 31,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2019-05-06"
+          },
+          {
+            "symbol": "SZ000520",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 30,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2017-01-03"
+          },
+          {
+            "symbol": "SZ000155",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 28,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2017-12-01"
+          },
+          {
+            "symbol": "SH600291",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 27,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2022-04-01"
+          },
+          {
+            "symbol": "SZ000831",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 27,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2017-05-02"
+          },
+          {
+            "symbol": "SH601005",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 26,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-03-01"
+          },
+          {
+            "symbol": "SZ000068",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 26,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2016-03-01"
+          },
+          {
+            "symbol": "SH600710",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 24,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2017-07-03"
+          },
+          {
+            "symbol": "SZ002129",
+            "first_unknown_event": "2010-03-01",
+            "unknown_events": 23,
+            "first_gap_evidence": "calendar_date_absent",
+            "prior_close_age_at_first": 2,
+            "last_unknown_event": "2018-05-02"
+          }
+        ]
+      }
+    }
+  },
+  "summary": {
+    "development": {
+      "0": {
+        "amplitude": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 5,
+            "missing_periods": 79,
+            "mean": -0.04373172646646377,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 2,
+            "missing_periods": 82,
+            "mean": -0.07194101347329712,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_size_industry": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 5,
+            "missing_periods": 79,
+            "mean": 0.020659638769410682,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_controls": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 4,
+            "missing_periods": 80,
+            "mean": 0.003428305824706157,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "equal_weight": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        }
+      },
+      "10": {
+        "amplitude": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 5,
+            "missing_periods": 79,
+            "mean": -0.044515197005860374,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 2,
+            "missing_periods": 82,
+            "mean": -0.07270839608618834,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_size_industry": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 5,
+            "missing_periods": 79,
+            "mean": 0.01937219472405318,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_controls": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 4,
+            "missing_periods": 80,
+            "mean": 0.0023326245434159565,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "equal_weight": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        }
+      },
+      "30": {
+        "amplitude": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 5,
+            "missing_periods": 79,
+            "mean": -0.04607676428135728,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 2,
+            "missing_periods": 82,
+            "mean": -0.07423825250025695,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_size_industry": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 5,
+            "missing_periods": 79,
+            "mean": 0.016805176723976765,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_controls": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 4,
+            "missing_periods": 80,
+            "mean": 0.0001475898416429533,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "equal_weight": {
+          "returns": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 84,
+            "observed_periods": 0,
+            "missing_periods": 84,
+            "mean": null,
+            "mean_ci": null
+          }
+        }
+      }
+    },
+    "historical_evaluation": {
+      "0": {
+        "amplitude": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 12,
+            "missing_periods": 28,
+            "mean": 0.0009981075183510546,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 3,
+            "missing_periods": 37,
+            "mean": -0.03822602498241937,
+            "mean_ci": null
+          }
+        },
+        "ideal": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_size_industry": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_controls": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 10,
+            "missing_periods": 30,
+            "mean": 0.009027758559545618,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 3,
+            "missing_periods": 37,
+            "mean": 0.018660274547739924,
+            "mean_ci": null
+          }
+        },
+        "equal_weight": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 3,
+            "missing_periods": 37,
+            "mean": 0.006243770286767776,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 3,
+            "missing_periods": 37,
+            "mean": 0.0,
+            "mean_ci": null
+          }
+        }
+      },
+      "10": {
+        "amplitude": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 12,
+            "missing_periods": 28,
+            "mean": 0.00013295098874434771,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 3,
+            "missing_periods": 37,
+            "mean": -0.03816509322073325,
+            "mean_ci": null
+          }
+        },
+        "ideal": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_size_industry": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_controls": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 10,
+            "missing_periods": 30,
+            "mean": 0.0075237828038140055,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 3,
+            "missing_periods": 37,
+            "mean": 0.0181125817451198,
+            "mean_ci": null
+          }
+        },
+        "equal_weight": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 3,
+            "missing_periods": 37,
+            "mean": 0.005448888086457974,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 3,
+            "missing_periods": 37,
+            "mean": 0.0,
+            "mean_ci": null
+          }
+        }
+      },
+      "30": {
+        "amplitude": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 12,
+            "missing_periods": 28,
+            "mean": -0.0015931790364445513,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 3,
+            "missing_periods": 37,
+            "mean": -0.038042722882811776,
+            "mean_ci": null
+          }
+        },
+        "ideal": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_size_industry": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_controls": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 10,
+            "missing_periods": 30,
+            "mean": 0.0045250813121441745,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 3,
+            "missing_periods": 37,
+            "mean": 0.017022989800398958,
+            "mean_ci": null
+          }
+        },
+        "equal_weight": {
+          "returns": {
+            "periods": 40,
+            "observed_periods": 3,
+            "missing_periods": 37,
+            "mean": 0.003861424759102968,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 40,
+            "observed_periods": 3,
+            "missing_periods": 37,
+            "mean": 0.0,
+            "mean_ci": null
+          }
+        }
+      }
+    },
+    "post_publication": {
+      "0": {
+        "amplitude": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 18,
+            "missing_periods": 4,
+            "mean": 0.012505455535470599,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_size_industry": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_controls": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 3,
+            "missing_periods": 19,
+            "mean": 0.09670541429604862,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "equal_weight": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        }
+      },
+      "10": {
+        "amplitude": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 18,
+            "missing_periods": 4,
+            "mean": 0.01170642765696729,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_size_industry": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_controls": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 3,
+            "missing_periods": 19,
+            "mean": 0.0952633736977863,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "equal_weight": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        }
+      },
+      "30": {
+        "amplitude": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 18,
+            "missing_periods": 4,
+            "mean": 0.010115877476205718,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_size_industry": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_controls": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 3,
+            "missing_periods": 19,
+            "mean": 0.09238862079128458,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "equal_weight": {
+          "returns": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null
+          }
+        }
+      }
+    },
+    "all": {
+      "0": {
+        "amplitude": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 35,
+            "missing_periods": 111,
+            "mean": 0.0005261959293247021,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 3,
+            "missing_periods": 143,
+            "mean": -0.03822602498241937,
+            "mean_ci": null
+          }
+        },
+        "ideal": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 2,
+            "missing_periods": 144,
+            "mean": -0.07194101347329712,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 0,
+            "missing_periods": 146,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_size_industry": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 5,
+            "missing_periods": 141,
+            "mean": 0.020659638769410682,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 0,
+            "missing_periods": 146,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_controls": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 17,
+            "missing_periods": 129,
+            "mean": 0.02318276775190745,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 3,
+            "missing_periods": 143,
+            "mean": 0.018660274547739924,
+            "mean_ci": null
+          }
+        },
+        "equal_weight": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 3,
+            "missing_periods": 143,
+            "mean": 0.006243770286767776,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 3,
+            "missing_periods": 143,
+            "mean": 0.0,
+            "mean_ci": null
+          }
+        }
+      },
+      "10": {
+        "amplitude": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 35,
+            "missing_periods": 111,
+            "mean": -0.0002932821525416708,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 3,
+            "missing_periods": 143,
+            "mean": -0.03816509322073325,
+            "mean_ci": null
+          }
+        },
+        "ideal": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 2,
+            "missing_periods": 144,
+            "mean": -0.07270839608618834,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 0,
+            "missing_periods": 146,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_size_industry": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 5,
+            "missing_periods": 141,
+            "mean": 0.01937219472405318,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 0,
+            "missing_periods": 146,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_controls": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 17,
+            "missing_periods": 129,
+            "mean": 0.02178579101795075,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 3,
+            "missing_periods": 143,
+            "mean": 0.0181125817451198,
+            "mean_ci": null
+          }
+        },
+        "equal_weight": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 3,
+            "missing_periods": 143,
+            "mean": 0.005448888086457974,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 3,
+            "missing_periods": 143,
+            "mean": 0.0,
+            "mean_ci": null
+          }
+        }
+      },
+      "30": {
+        "amplitude": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 35,
+            "missing_periods": 111,
+            "mean": -0.0019261764363548016,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 3,
+            "missing_periods": 143,
+            "mean": -0.038042722882811776,
+            "mean_ci": null
+          }
+        },
+        "ideal": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 2,
+            "missing_periods": 144,
+            "mean": -0.07423825250025695,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 0,
+            "missing_periods": 146,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_size_industry": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 5,
+            "missing_periods": 141,
+            "mean": 0.016805176723976765,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 0,
+            "missing_periods": 146,
+            "mean": null,
+            "mean_ci": null
+          }
+        },
+        "ideal_controls": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 17,
+            "missing_periods": 129,
+            "mean": 0.01900041381540396,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 3,
+            "missing_periods": 143,
+            "mean": 0.017022989800398958,
+            "mean_ci": null
+          }
+        },
+        "equal_weight": {
+          "returns": {
+            "periods": 146,
+            "observed_periods": 3,
+            "missing_periods": 143,
+            "mean": 0.003861424759102968,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "excess_vs_same_cost_reference": {
+            "periods": 146,
+            "observed_periods": 3,
+            "missing_periods": 143,
+            "mean": 0.0,
+            "mean_ci": null
+          }
+        }
+      }
+    }
+  },
+  "inference": {
+    "development": {
+      "bands": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "covered_columns": [],
+      "excluded_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "critical_value": null,
+      "family_size": 0
+    },
+    "historical_evaluation": {
+      "bands": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "covered_columns": [],
+      "excluded_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "critical_value": null,
+      "family_size": 0
+    },
+    "post_publication": {
+      "bands": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "covered_columns": [],
+      "excluded_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "critical_value": null,
+      "family_size": 0
+    },
+    "all": {
+      "bands": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "covered_columns": [],
+      "excluded_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "critical_value": null,
+      "family_size": 0
+    }
+  },
+  "quality": {
+    "promotion_allowed": false,
+    "execution_certified": false,
+    "status": "conditional_accounting_scenario",
+    "monthly_ic_rule": "Original full-common-universe IC retained separately; no future-dependent security filtering.",
+    "suspension_evidence": "No security-wide, independently timed suspension/delisting status source supplied; restriction is a combined flag."
+  },
+  "prior_signal_hash_matches": true,
+  "prior_external_source_hashes_match": true,
+  "prior_execution_paths_unchanged": true,
+  "retained_pre_fix_report": "run-20261207T153524Z-b124329a",
+  "signal_sha256": "e7eaf26ea450b1d5975c3867be03792cdd1a949c181f5de49c46731007052a36",
+  "study_elapsed_seconds": 23.369,
+  "replay": {
+    "status": "matched",
+    "kind": "china_execution_replay",
+    "signal_sha256": "e7eaf26ea450b1d5975c3867be03792cdd1a949c181f5de49c46731007052a36",
+    "months": 146,
+    "raw_data_copied_bytes": 0,
+    "network_calls": 0,
+    "scope": "Same-engine full reexecution with source hashes; independent formula tests are separate.",
+    "elapsed_seconds": 22.927
+  },
+  "old_immutable_files": 385,
+  "changed_old_files": [],
+  "research_store_bytes": 31436870,
+  "raw_data_copied_bytes": 0,
+  "llm_calls": 0,
+  "validation": {
+    "unit_tests": "china-tests-0.31.0.json",
+    "installed_distribution": "china-distribution-0.31.0.json"
+  },
+  "limitations": [
+    "User-supplied historical snapshots; original data vendor, historical revisions and constituent completeness not independently certified.",
+    "Twenty complete valid sessions required; original report allows at least ten effective sessions. No window or tail-parameter optimization.",
+    "CSI subset and next-open implementation differ from the original full-A-share backtest.",
+    "Monthly forward-price portfolios assume executable marks. Actual blocked trading weight is disclosed; fees are sensitivity proxies, not certified net PnL.",
+    "Long-short spread is a factor diagnostic; no A-share short availability, borrow, taxes or capacity certification.",
+    "Missing common-universe endpoints invalidate the entire month; no stock is removed based on future return availability.",
+    "Observed-month averages condition on endpoint availability and cannot establish full-period or executable returns.",
+    "The source calendars are cross-checked against each other, not independently certified against exchange records.",
+    "Post-publication labels refer to calendar dates, not an untouched research holdout. Other local projects have reused this market history.",
+    "Control residuals test incremental association; they are not proof of causal return sources or neutral realized portfolio exposures.",
+    "Execution scenarios supersede the old turnover fee proxy; no full-day high/low/volume is used to choose opening fills.",
+    "Restriction snapshots have unverified publication timing; apparent fills are conditional, not certified historical executions.",
+    "Confirmed suspension carry support is tested, but no complete suspension/delisting source was supplied for this real experiment.",
+    "An unknown held price suspends valuation and rebalancing, not ownership. Resumed marks never reset units or cash.",
+    "Signal gaps preserve existing holdings. This deterministic data-availability policy is not evidence of a tradable alpha."
+  ],
+  "library_view": {
+    "entry_count": 249,
+    "evidence_count": 628,
+    "storage_bytes": 31436870,
+    "html": "library.html"
+  },
+  "store_health": {
+    "status": "healthy",
+    "issue_count": 0
+  },
+  "manual_event_crosschecks": {
+    "scope": "Retrospective official-site indexed text only; direct page/PDF opening unavailable; not consumed by the engine",
+    "cases": [
+      {
+        "symbol": "SH600806",
+        "local_last_positive_open": "2018-07-11",
+        "published": "2018-07-12",
+        "event": "Delisting-period end 2018-07-11 and SSE termination after close 2018-07-13",
+        "url": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2018/CT07918C.pdf"
+      },
+      {
+        "symbol": "SZ000939",
+        "local_last_positive_open": "2019-04-26",
+        "published": "2020-10-28",
+        "event": "Listing suspended from 2019-05-13; delisting period announced from 2020-11-05",
+        "url": "https://www.szse.cn/disclosure/notice/t20201028_582723.html"
+      }
+    ],
+    "terminal_settlement_values_verified": false,
+    "changed_historical_signals_or_fills": false
+  }
+}

@@ -291,11 +291,26 @@ cards={'sources':[],'factors':[]}; full=build_library(store,cards); cached=build
 assert full=={k:v for k,v in cached.items() if k!='cache_stats'}
 assert full['entry_count']==4 and full['evidence_count']==12
 assert {e['namespace'] for e in full['entries']}=={'synthetic.cn.csi500.amplitude'}
-print(json.dumps({'status':'passed','scope':'synthetic_installed_engine_and_library_only','months':n}))
+from digalpha.china_execution import run_china_execution
+event_shape=(n+1,m); price=np.exp(np.arange(n+1)[:,None]*.01)*np.linspace(10,20,m)[None,:]
+inputs.execution={'dates':[d['entry'] for d in dates]+[dates[-1]['exit']],
+ 'open':price,'restriction':np.zeros(event_shape),'confirmed_suspension':np.zeros(event_shape,bool),
+ 'last_close':price*.999,'last_close_age':np.ones(event_shape,dtype=int),'gap_code':np.zeros(event_shape,dtype=np.int8),
+ 'alternative_quote_present':None,'status_evidence':'Synthetic installed fixture only.'}
+inputs.audit['missing_feature_symbols']=[]
+executed=run_china_execution(inputs,99); executed['universe']='csi500'; save_report(store,executed)
+assert executed['signal_sha256']==record['signal_sha256']
+for group in executed['books'].values():
+ for book in group.values():
+  assert book['terminal_held_count']==0 and abs(np.prod(1+np.array(book['returns']))-book['terminal_nav'])<1e-10
+full=build_library(store,cards); cached=build_library_cached(store,cards)
+assert full=={k:v for k,v in cached.items() if k!='cache_stats'}
+assert full['entry_count']==8 and full['evidence_count']==48
+print(json.dumps({'status':'passed','scope':'synthetic_installed_signal_execution_and_library_only','months':n,'execution_scenarios':15}))
 '''
         china=json.loads(_run(['-c',china_probe],cwd=work,env=environment))
         if china['status']!='passed': raise ValueError('Installed Chinese factor engineering check failed.')
-        for command in ('china-data-audit','china-amplitude-study','china-amplitude-replay'):
+        for command in ('china-data-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'):
             _run(['-m','digalpha',command,'--help'],cwd=work,env=environment)
         if _manifest(target)!=baseline:
             raise ValueError('Research commands changed the installed package.')

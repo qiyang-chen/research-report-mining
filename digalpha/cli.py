@@ -5,6 +5,7 @@ import hashlib
 import json
 import platform
 import sys
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -151,13 +152,16 @@ def parser():
     plan.add_argument('review_file')
     for name,help_text in [('china-data-audit','Read existing Chinese ZIP/CSV coverage; no extraction or network'),
                            ('china-amplitude-study','Run fixed Chinese amplitude-factor comparisons on existing local data'),
-                           ('china-amplitude-replay','Recompute a Chinese amplitude report against its original external inputs')]:
+                           ('china-amplitude-replay','Recompute a Chinese amplitude report against its original external inputs'),
+                           ('china-gap-audit','Diagnose endpoint gaps and cross-source quote presence offline; stdout only'),
+                           ('china-execution-study','Fixed long-only holdings/cash scenarios and gap evidence on existing Chinese inputs'),
+                           ('china-execution-replay','Reexecute Chinese holdings scenarios with bound code and input hashes')]:
         china=commands.add_parser(name,help=help_text)
         china.add_argument('--qlib-zip',type=Path,required=True)
         china.add_argument('--context-root',type=Path,required=True)
-        if name=='china-amplitude-replay': china.add_argument('report',type=Path)
+        if name.endswith('-replay'): china.add_argument('report',type=Path)
         else: china.add_argument('--universe',choices=['csi300','csi500'],default='csi500')
-        if name=='china-amplitude-study': china.add_argument('--bootstrap-repeats',type=int,default=999)
+        if name.endswith('-study'): china.add_argument('--bootstrap-repeats',type=int,default=999)
     demo = commands.add_parser("demo", help="Offline in-memory synthetic engineering check")
     demo.add_argument("--days", type=int, default=1008)
     demo.add_argument("--assets", type=int, default=40)
@@ -336,40 +340,52 @@ def main(argv=None):
         if args.command=='research-feeds':
             from .research_feeds import FEEDS
             print(json.dumps({'feeds':FEEDS,'automatic_scheduling_enabled':None,'scheduling_owner':'External Windows Task Scheduler'},ensure_ascii=False,indent=2)); return 0
-        if args.command in {'china-data-audit','china-amplitude-study','china-amplitude-replay'}:
+        if args.command in {'china-data-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'}:
             from .china_data import inspect_china_sources,load_china_inputs
             from .china_amplitude import protocol,definitions,run_china_amplitude
             from .network import network_policy
+            execution_mode=args.command in {'china-gap-audit','china-execution-study','china-execution-replay'}
+            make_protocol=protocol; run_operation=run_china_amplitude; expected_kind='china_amplitude_study'
+            if execution_mode:
+                from .china_execution import protocol as execution_protocol,run_china_execution
+                make_protocol=execution_protocol; run_operation=run_china_execution; expected_kind='china_execution_study'
             with network_policy(False):
                 if args.command=='china-data-audit':
                     record=inspect_china_sources(args.qlib_zip,args.context_root,args.universe)
                     print(json.dumps(record,ensure_ascii=False,indent=2)); return 0
                 old=None
-                if args.command=='china-amplitude-replay':
+                runtime={'python':platform.python_version(),'numpy':np.__version__,'pandas':pd.__version__}
+                if args.command.endswith('-replay'):
                     old,_=read_bounded_json(args.report)
-                    if old.get('kind')!='china_amplitude_study': raise ValueError('Expected a Chinese amplitude study report.')
+                    if old.get('kind')!=expected_kind: raise ValueError('Expected the matching Chinese study report kind.')
                     if (old.get('universe') not in {'csi300','csi500'} or not isinstance(old.get('protocol'),dict)
                             or not isinstance(old.get('data_identity'),dict)):
                         raise ValueError('Incomplete Chinese study replay metadata.')
                     universe=old['universe']; repeats=old['protocol'].get('bootstrap_repeats')
-                    if old['protocol']!=protocol(repeats) or old.get('implementation_sha256')!=implementation_digest():
+                    if old['protocol']!=make_protocol(repeats) or old.get('implementation_sha256')!=implementation_digest():
                         raise ValueError('Chinese study code or protocol changed; retain old evidence and create an explicit new experiment.')
-                else: universe=args.universe; repeats=args.bootstrap_repeats
-                fixed=protocol(repeats); code=implementation_digest()
-                inputs=load_china_inputs(args.qlib_zip,args.context_root,universe)
+                    if old.get('runtime')!=runtime: raise ValueError('Chinese study runtime versions changed; exact replay requires the recorded runtime.')
+                else: universe=args.universe; repeats=getattr(args,'bootstrap_repeats',999)
+                fixed=make_protocol(repeats); code=implementation_digest()
+                try: inputs=load_china_inputs(args.qlib_zip,args.context_root,universe,include_execution=execution_mode)
+                except zipfile.BadZipFile as exc: raise ValueError('Invalid Chinese source ZIP archive.') from exc
                 if implementation_digest()!=code: raise ValueError('Implementation changed during Chinese data loading; restart the command.')
+                if args.command=='china-gap-audit':
+                    from .china_gaps import gap_audit
+                    record=gap_audit(inputs); record.update(data_identity=inputs.identity,data_audit=inputs.audit,raw_data_copied_bytes=0,llm_calls=0)
+                    print(json.dumps(record,ensure_ascii=False,indent=2)); return 0
                 if old is not None and inputs.identity!=old['data_identity']: raise ValueError('External Chinese input hashes changed.')
                 if old is None:
                     store=BoundedStore(args.store)
                     plan_record=register_study_plan(store,fixed,definitions(),inputs.identity,inputs.dates[0]['signal'],inputs.dates[-1]['exit'])
-                record=run_china_amplitude(inputs,repeats)
+                record=run_operation(inputs,repeats)
                 if implementation_digest()!=code: raise ValueError('Implementation changed during Chinese research; results not published.')
                 if old is not None:
                     if any(old.get(key)!=value for key,value in record.items()): raise ValueError('Chinese study numerical replay differs from the saved report.')
-                    print(json.dumps({'status':'matched','kind':'china_amplitude_replay','signal_sha256':record['signal_sha256'],
-                                      'months':len(record['dates']),'raw_data_copied_bytes':0,'network_calls':0,
+                    print(json.dumps({'status':'matched','kind':expected_kind.replace('_study','_replay'),'signal_sha256':record['signal_sha256'],
+                                      'months':len(inputs.dates),'raw_data_copied_bytes':0,'network_calls':0,
                                       'scope':'Same-engine full reexecution with source hashes; independent formula tests are separate.'},indent=2)); return 0
-                record.update(universe=universe,experiment_plan=plan_record,engine_version=__version__,implementation_sha256=code)
+                record.update(universe=universe,experiment_plan=plan_record,engine_version=__version__,implementation_sha256=code,runtime=runtime)
                 paths=save_report(store,record)
                 print(json.dumps({'saved':paths,'summary':record['summary']['post_publication'],'audit':record['data_audit'],
                                   'inference':record['inference']['post_publication']},ensure_ascii=False,indent=2)); return 0

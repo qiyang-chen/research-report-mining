@@ -82,7 +82,7 @@ def project_record(record, *, plan=False):
     elif kind == 'industry_seasonality_study':
         p['books'] = {name:_pick(book,('metrics','paired_sharpe_difference')) for name,book in record['books'].items()}
         p['development'] = record['development']
-    elif kind == 'china_amplitude_study':
+    elif kind in {'china_amplitude_study','china_execution_study'}:
         p.update(_pick(record,('source','summary')))
     elif kind == 'study_inference_sensitivity_audit':
         p.update(_pick(record, ('source_run_id', 'source_reference', 'method_summary')))

@@ -2,7 +2,7 @@
 
 公开研究驱动的单机因子研究系统，包含美国公开组合研究和中国本地行情实验：**研究来源 → 明确公式 → 复现或代理实现 → 暴露与成本诊断 → 改良实验 → 复核 → 保留全部结果**。
 
-当前版本 **0.30.0**。传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
+当前版本 **0.31.0**。传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
 
 ## 从空目录运行
 
@@ -36,6 +36,7 @@ python -B -m digalpha --store .digalpha-demo storage
 - 不可变计划／任务事件、进程崩溃恢复、协作式取消、未提交结果隔离、有界备份和验证恢复。
 - 完整数值回放及摘要缓存；缓存命中仍核验内容与工作流提交记录。
 - 中国理想振幅实验：原地读取已有 Qlib ZIP、按列读取市值／行业／交易限制，固定四组比较，缺失月份保留，原始数据不复制。
+- 中国报价缺口分类与持仓会计：受限卖出保留持仓，未成交买入保留现金，未知持仓价格暂停估值，费用按情景实际成交额扣款。
 
 公式、数据、统计边界见 [数据契约](docs/data_contract.md)；日常命令、取消、恢复与归档见 [运行手册](docs/operations.md)。
 
@@ -50,6 +51,16 @@ python -B -m digalpha china-amplitude-replay .digalpha\run-REPLACE.json --qlib-z
 路径是示例，需替换为已有数据。三个命令均离线，不解压行情、不调用 LLM。默认使用记录在数据中的历史中证 500 成分；仅保存输入哈希、固定协议、月度统计和小型报告。它是独立 CLI 实验，尚未加入注册工作流或中国研报自动订阅。
 
 第一轮真实中国实验暴露了日历与价格端点缺失：对齐日历后，146 个计划月份中仅 15 个具备整个比较股票池的完整收益，不能据此确认完整区间的收益或显著性。输入契约、公式、四组改良、实际观察和复核范围见[中国研报实验](docs/china_research.md)。
+
+0.31.0 将股票池 IC 与实际持仓所需的价格覆盖分开，保持原来四个信号不变：
+
+```powershell
+python -B -m digalpha china-gap-audit --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
+python -B -m digalpha china-execution-study --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
+python -B -m digalpha china-execution-replay .digalpha\run-REPLACE.json --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
+```
+
+缺口审计只输出到终端，不新建研究目录。若上下文目录有 `S_DQ_VWAP_0930_1000.csv`，只核对同日期是否存在报价，不把它当开盘价格使用。交易限制表无法证明其开盘前已可获得，因此持仓核算结果仍是条件情景。详见[缺口诊断与持仓会计](docs/china_execution.md)。
 
 ## 如何收集和分析研报
 

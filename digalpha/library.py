@@ -304,6 +304,20 @@ def build_library(store, cards, *, reader=None):
                     definition_sha256=version,metrics=_metrics(detail['metrics']),sharpe_difference=band,
                     interval_scope='joint_ten_contrast_studentized_b12_l6' if band else None,
                     cost_basis='monthly_funded_drift_aware_industry_proxy_no_constituent_costs')
+        elif kind == 'china_execution_study':
+            source_catalog[record['source']['id']]=record['source']
+            synthetic=record.get('data_kind')=='synthetic' or record.get('data_identity',{}).get('research_domain')=='synthetic'
+            for name,spec in record['candidate_definitions'].items():
+                target=entry(('synthetic.' if synthetic else '')+'cn.'+record['universe']+'.amplitude.execution',name)
+                version=definition(target,spec)
+                for phase in ('development','historical_evaluation','post_publication'):
+                    for cost,group in record['summary'][phase].items():
+                        s=group[name]
+                        add(target,run_id,phase,'synthetic_only' if synthetic else 'conditional_execution_unconfirmed',
+                            definition_sha256=version,cost_bps=int(cost),metrics=_metrics(s['returns']),
+                            observed_months=s['returns']['observed_periods'],missing_months=s['returns']['missing_periods'],
+                            observed_mean=s['returns']['mean'],long_excess_mean=s['excess_vs_same_cost_reference']['mean'],
+                            execution_scope='conditional_restriction_timing_unverified',is_new_market_validation=False)
         elif kind == 'china_amplitude_study':
             source_catalog[record['source']['id']]=record['source']
             synthetic=record.get('data_kind')=='synthetic' or record.get('data_identity',{}).get('research_domain')=='synthetic'

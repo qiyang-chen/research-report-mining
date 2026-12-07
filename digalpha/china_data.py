@@ -42,6 +42,8 @@ def _metadata(archive,universe):
     if universe not in {'csi300','csi500'}: raise ValueError('Use csi300 or csi500 historical membership.')
     names=archive.namelist()
     if len(names)>60000 or len(set(names))!=len(names): raise ValueError('Oversized or duplicate ZIP member directory.')
+    if not {'calendars/day.txt','instruments/'+universe+'.txt'}<=set(names):
+        raise ValueError('Qlib archive lacks its required calendar or membership metadata.')
     text=_read_member(archive,'calendars/day.txt',256*1024).decode('utf-8')
     calendar=pd.DatetimeIndex(pd.to_datetime(text.splitlines(),format='%Y-%m-%d',errors='raise'))
     if not 40<=len(calendar)<=10000 or calendar.has_duplicates or not calendar.is_monotonic_increasing:
@@ -183,7 +185,9 @@ def _context(path,dates,symbols):
                 output[:,lookup[row[first]]]=values
     digest=file_digest(path); after=path.stat()
     if (before.st_size,before.st_mtime_ns)!=(after.st_size,after.st_mtime_ns): raise ValueError('Source changed while reading.')
-    return output,{'file':path.name,'bytes':before.st_size,'sha256':digest,'columns_loaded':len(dates)+1,'rows_scanned':total}
+    missing=[symbols[index] for code,index in lookup.items() if code not in seen]
+    return output,{'file':path.name,'bytes':before.st_size,'sha256':digest,'columns_loaded':len(dates)+1,'rows_scanned':total,
+                   'matched_symbols':len(symbols)-len(missing),'missing_symbol_rows':missing}
 
 
 @dataclass
@@ -198,15 +202,24 @@ class ChinaInputs:
     contexts: dict
     identity: dict
     audit: dict
+    execution: dict | None = None
 
 
-def load_china_inputs(qlib_zip,context_root,universe='csi500'):
+def load_china_inputs(qlib_zip,context_root,universe='csi500',*,include_execution=False):
     path=_ordinary(qlib_zip,512*1024**2); before=path.stat()
     with zipfile.ZipFile(path) as archive:
         source_calendar,intervals=_metadata(archive,universe)
         calendar,calendar_audit=_aligned_calendar(source_calendar,context_root); schedule=monthly_schedule(calendar,intervals)
         positions=calendar.get_indexer(source_calendar)
         symbols=sorted(intervals); shape=(len(schedule),len(symbols))
+        event_indices=np.array([a for _,a,_ in schedule]+[schedule[-1][2]])
+        execution=None
+        if include_execution:
+            event_shape=(len(event_indices),len(symbols))
+            execution={'dates':[str(calendar[k].date()) for k in event_indices],
+                       'open':np.full(event_shape,np.nan),'last_close':np.full(event_shape,np.nan),
+                       'last_close_age':np.full(event_shape,-1,dtype=np.int32),
+                       'gap_code':np.full(event_shape,1,dtype=np.int8)}
         features=np.full((*shape,4),np.nan); eligible=np.zeros(shape,dtype=bool)
         forward=np.full(shape,np.nan); entry_bad=np.ones(shape,dtype=bool); exit_bad=entry_bad.copy()
         entry_priced=np.zeros(shape,dtype=bool); exit_priced=entry_priced.copy()
@@ -221,6 +234,21 @@ def load_china_inputs(qlib_zip,context_root,universe='csi500'):
                     if bytes_read>256*1024**2: raise ValueError('Source feature scan exceeds 256 MiB uncompressed.')
             except KeyError:
                 missing_features.append(symbol); continue
+            if execution is not None:
+                opening=data['open']; finite=np.flatnonzero(np.isfinite(opening)&(opening>0))
+                previous=np.maximum.accumulate(np.where(np.isfinite(data['close'])&(data['close']>0),np.arange(len(calendar)),-1))
+                for k,event in enumerate(event_indices):
+                    execution['open'][k,j]=opening[event]
+                    last=int(previous[event-1]) if event else -1
+                    if last>=0:
+                        execution['last_close'][k,j]=data['close'][last]; execution['last_close_age'][k,j]=event-last
+                    if np.isfinite(opening[event]) and opening[event]>0: code=0
+                    elif calendar[event] not in source_calendar: code=2
+                    elif not len(finite): code=3
+                    elif event<finite[0]: code=4
+                    elif event>finite[-1]: code=5
+                    else: code=6
+                    execution['gap_code'][k,j]=code
             for i,(signal,entry,exit_day) in enumerate(schedule):
                 if not eligible[i,j]: continue
                 features[i,j],valid_count[i,j]=window_features(*(data[f][signal-20:signal+1] for f in ('high','low','close','volume')))
@@ -241,10 +269,20 @@ def load_china_inputs(qlib_zip,context_root,universe='csi500'):
             if not np.equal(finite,np.floor(finite)).all() or (finite<0).any(): raise ValueError('Restriction flags must be nonnegative integers.')
             lookup={d:i for i,d in enumerate(requested)}
             contexts[key]=values[[lookup[d] for d in dates]]
+            if execution is not None: execution['restriction']=values[[lookup[d] for d in execution['dates']]]
             for i,(_,a,b) in enumerate(schedule):
                 entry_bad[i]|=values[lookup[str(calendar[a].date())]]!=0
                 exit_bad[i]|=values[lookup[str(calendar[b].date())]]!=0
         else: contexts[key]=values
+    if execution is not None:
+        # Independent quote presence only: this is 09:30--10:00 VWAP, not an opening price.
+        alternative=Path(context_root)/'vars/Base/S_DQ_VWAP_0930_1000.csv'
+        execution['alternative_quote_present']=None
+        if alternative.exists():
+            values,reference=_context(alternative,execution['dates'],symbols); references.append(reference)
+            execution['alternative_quote_present']=np.isfinite(values)&(values>0)
+        execution['confirmed_suspension']=np.zeros(execution['open'].shape,dtype=bool)
+        execution['status_evidence']='No security-wide, independently timed suspension/delisting status source supplied; restriction is a combined flag.'
     contexts['industry']=np.floor(contexts['industry']/10000)
     digest=file_digest(path); after=path.stat()
     if (before.st_size,before.st_mtime_ns)!=(after.st_size,after.st_mtime_ns): raise ValueError('Source archive changed while reading.')
@@ -265,4 +303,4 @@ def load_china_inputs(qlib_zip,context_root,universe='csi500'):
                                 'missing_either_open':int((common[i]&~(entry_priced[i]&exit_priced[i])).sum())}
                                for i,date in enumerate(dates)]
     dated=[{'signal':dates[i],'entry':str(calendar[a].date()),'exit':str(calendar[b].date())} for i,(_,a,b) in enumerate(schedule)]
-    return ChinaInputs(dated,symbols,features,eligible,forward,entry_bad,exit_bad,contexts,identity,audit)
+    return ChinaInputs(dated,symbols,features,eligible,forward,entry_bad,exit_bad,contexts,identity,audit,execution)
