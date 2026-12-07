@@ -39,7 +39,7 @@ class PathMeasureTests(unittest.TestCase):
 
     def test_equal_cumulative_returns_distinguish_continuous_and_discrete_paths(self):
         panel = dataclasses.replace(self.panel, close=self.panel.close.copy())
-        returns = self.panel.returns.fillna(0).to_numpy()
+        returns = self.panel.returns.fillna(0).to_numpy(copy=True)
         window = (panel.close.index >= '2020-02-01') & (panel.close.index <= '2021-01-31')
         n = int(window.sum()); indices = np.flatnonzero(window)
         returns[window, 0] = 1.2 ** (1 / n) - 1
@@ -55,7 +55,7 @@ class PathMeasureTests(unittest.TestCase):
 
     def test_zero_days_change_id_denominator_but_not_idz(self):
         panel = dataclasses.replace(self.panel, close=self.panel.close.copy())
-        r = self.panel.returns.fillna(0).to_numpy()
+        r = self.panel.returns.fillna(0).to_numpy(copy=True)
         window = (panel.close.index >= '2020-02-01') & (panel.close.index <= '2021-01-31')
         r[window, 0] = 0.001; r[np.flatnonzero(window)[::3], 0] = 0
         r[window, 1] = 0

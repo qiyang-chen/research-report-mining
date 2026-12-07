@@ -35,7 +35,7 @@ class NativeReturnTests(unittest.TestCase):
         raw = self.raw.copy(); native = NativeReturns.bind(self.bound.close, raw)
         raw.iloc[100, 0] = .9
         first = native.read(self.bound.close); first.iloc[100, 0] = .8
-        first.columns.values[0] = 'changed'
+        first.rename(columns={first.columns[0]:'changed'}, inplace=True)
         second = native.read(self.bound.close)
         self.assertEqual(second.iloc[100, 0], self.raw.iloc[100, 0])
         self.assertEqual(second.columns[0], self.raw.columns[0])
@@ -91,12 +91,14 @@ class NativeReturnTests(unittest.TestCase):
     def test_fingerprint_distinguishes_return_basis_and_same_values_across_layout(self):
         derived = dataclasses.replace(self.bound, native_returns=None)
         self.assertNotEqual(panel_fingerprint(self.bound), panel_fingerprint(derived))
-        close = pd.DataFrame(np.array(self.bound.close, order='C'), index=self.bound.close.index, columns=self.bound.close.columns)
+        close = pd.DataFrame(np.array(self.bound.close, order='C'), index=self.bound.close.index, columns=self.bound.close.columns, copy=False)
         pd.testing.assert_frame_equal(self.bound.native_returns.read(close), self.bound.returns, check_exact=True)
-        f_order = self.bound.close.copy()
-        binding = NativeReturns.bind(f_order, self.raw)
-        self.assertEqual(binding._price_order, 'F')
-        pd.testing.assert_frame_equal(binding.read(close), self.bound.returns, check_exact=True)
+        for order in ('C','F'):
+            values=np.array(self.bound.close.to_numpy(),order=order,copy=True)
+            frame=pd.DataFrame(values,index=self.bound.close.index,columns=self.bound.close.columns,copy=False)
+            binding=NativeReturns.bind(frame,self.raw)
+            self.assertEqual(binding._price_order,order)
+            pd.testing.assert_frame_equal(binding.read(close), self.bound.returns, check_exact=True)
 
     def test_precision_diagnostic_and_access_benchmark_keep_only_summaries(self):
         record = inspect_return_precision(self.bound)

@@ -153,7 +153,7 @@ class SeasonalitySignalTests(unittest.TestCase):
         pos, targets = seasonal_targets(r)
         residual = targets['seasonal_residual20']
         vol = np.array([r[t-13:t-1].std(axis=0, ddof=1) for t in pos])
-        vol_ranks = pd.DataFrame(np.round(vol, 12)).rank(axis=1, method='average').to_numpy()
+        vol_ranks = pd.DataFrame(np.round(vol, 12)).rank(axis=1, method='average').to_numpy(copy=True)
         vol_ranks -= vol_ranks.mean(axis=1, keepdims=True)
         np.testing.assert_allclose(np.sum(residual*vol_ranks, axis=1), 0, atol=1e-10)
         np.testing.assert_allclose(np.sum(residual*targets['momentum_12_2'], axis=1), 0, atol=1e-12)
