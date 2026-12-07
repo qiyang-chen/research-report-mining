@@ -75,10 +75,19 @@ def inspect_store(root, max_bytes=32*1024**2):
                 issues.append({'file':path.name, 'issue':'report_not_admitted', 'reason':reason})
     except (ValueError, OSError, TypeError, KeyError) as exc:
         issues.append({'issue': 'workflow_receipt_invalid', 'detail': str(exc)[:240]})
+    feed_integrity = None
+    if any(root.glob('run-feed-*.json')) or any(root.glob('run-feed-*.html')):
+        try:
+            from .research_inbox import feed_history
+            states, stats = feed_history(SimpleNamespace(root=root))
+            feed_integrity = {'delta_files':stats['delta_files'],'quarantined_files':stats['quarantined_files'],
+                              'unique_papers':len({key for state in states.values() for key in state['entries']})}
+        except (ValueError,OSError,TypeError,KeyError) as exc:
+            issues.append({'issue':'research_feed_history_invalid','detail':str(exc)[:240]})
     return {'kind': 'local_store_health', 'status': 'healthy' if not issues else 'needs_attention',
         'files_checked': files_checked, 'reports_checked': reports_checked, 'storage_bytes': bytes_used,
         'storage_limit_bytes': max_bytes, 'issues': issues, 'network_calls': 0, 'mutations': 0,
-        'kernel_locks': locks, 'workflow_integrity': workflow_integrity,
+        'kernel_locks': locks, 'workflow_integrity': workflow_integrity, 'research_feed_integrity':feed_integrity,
         'limitations': ['Structure and local workflow receipts only; numerical replay and source authenticity are separate checks.',
                        'Lock probes describe that instant only; inspect a quiescent store for a stable inventory.',
                        'A lock or incomplete artifact does not prove the owning process is stopped. No automatic cleanup occurs.']}

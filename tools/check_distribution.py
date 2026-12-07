@@ -211,6 +211,9 @@ print(json.dumps({'version':digalpha.__version__, 'metadata_version':distributio
         installed_catalog = json.loads(_run(['-m', 'digalpha', 'catalog'], cwd=work, env=environment))
         if installed_catalog != json.loads(catalog):
             raise ValueError('Installed catalog command did not return the packaged resource.')
+        feeds=json.loads(_run(['-m','digalpha','research-feeds'],cwd=work,env=environment))
+        if set(feeds['feeds'])!={'nber_ap','nber_cf','fed_feds'} or feeds['automatic_scheduling_enabled']:
+            raise ValueError('Installed research feed registry differs from the offline contract.')
         if _manifest(target) != baseline or any(work.iterdir()):
             raise ValueError('Import/help/catalog modified the installation or working directory.')
         # Exercise the installed package as a complete offline application.
@@ -233,6 +236,10 @@ print(json.dumps({'version':digalpha.__version__, 'metadata_version':distributio
             raise ValueError('Installed workflow completion or idempotent resume failed.')
         if cli('--store',store,'doctor')['status']!='healthy':
             raise ValueError('Installed workflow store failed health verification.')
+        before_inbox=_manifest(store)
+        inbox=cli('--store',store,'research-inbox')
+        if inbox['total_unique_papers']!=0 or inbox['network_calls']!=0 or _manifest(store)!=before_inbox:
+            raise ValueError('Installed offline research inbox mutated storage or invented paper metadata.')
         snapshot=work/'snapshot.zip'; restored=work/'restored'
         cli('--store',store,'snapshot-export',snapshot)
         restored_result=cli('snapshot-restore',snapshot,restored)
@@ -245,7 +252,8 @@ print(json.dumps({'version':digalpha.__version__, 'metadata_version':distributio
         result = {'status':'passed', 'project':expected, **wheel_info, **imported,
                   'python':platform.python_version(), 'platform':platform.system(),
                   'build_tools':{name:importlib.metadata.version(name) for name in ('pip','setuptools','wheel')},
-                  'commands_verified':['python -m digalpha --help','python -m digalpha catalog'],
+                  'commands_verified':['python -m digalpha --help','python -m digalpha catalog',
+                                       'python -m digalpha research-feeds','python -m digalpha research-inbox'],
                   'installed_workflow_steps':len(workflow['completed_steps']),
                   'installed_operations':sorted(operations),
                   'installed_resume_unchanged':True,'installed_snapshot_roundtrip':True,

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "official_research_feed_smoke",
+  "project_version": "0.27.0",
+  "check_date": "2026-12-07",
+  "implementation_sha256": "8dc52c6be763b69bb2ef1587edaa46e6c360648223da21dcff9c5cb15fe74d40",
+  "scope": "On-demand official RSS metadata collection and offline inbox; no PDF download, formula extraction, LLM call, automatic scheduling or new market validation.",
+  "feeds": [
+    {
+      "feed_id": "nber_ap",
+      "response_bytes": 2163,
+      "counts": {
+        "added": 1,
+        "revised": 0,
+        "unchanged": 0,
+        "left_latest_window": 0
+      },
+      "record_reference": {
+        "file": "run-feed-20261207T134351Z-35144404.json",
+        "bytes": 3424,
+        "sha256": "8a30d77e94a74f1f227a1ab4f40a66da0475e20fffdd30da34cc9f01c7709aae"
+      },
+      "repeat_status": "unchanged"
+    },
+    {
+      "feed_id": "nber_cf",
+      "response_bytes": 4274,
+      "counts": {
+        "added": 3,
+        "revised": 0,
+        "unchanged": 0,
+        "left_latest_window": 0
+      },
+      "record_reference": {
+        "file": "run-feed-20261207T134353Z-020de0a7.json",
+        "bytes": 6977,
+        "sha256": "b781096ec0eaaca951f32e9b482e4a284a972ad4ec87273d50457f9a51b4057c"
+      },
+      "repeat_status": "unchanged"
+    },
+    {
+      "feed_id": "fed_feds",
+      "response_bytes": 26974,
+      "counts": {
+        "added": 15,
+        "revised": 0,
+        "unchanged": 0,
+        "left_latest_window": 0
+      },
+      "record_reference": {
+        "file": "run-feed-20261207T134355Z-306b630b.json",
+        "bytes": 32468,
+        "sha256": "45d745b771ece480a9c95c4eae6df4a4f6583cde0e18ab8a225aa4973e919577"
+      },
+      "repeat_status": "unchanged"
+    }
+  ],
+  "unique_papers": 18,
+  "literal_keyword_matches": 6,
+  "offline_read": {
+    "json_files": 3,
+    "bytes": 42869,
+    "single_observation_seconds": 0.01240259999758564,
+    "performance_guarantee": false
+  },
+  "storage": {
+    "before_bytes": 28538922,
+    "after_bytes": 28696793,
+    "added_bytes": 157871,
+    "limit_bytes": 33554432,
+    "original_files_unchanged": true,
+    "repeat_poll_inventory_unchanged": true
+  },
+  "health": "healthy",
+  "issues": [],
+  "llm_calls": 0,
+  "view_file": "run-20261207T134400Z-2864bdc7.json",
+  "limitations": [
+    "Metadata comes from recent feed windows, not a complete paper archive.",
+    "Literal keyword matches do not establish investment relevance or factor validity.",
+    "Source records remain local and are excluded from Git.",
+    "Hash-linked local history is not publisher authentication.",
+    "This check does not replace the historical release acceptance or test a scheduled service."
+  ]
+}

@@ -70,6 +70,9 @@ def render_report(record: dict, catalog: dict | None = None) -> str:
         sections.append(render_library(record))
     elif kind == "research_registry_scan":
         sections.append(render_source_scan(record))
+    elif kind in {'research_feed_delta','research_inbox'}:
+        from .research_feed_view import render_feed_view
+        sections.append(render_feed_view(record))
     elif kind == "data_quality_audit":
         sections.append(_audit_section(record))
     elif kind == 'industry_seasonality_study':
@@ -375,9 +378,12 @@ def render_report(record: dict, catalog: dict | None = None) -> str:
             '<main>' + "".join(sections) + '</main></html>')
 
 
-def save_report(store: BoundedStore, record: dict, catalog: dict | None = None) -> dict:
+def save_report(store: BoundedStore, record: dict, catalog: dict | None = None, *, namespace=None) -> dict:
+    if namespace not in (None,'feed') or (namespace=='feed' and (record.get('kind')!='research_feed_delta' or _PUBLICATION.get() is not None)):
+        raise ValueError('Feed report namespace is reserved for standalone research metadata deltas.')
     now = datetime.now(timezone.utc)
-    run_id = f"run-{now.strftime('%Y%m%dT%H%M%SZ')}-{uuid4().hex[:8]}"
+    prefix='run-feed' if namespace=='feed' else 'run'
+    run_id = f"{prefix}-{now.strftime('%Y%m%dT%H%M%SZ')}-{uuid4().hex[:8]}"
     record = {**record, "run_id": run_id, "created_utc": now.isoformat()}
     context = _PUBLICATION.get()
     if context is not None:

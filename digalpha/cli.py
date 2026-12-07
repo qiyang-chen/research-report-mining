@@ -129,6 +129,13 @@ def parser():
     scan.add_argument("--category", default="Price")
     scan.add_argument("--limit", type=int, default=12)
     scan.add_argument("--signals", help="Comma-separated upstream identifiers; overrides category/limit selection")
+    commands.add_parser('research-feeds',help='List official U.S. RSS sources; no network request')
+    poll=commands.add_parser('research-poll',help='Check selected official RSS sources once; retain only changed metadata, no PDF/LLM')
+    poll.add_argument('--feeds',default='nber_ap,nber_cf,fed_feds',help='Comma-separated fixed source IDs')
+    inbox=commands.add_parser('research-inbox',help='Read retained paper metadata and literal keyword review hints offline')
+    inbox.add_argument('--limit',type=int,default=40)
+    inbox.add_argument('--priority-only',action='store_true')
+    inbox.add_argument('--report',action='store_true',help='Explicitly save a bounded JSON/HTML inbox view')
     demo = commands.add_parser("demo", help="Offline in-memory synthetic engineering check")
     demo.add_argument("--days", type=int, default=1008)
     demo.add_argument("--assets", type=int, default=40)
@@ -304,6 +311,31 @@ def main(argv=None):
         if args.command == "catalog":
             print(json.dumps(cards, ensure_ascii=False, indent=2))
             return 0
+        if args.command=='research-feeds':
+            from .research_feeds import FEEDS
+            print(json.dumps({'feeds':FEEDS,'automatic_scheduling_enabled':False},ensure_ascii=False,indent=2)); return 0
+        if args.command in {'research-poll','research-inbox'}:
+            from .research_feeds import FEEDS
+            from .research_inbox import poll_feed,research_inbox
+            if args.command=='research-poll':
+                selected=args.feeds.split(',')
+                if not selected or len(set(selected))!=len(selected) or any(key not in FEEDS for key in selected):
+                    raise ValueError('Select unique registered research feed IDs.')
+                store=BoundedStore(args.store); results=[]
+                for key in selected:
+                    try: results.append(poll_feed(store,key))
+                    except (ValueError,RuntimeError,OSError) as exc:
+                        failure={'feed_id':key,'status':'failed','error':str(exc)[:1000]}
+                        try: failure.update(save_report(store,{'kind':'research_feed_poll_failure',**failure}))
+                        except (ValueError,RuntimeError,OSError): pass
+                        results.append(failure)
+                print(json.dumps({'results':results,'automatic_scheduling_enabled':False,'llm_calls':0},ensure_ascii=False,indent=2))
+                return 2 if any(r['status']=='failed' for r in results) else 0
+            if args.store.is_symlink() or not args.store.is_dir(): raise ValueError('Inbox requires an existing ordinary research directory.')
+            from types import SimpleNamespace
+            record=research_inbox(SimpleNamespace(root=args.store.resolve()),args.limit,args.priority_only)
+            if args.report: record.update(saved_view=save_report(BoundedStore(args.store),record))
+            print(json.dumps(record,ensure_ascii=False,indent=2)); return 2 if record['status']=='needs_attention' else 0
         if args.command == 'workflow':
             from .workflows import run_workflow, validate_workflow
             config = validate_workflow(args.config)
