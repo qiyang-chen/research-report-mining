@@ -1,0 +1,54 @@
+{
+  "version": "0.36.0",
+  "implementation_sha256": "d3fd0d0ce2fb93f76505d0a208ab5b2df2de366354e823e525c8a84f3e9d9658",
+  "status": "passed",
+  "tests": 561,
+  "seconds": 163.945,
+  "return_code": 0,
+  "transcript_sha256": "0ff58a4badeecef536ffd252bb053b1c3923d83e6a85571f3e6bc67146916e2f",
+  "network_policy": "Python network audit events denied; any attempted access fails the suite.",
+  "source_format_normalization": {
+    "before_implementation_sha256": "d3fd0d0ce2fb93f76505d0a208ab5b2df2de366354e823e525c8a84f3e9d9658",
+    "after_implementation_sha256": "f077fdb46446720aa2005574d47fc2c6f528174877041d53ee800f4b06fe1b8b",
+    "only_crlf_to_lf": true,
+    "files": [
+      {
+        "file": "digalpha/bootstrap_reference.py",
+        "crlf_count": 46
+      },
+      {
+        "file": "digalpha/crash_study.py",
+        "crlf_count": 230
+      },
+      {
+        "file": "digalpha/path_reference.py",
+        "crlf_count": 59
+      },
+      {
+        "file": "digalpha/seasonality_data.py",
+        "crlf_count": 72
+      },
+      {
+        "file": "digalpha/__init__.py",
+        "crlf_count": 3
+      },
+      {
+        "file": "pyproject.toml",
+        "crlf_count": 23
+      }
+    ],
+    "targeted_recheck": {
+      "status": "passed",
+      "tests": 13,
+      "seconds": 7.393,
+      "transcript_sha256": "377bf578c1a32a7f4b055cf4198c7bd1d9daf5044b2f868f9de1eaa9a6edfd41"
+    }
+  },
+  "final_test_reference_recheck": {
+    "status": "passed",
+    "tests": 13,
+    "seconds": 4.763,
+    "transcript_sha256": "51167e507e4fd65ea616e85c3fec90dbb4b00760b48bf3767c72b2bda1387c63",
+    "independent_ic_reference": "Standard-library statistics.correlation on ranks; no undeclared SciPy dependency."
+  }
+}

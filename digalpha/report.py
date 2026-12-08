@@ -88,6 +88,9 @@ def render_report(record: dict, catalog: dict | None = None) -> str:
     elif kind == 'china_vwap_study':
         from .china_vwap import render_native
         sections.append(render_native(record))
+    elif kind == 'china_complete_case_study':
+        from .china_complete_case import render_complete
+        sections.append(render_complete(record))
     elif kind == 'china_execution_study':
         from .china_execution import render_execution
         sections.append(render_execution(record))

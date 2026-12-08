@@ -368,6 +368,22 @@ def build_library(store, cards, *, reader=None):
                             observed_months=s['returns']['observed_periods'],missing_months=s['returns']['missing_periods'],
                             observed_mean=s['returns']['mean'],long_excess_mean=s['excess_vs_same_cost_reference']['mean'],
                             execution_scope='conditional_restriction_timing_unverified',is_new_market_validation=False)
+        elif kind == 'china_complete_case_study':
+            from .china_complete_case import validate_complete_summary
+            validate_complete_summary(record)
+            source_catalog[record['source']['id']]=record['source']
+            synthetic=record.get('data_kind')=='synthetic' or identity.get('research_domain')=='synthetic'
+            for name,spec in record['candidate_definitions'].items():
+                target=entry(('synthetic.' if synthetic else '')+'cn.'+record['universe']+'.vwap_complete_case',name)
+                version=definition(target,spec)
+                for phase in ('development','historical_evaluation','post_publication'):
+                    s=record['summary'][phase][name]
+                    add(target,run_id,phase,'synthetic_only' if synthetic else 'historical_proxy_unconfirmed',definition_sha256=version,
+                        metrics={'periods':s['rank_ic']['periods'],'rank_ic_mean':s['rank_ic']['mean']},
+                        conditional_spread_mean=s['complete_case_spread']['mean'],
+                        observed_months=s['rank_ic']['observed_periods'],missing_months=s['rank_ic']['missing_periods'],
+                        outcome_fraction=record['quality']['outcome_fraction'],
+                        execution_scope='retrospective_complete_cases_not_a_portfolio',is_new_market_validation=False)
         elif kind in {'china_amplitude_study','china_vwap_study'}:
             if kind=='china_vwap_study':
                 from .china_vwap import validate_native_summary
