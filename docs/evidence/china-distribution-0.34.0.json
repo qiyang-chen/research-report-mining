@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "project": {
+    "name": "digalpha",
+    "version": "0.34.0",
+    "requires_python": ">=3.11"
+  },
+  "wheel_bytes": 362102,
+  "wheel_members": 118,
+  "catalog_sha256": "20f042d96c2af0ad103f7f5706d35feb49e00e4de6b772eb0cc71326602a780f",
+  "version": "0.34.0",
+  "metadata_version": "0.34.0",
+  "guard_loaded": true,
+  "import_from_installed_target": true,
+  "python": "3.13.5",
+  "platform": "Windows",
+  "build_tools": {
+    "pip": "25.1",
+    "setuptools": "72.1.0",
+    "wheel": "0.45.1"
+  },
+  "commands_verified": [
+    "python -m digalpha --help",
+    "python -m digalpha catalog",
+    "python -m digalpha research-feeds",
+    "python -m digalpha research-inbox",
+    "research-review-template",
+    "research-review-submit",
+    "research-review-plan",
+    "research-reviews"
+  ],
+  "installed_workflow_steps": 2,
+  "installed_operations": [
+    "factor_mixture",
+    "hedge_controls",
+    "seasonality_study",
+    "size_hedge",
+    "size_momentum",
+    "synthetic_seasonality",
+    "verify_study"
+  ],
+  "installed_resume_unchanged": true,
+  "installed_snapshot_roundtrip": true,
+  "installed_storage_query_readonly": true,
+  "installed_collection_status_readonly": true,
+  "installed_review_workflow_bound": true,
+  "installed_review_snapshot_roundtrip": true,
+  "installed_china_factor_check": {
+    "status": "passed",
+    "scope": "synthetic_installed_signal_execution_and_source_contracts_only",
+    "months": 18,
+    "execution_scenarios": 15,
+    "legacy_metrics_blocked": true,
+    "basis_candidate_not_applied": true,
+    "quote_contract_conflict_detected": true
+  },
+  "catalog_cards": 35,
+  "network_attempts": 0,
+  "import_cli_write_attempts": 0,
+  "checkout_used_for_import": false,
+  "dependencies_downloaded": false,
+  "isolated_installation": "temporary --target; existing runtime dependencies reused, no venv",
+  "guard_scope": "Python network/file-mutation audit events; not an OS sandbox",
+  "guard_bootstrap": "Windows standard-library platform metadata is primed before guard activation; project/dependency imports remain guarded.",
+  "temporary_artifacts_cleaned": true,
+  "elapsed_seconds": 72.258
+}

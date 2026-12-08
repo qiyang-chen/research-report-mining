@@ -20,7 +20,7 @@ def _digest(value):
 
 def _code_digest():
     digest = hashlib.sha256()
-    for name in ('library.py', 'library_cache.py', 'evidence.py', 'china_price_integrity.py'):
+    for name in ('library.py', 'library_cache.py', 'evidence.py', 'china_price_integrity.py','china_quote_contract.py'):
         digest.update((Path(__file__).parent / name).read_bytes())
     return digest.hexdigest()
 
@@ -89,6 +89,9 @@ def project_record(record, *, plan=False):
         p.update(_pick(record,('protocol','archive','status','scope','issue_count','reason_counts')))
     elif kind == 'china_return_basis_audit':
         p.update(_pick(record,('protocol','archive','reference_archive','research_admission','convention_counts','bridge_counts')))
+    elif kind == 'china_quote_contract_audit':
+        p.update(_pick(record,('protocol','archive','research_admission','context_references','direction_evidence',
+                              'adjustment_evidence','quote_range_evidence','normalization_reset_count')))
     elif kind == 'study_inference_sensitivity_audit':
         p.update(_pick(record, ('source_run_id', 'source_reference', 'method_summary')))
         p['protocol'] = _pick(record['protocol'], ('primary_comparison', 'primary_method'))

@@ -60,6 +60,9 @@ def render_library(record):
             for identifier_basis in check.get('basis_audit_run_ids',[]):
                 basis_run=record['runs'][identifier_basis]
                 links+='；'+_local(basis_run['html_file'] or basis_run['file'],'收益口径与衔接诊断')
+            for identifier_quote in check.get('related_quote_audit_run_ids',[]):
+                quote_run=record['runs'][identifier_quote]
+                links+='；'+_local(quote_run['html_file'] or quote_run['file'],'备选 VWAP 数据诊断（未用于原实验）')
             panel.append('<li>'+_local(run['html_file'] or run['file'],identifier)+'：'+esc(check['status'])+' '+links+'</li>')
         panel.append('</ul></section>')
         parts.insert(2,''.join(panel))
@@ -69,6 +72,16 @@ def render_library(record):
             run=record['runs'][audit['run_id']]
             panel.append('<li>'+_local(run['html_file'] or run['file'],audit['run_id'])+'<pre>'+
                          esc(json.dumps({'口径分类':audit['convention_counts'],'衔接证据':audit['bridge_counts']},ensure_ascii=False,indent=2))+'</pre></li>')
+        panel.append('</ul></section>')
+        parts.insert(2,''.join(panel))
+    if record.get('quote_contract_audits'):
+        panel=['<section id="quote-contract"><h2>备选 VWAP 数据契约</h2><p>时间方向、复权变化与计价单位分别检查；结果不改变旧实验或批准回测。</p><ul>']
+        for audit in record['quote_contract_audits']:
+            run=record['runs'][audit['run_id']]
+            panel.append('<li>'+_local(run['html_file'] or run['file'],'完整报价与收益契约报告')+
+                         '；向前方向独占匹配 '+str(audit['direction_evidence']['forward_only'])+
+                         '，向后方向独占匹配 '+str(audit['direction_evidence']['backward_only'])+
+                         '，非断点复权变化差异 '+str(audit['adjustment_evidence']['ordinary_disagreements'])+'。</li>')
         panel.append('</ul></section>')
         parts.insert(2,''.join(panel))
     if quarantined:

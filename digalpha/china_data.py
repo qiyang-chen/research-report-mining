@@ -179,10 +179,11 @@ def _context(path,dates,symbols):
                 if code in seen: raise ValueError('Duplicate security row in wide context.')
                 seen.add(code)
             keep=chunk[first].isin(lookup)
-            for _,row in chunk.loc[keep].iterrows():
-                values=pd.to_numeric(row[dates],errors='raise').to_numpy(dtype=float)
-                if np.isinf(values).any(): raise ValueError('Infinite context value.')
-                output[:,lookup[row[first]]]=values
+            selected=chunk.loc[keep]
+            values=selected[dates].to_numpy(dtype=float)
+            if np.isinf(values).any(): raise ValueError('Infinite context value.')
+            indices=[lookup[code] for code in selected[first]]
+            output[:,indices]=values.T
     digest=file_digest(path); after=path.stat()
     if (before.st_size,before.st_mtime_ns)!=(after.st_size,after.st_mtime_ns): raise ValueError('Source changed while reading.')
     missing=[symbols[index] for code,index in lookup.items() if code not in seen]

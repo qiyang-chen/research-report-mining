@@ -1,0 +1,637 @@
+{
+  "version": "0.34.0",
+  "implementation_sha256": "217474de6a546a3a0a27bdbcf63d41a5573a149963e810b215d4b13e99f85655",
+  "audit_seconds": 24.604,
+  "same_engine_reexecution_seconds": 21.553,
+  "same_engine_reexecution_matched": true,
+  "audit_report": "run-20261208T114812Z-b9aec816.json",
+  "audit": {
+    "kind": "china_quote_contract_audit",
+    "protocol": "cn_vwap_contract_diagnostic_v1",
+    "universe": "csi500",
+    "status": "diagnosed",
+    "data_kind": "source_contract_diagnostic",
+    "is_new_market_validation": false,
+    "research_admission": "not_granted",
+    "archive": {
+      "file": "qlib_data_cn_1d_v3_latest.zip",
+      "bytes": 240739135,
+      "sha256": "018a0ce1b7f7c8c429f19d1cdbe1429d0297c6c4a881c631dfaeb95ecd05306a"
+    },
+    "context_references": [
+      {
+        "file": "S_DQ_VWAP_0930_1000.csv",
+        "bytes": 227016293,
+        "sha256": "6106dc0e4fb107388e21ca0f1e111f1366a924356d31ab7c30180e9475370026",
+        "columns_loaded": 2978,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      },
+      {
+        "file": "S_DQ_RET_VWAP_0930_1000.csv",
+        "bytes": 262612433,
+        "sha256": "17b0572a49cb8c7ca907a90c33e5c300b54bc21af8fe64ef1c5eb98c9250ac33",
+        "columns_loaded": 2978,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      }
+    ],
+    "scope": {
+      "first": "2009-12-31",
+      "last": "2022-04-01",
+      "sessions": 2977,
+      "historical_symbols": 1540,
+      "cells_per_csv": 4584580
+    },
+    "observed_coverage": {
+      "price": {
+        "observations": 2434697,
+        "first_observed": "2015-01-05",
+        "last_observed": "2022-04-01",
+        "all_missing_sessions": 1213,
+        "yearly": [
+          {
+            "year": 2009,
+            "observations": 0,
+            "sessions": 1
+          },
+          {
+            "year": 2010,
+            "observations": 0,
+            "sessions": 242
+          },
+          {
+            "year": 2011,
+            "observations": 0,
+            "sessions": 244
+          },
+          {
+            "year": 2012,
+            "observations": 0,
+            "sessions": 243
+          },
+          {
+            "year": 2013,
+            "observations": 0,
+            "sessions": 238
+          },
+          {
+            "year": 2014,
+            "observations": 0,
+            "sessions": 245
+          },
+          {
+            "year": 2015,
+            "observations": 290606,
+            "sessions": 244
+          },
+          {
+            "year": 2016,
+            "observations": 313601,
+            "sessions": 244
+          },
+          {
+            "year": 2017,
+            "observations": 327065,
+            "sessions": 244
+          },
+          {
+            "year": 2018,
+            "observations": 336052,
+            "sessions": 243
+          },
+          {
+            "year": 2019,
+            "observations": 358384,
+            "sessions": 244
+          },
+          {
+            "year": 2020,
+            "observations": 360068,
+            "sessions": 243
+          },
+          {
+            "year": 2021,
+            "observations": 361231,
+            "sessions": 243
+          },
+          {
+            "year": 2022,
+            "observations": 87690,
+            "sessions": 59
+          }
+        ]
+      },
+      "return": {
+        "observations": 2430128,
+        "first_observed": "2015-01-05",
+        "last_observed": "2022-04-01",
+        "all_missing_sessions": 1213,
+        "yearly": [
+          {
+            "year": 2009,
+            "observations": 0,
+            "sessions": 1
+          },
+          {
+            "year": 2010,
+            "observations": 0,
+            "sessions": 242
+          },
+          {
+            "year": 2011,
+            "observations": 0,
+            "sessions": 244
+          },
+          {
+            "year": 2012,
+            "observations": 0,
+            "sessions": 243
+          },
+          {
+            "year": 2013,
+            "observations": 0,
+            "sessions": 238
+          },
+          {
+            "year": 2014,
+            "observations": 0,
+            "sessions": 245
+          },
+          {
+            "year": 2015,
+            "observations": 288788,
+            "sessions": 244
+          },
+          {
+            "year": 2016,
+            "observations": 312672,
+            "sessions": 244
+          },
+          {
+            "year": 2017,
+            "observations": 326395,
+            "sessions": 244
+          },
+          {
+            "year": 2018,
+            "observations": 335636,
+            "sessions": 243
+          },
+          {
+            "year": 2019,
+            "observations": 358128,
+            "sessions": 244
+          },
+          {
+            "year": 2020,
+            "observations": 359829,
+            "sessions": 243
+          },
+          {
+            "year": 2021,
+            "observations": 361011,
+            "sessions": 243
+          },
+          {
+            "year": 2022,
+            "observations": 87669,
+            "sessions": 59
+          }
+        ]
+      }
+    },
+    "direction_evidence": {
+      "forward_only": 2416776,
+      "backward_only": 0,
+      "both_ambiguous": 113,
+      "neither_raw_match": 7203,
+      "same_pair_comparisons": 2424092,
+      "forward_price_pairs": 2428644,
+      "backward_price_pairs": 2424092,
+      "nonpositive_forward_gross": 0
+    },
+    "adjustment_evidence": {
+      "ordinary_comparisons": 2352556,
+      "ordinary_agreements": 2350710,
+      "ordinary_disagreements": 1846,
+      "factor_change_comparisons": 6877,
+      "factor_change_agreements": 5170,
+      "disagreements_above_0_1_percent": 1553,
+      "resets_with_quote_return_pair": 1445,
+      "resets_without_quote_return_pair": 0
+    },
+    "quote_range_evidence": {
+      "comparisons": 2367705,
+      "outside_declared_daily_range": 368639
+    },
+    "normalization_reset_count": 1445,
+    "missing_feature_members": {
+      "factor": 35,
+      "close": 34,
+      "change": 34,
+      "high": 34,
+      "low": 34
+    },
+    "examples": {
+      "backward_only": [],
+      "adjustment_disagreement": [
+        {
+          "symbol": "SH600004",
+          "date": "2016-08-05",
+          "vwap_implied_adjustment": 1.0242792109649381,
+          "qlib_factor_ratio": 1.0355935587349938,
+          "relative_difference": -0.01092547136337585
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2017-07-14",
+          "vwap_implied_adjustment": 1.4777547852840578,
+          "qlib_factor_ratio": 1.0191412656988479,
+          "relative_difference": 0.449999950959427
+        },
+        {
+          "symbol": "SH600008",
+          "date": "2015-06-01",
+          "vwap_implied_adjustment": 1.010197144829663,
+          "qlib_factor_ratio": 1.0206045054472097,
+          "relative_difference": -0.010197251297638044
+        },
+        {
+          "symbol": "SH600008",
+          "date": "2016-05-23",
+          "vwap_implied_adjustment": 2.0376411543369444,
+          "qlib_factor_ratio": 1.0188206120660044,
+          "relative_difference": 0.9999999314942556
+        },
+        {
+          "symbol": "SH600022",
+          "date": "2017-06-08",
+          "vwap_implied_adjustment": 1.3000000000398173,
+          "qlib_factor_ratio": 1.0,
+          "relative_difference": 0.3000000000398173
+        },
+        {
+          "symbol": "SH600035",
+          "date": "2015-04-16",
+          "vwap_implied_adjustment": 1.208092485503247,
+          "qlib_factor_ratio": 1.0067438657855665,
+          "relative_difference": 0.1999998475884106
+        },
+        {
+          "symbol": "SH600052",
+          "date": "2020-07-31",
+          "vwap_implied_adjustment": 1.0247252746939035,
+          "qlib_factor_ratio": 1.026775978551102,
+          "relative_difference": -0.0019972261720537787
+        },
+        {
+          "symbol": "SH600054",
+          "date": "2016-06-27",
+          "vwap_implied_adjustment": 1.5111248454659931,
+          "qlib_factor_ratio": 1.0074165270403561,
+          "relative_difference": 0.5000000545012491
+        }
+      ],
+      "range_disagreement": [
+        {
+          "symbol": "SH600004",
+          "date": "2015-01-05",
+          "vwap": 11.170457847407349,
+          "qlib_low_div_factor": 7.6620697227107115,
+          "qlib_high_div_factor": 8.103449787664731
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2015-01-06",
+          "vwap": 11.5206775120315,
+          "qlib_low_div_factor": 7.7930996752299,
+          "qlib_high_div_factor": 8.179309667746736
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2015-01-07",
+          "vwap": 11.67645968099957,
+          "qlib_low_div_factor": 7.862069947542903,
+          "qlib_high_div_factor": 8.131029952519189
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2015-01-08",
+          "vwap": 11.601805840439038,
+          "qlib_low_div_factor": 7.758619410437535,
+          "qlib_high_div_factor": 8.103449787664731
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2015-01-09",
+          "vwap": 11.3543086981306,
+          "qlib_low_div_factor": 7.758619410437535,
+          "qlib_high_div_factor": 8.02068980764482
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2015-01-12",
+          "vwap": 11.154032278377631,
+          "qlib_low_div_factor": 7.489659405461249,
+          "qlib_high_div_factor": 7.7930996752299
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2015-01-13",
+          "vwap": 10.953672573359093,
+          "qlib_low_div_factor": 7.4620701969258505,
+          "qlib_high_div_factor": 7.6275901724716
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2015-01-14",
+          "vwap": 10.931731571153248,
+          "qlib_low_div_factor": 7.482760054963976,
+          "qlib_high_div_factor": 7.6069003997141635
+        }
+      ],
+      "reset_evidence": [
+        {
+          "symbol": "SH600004",
+          "date": "2020-09-28",
+          "quote_return_pair_present": true,
+          "vwap_implied_adjustment": 1.0000000000000002,
+          "qlib_factor_ratio": 0.20426490479946338,
+          "bridge_application_allowed": false
+        },
+        {
+          "symbol": "SH600006",
+          "date": "2020-09-28",
+          "quote_return_pair_present": true,
+          "vwap_implied_adjustment": 1.0,
+          "qlib_factor_ratio": 0.29040665910050123,
+          "bridge_application_allowed": false
+        },
+        {
+          "symbol": "SH600012",
+          "date": "2020-09-28",
+          "quote_return_pair_present": true,
+          "vwap_implied_adjustment": 1.0000000000000002,
+          "qlib_factor_ratio": 0.4573437370438387,
+          "bridge_application_allowed": false
+        },
+        {
+          "symbol": "SH600017",
+          "date": "2020-09-28",
+          "quote_return_pair_present": true,
+          "vwap_implied_adjustment": 1.0,
+          "qlib_factor_ratio": 0.6729066444796197,
+          "bridge_application_allowed": false
+        },
+        {
+          "symbol": "SH600020",
+          "date": "2020-09-28",
+          "quote_return_pair_present": true,
+          "vwap_implied_adjustment": 1.0000000000000002,
+          "qlib_factor_ratio": 0.4528627343858025,
+          "bridge_application_allowed": false
+        },
+        {
+          "symbol": "SH600021",
+          "date": "2020-09-28",
+          "quote_return_pair_present": true,
+          "vwap_implied_adjustment": 1.0000000000000002,
+          "qlib_factor_ratio": 0.5095518275831992,
+          "bridge_application_allowed": false
+        },
+        {
+          "symbol": "SH600022",
+          "date": "2020-09-28",
+          "quote_return_pair_present": true,
+          "vwap_implied_adjustment": 1.0,
+          "qlib_factor_ratio": 0.4484835626153639,
+          "bridge_application_allowed": false
+        },
+        {
+          "symbol": "SH600026",
+          "date": "2020-09-28",
+          "quote_return_pair_present": true,
+          "vwap_implied_adjustment": 1.0,
+          "qlib_factor_ratio": 0.468854174660675,
+          "bridge_application_allowed": false
+        }
+      ]
+    },
+    "evidence_sha256": "cfee9fff4fb5d198d39a4d36726de2b9e65cbc7c06cac361426920ee814ef60e",
+    "feature_bytes_read": 126739276,
+    "calendar_alignment": {
+      "basis": "Union of Qlib and three matching context calendars within source coverage; no price filling.",
+      "qlib_sessions": 5491,
+      "aligned_sessions": 5610,
+      "context_dates_absent_from_qlib": [
+        "2000-05-08",
+        "2000-11-22",
+        "2001-05-28",
+        "2001-09-05",
+        "2002-02-04",
+        "2002-06-28",
+        "2002-09-20",
+        "2003-01-03",
+        "2003-01-06",
+        "2003-01-07",
+        "2003-01-08",
+        "2003-04-25",
+        "2003-04-29",
+        "2003-06-30",
+        "2003-12-12",
+        "2004-03-30",
+        "2004-05-31",
+        "2005-04-27",
+        "2005-06-28",
+        "2005-09-28",
+        "2006-02-15",
+        "2006-02-27",
+        "2006-02-28",
+        "2006-03-01",
+        "2006-03-02",
+        "2006-03-03",
+        "2006-03-06",
+        "2006-03-07",
+        "2006-03-08",
+        "2006-03-21",
+        "2006-03-22",
+        "2006-03-23",
+        "2006-03-24",
+        "2006-03-27",
+        "2006-03-28",
+        "2006-03-29",
+        "2006-03-30",
+        "2006-03-31",
+        "2006-04-03",
+        "2006-04-04",
+        "2006-04-05",
+        "2006-04-06",
+        "2006-04-07",
+        "2006-04-10",
+        "2006-04-11",
+        "2006-04-12",
+        "2006-04-13",
+        "2006-04-14",
+        "2006-04-17",
+        "2006-04-18",
+        "2006-04-19",
+        "2006-04-20",
+        "2006-04-21",
+        "2006-04-24",
+        "2006-04-25",
+        "2006-04-26",
+        "2006-04-27",
+        "2006-04-28",
+        "2006-05-08",
+        "2006-05-09",
+        "2006-05-10",
+        "2006-05-11",
+        "2006-05-30",
+        "2006-06-15",
+        "2006-11-16",
+        "2006-11-17",
+        "2006-11-20",
+        "2006-11-21",
+        "2007-05-22",
+        "2008-03-19",
+        "2008-11-20",
+        "2009-05-05",
+        "2010-02-26",
+        "2010-03-01",
+        "2010-03-02",
+        "2010-03-03",
+        "2010-03-04",
+        "2010-03-05",
+        "2010-03-08",
+        "2010-03-09",
+        "2010-03-10",
+        "2010-03-30",
+        "2010-04-28",
+        "2010-09-20",
+        "2011-04-28",
+        "2012-06-13",
+        "2014-03-17",
+        "2015-06-08",
+        "2015-06-09",
+        "2015-06-10",
+        "2015-06-11",
+        "2015-06-12",
+        "2015-06-15",
+        "2015-06-16",
+        "2015-10-15",
+        "2015-10-16",
+        "2015-10-19",
+        "2015-10-20",
+        "2015-10-21",
+        "2015-10-22",
+        "2015-10-23",
+        "2016-02-16",
+        "2016-02-17",
+        "2016-02-18",
+        "2016-02-19",
+        "2016-02-22",
+        "2016-02-23",
+        "2016-02-24",
+        "2016-02-25",
+        "2016-02-26",
+        "2016-02-29",
+        "2016-03-01",
+        "2016-03-02",
+        "2016-03-03",
+        "2016-03-04",
+        "2016-03-07",
+        "2016-03-08",
+        "2016-03-09",
+        "2016-03-10"
+      ],
+      "independently_certified_exchange_calendar": false
+    },
+    "raw_data_copied_bytes": 0,
+    "network_calls": 0,
+    "llm_calls": 0,
+    "method": {
+      "declared_return_timing": "row_t_to_next_session",
+      "direction_absolute_tolerance": 1e-06,
+      "adjustment_relative_tolerance": 1e-05,
+      "range_relative_tolerance": 2e-05,
+      "direction_comparison_uses_same_pairs": true,
+      "quote_calendars_match_selected_sessions": true,
+      "changes_source_prices": false
+    },
+    "digest_encoding": "Dates as compact JSON; symbol newline; fixed ordered diagnostic names plus NUL and canonical-NaN float64 little-endian vectors.",
+    "limitations": [
+      "Timing agreement is numerical evidence, not certification of the data production process.",
+      "Raw VWAP and adjusted returns differ on action days; neither raw-direction match alone proves a timestamp error.",
+      "Implied adjustment equals (1+return[t])/(VWAP[t+1]/VWAP[t]); its meaning requires a declared price-unit and return contract.",
+      "Qlib close/factor may retain source-specific share-unit adjustments; a factor ratio alone cannot certify a bridge.",
+      "Range disagreement tests a common-unit hypothesis; it does not prove which provider is wrong.",
+      "All historical identifiers are checked across the scope, including nonmember and missing-lifetime dates.",
+      "No prices, return matrices, candidate corrections or new factor performance are stored or applied."
+    ],
+    "engine_version": "0.34.0",
+    "implementation_sha256": "217474de6a546a3a0a27bdbcf63d41a5573a149963e810b215d4b13e99f85655",
+    "runtime": {
+      "python": "3.13.5",
+      "numpy": "2.1.3",
+      "pandas": "2.2.3"
+    }
+  },
+  "library": {
+    "entry_count": 249,
+    "evidence_count": 628,
+    "blocked_evidence": 120,
+    "linked_legacy_runs": 6,
+    "cached_matches_full": true,
+    "warm_cache_stats": {
+      "mode": "sha256_verified_projections",
+      "source_files_hashed": 179,
+      "source_bytes_hashed": 21784508,
+      "source_reports_parsed": 0,
+      "source_bytes_parsed": 0,
+      "projection_hits": 179,
+      "cache_read_bytes": 866301,
+      "cache_load": "valid",
+      "cache_write": "unchanged",
+      "cache_bytes_written": 0,
+      "source_verification": "Every source payload is read and hashed even on a hit; timestamp/size alone is never trusted.",
+      "trace_handling": "Full source JSON traces are decoded only on misses, then discarded from the projection. Cache is rebuildable metadata."
+    },
+    "view_bytes": 1013008
+  },
+  "preservation": {
+    "old_files_checked": 392,
+    "changed_old_files": [],
+    "exclusions": [
+      "library-cache.json",
+      "library.html",
+      "research-poll-state.json"
+    ]
+  },
+  "storage": {
+    "before_bytes": 31542862,
+    "after_bytes": 31576705,
+    "remaining_bytes": 1977727
+  },
+  "local_structure_status": "healthy",
+  "research_admission": "not_granted",
+  "source_prices_modified": false,
+  "new_market_returns_produced": false,
+  "earlier_diagnostic": {
+    "report": "run-20261208T114444Z-9225ccf9.json",
+    "implementation_sha256": "fdb88336c314bb0e30987e89dfff166dc71164e9417f753f331633636c30aea5",
+    "numeric_counts_and_vector_digest_unchanged": true,
+    "reason": "Retained diagnostic before the explicit quote-calendar guard; actual source calendars satisfy the final guard."
+  },
+  "round_storage_start_bytes": 31508942
+}

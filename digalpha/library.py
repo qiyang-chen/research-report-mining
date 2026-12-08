@@ -81,6 +81,7 @@ def build_library(store, cards, *, reader=None):
     inference_applications = []
     input_audits = []
     basis_audits = []
+    quote_audits = []
     read_bytes, read_files, evidence_count = 0, 0, 0
 
     def entry(namespace, name):
@@ -318,6 +319,13 @@ def build_library(store, cards, *, reader=None):
                     definition_sha256=version,metrics=_metrics(detail['metrics']),sharpe_difference=band,
                     interval_scope='joint_ten_contrast_studentized_b12_l6' if band else None,
                     cost_basis='monthly_funded_drift_aware_industry_proxy_no_constituent_costs')
+        elif kind == 'china_quote_contract_audit':
+            from .china_quote_contract import validate_quote_summary
+            validate_quote_summary(record)
+            quote_audits.append({'run_id':run_id,'archive_sha256':record['archive']['sha256'],'universe':record['universe'],
+                                 'research_admission':'not_granted','context_references':record['context_references'],
+                                 'direction_evidence':record['direction_evidence'],'adjustment_evidence':record['adjustment_evidence'],
+                                 'quote_range_evidence':record['quote_range_evidence']})
         elif kind == 'china_return_basis_audit':
             source_hash=record.get('archive',{}).get('sha256')
             reference_hash=record.get('reference_archive',{}).get('sha256')
@@ -432,6 +440,8 @@ def build_library(store, cards, *, reader=None):
         # A later passing audit never certifies a historical computation retroactively.
         check['basis_audit_run_ids']=[a['run_id'] for a in basis_audits
             if a['archive_sha256']==check['archive_sha256'] and a['universe']==check['universe']]
+        check['related_quote_audit_run_ids']=[a['run_id'] for a in quote_audits
+            if a['archive_sha256']==check['archive_sha256'] and a['universe']==check['universe']]
     for target in factors.values():
         for evidence in target['evidence']:
             check=runs[evidence['run_id']].get('input_integrity')
@@ -467,6 +477,7 @@ def build_library(store, cards, *, reader=None):
             'failed_attempts': failed_attempts, 'inference_checks': inference_checks, 'inference_applications': inference_applications,
             'input_integrity_audits':input_audits,
             'return_basis_audits':basis_audits,
+            'quote_contract_audits':quote_audits,
             'source_catalog': list(source_catalog.values()), 'entry_count': len(ordered), 'evidence_count': evidence_count,
             'namespace_counts': dict(sorted(Counter(item['namespace'] for item in ordered).items())),
             'outcome_counts': dict(sorted(Counter(e['outcome'] for item in ordered for e in item['evidence']).items())),

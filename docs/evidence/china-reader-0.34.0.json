@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "baseline_commit": "d3535762b204397455e131344825c72b12c6c255",
+  "baseline_function_sha256": "8dfd189ed25bae7cd71e63e161aed1d69e0c70be7fc783afb31a716bdd5ac527",
+  "current_function_sha256": "b2ed30954c989dba1cd5708d2b3508c9587b72b87f1eedf71e88794dc8bd633b",
+  "source_reference": {
+    "file": "S_DQ_VWAP_0930_1000.csv",
+    "bytes": 227016293,
+    "sha256": "6106dc0e4fb107388e21ca0f1e111f1366a924356d31ab7c30180e9475370026",
+    "columns_loaded": 2978,
+    "rows_scanned": 5762,
+    "matched_symbols": 1537,
+    "missing_symbol_rows": [
+      "SH000905",
+      "SZ000022",
+      "SZ000043"
+    ]
+  },
+  "shape": [
+    2977,
+    1540
+  ],
+  "numeric_and_metadata_equality": true,
+  "matrix_digest_encoding": "float64 little-endian, canonical NaN, C order",
+  "matrix_sha256": "2b0b926cbee2fed2a23091cdd9af03c99fdb4f5fb343aa40fc908c380e94b979",
+  "runs": [
+    {
+      "round": 1,
+      "method": "original_rows",
+      "seconds": 8.384828
+    },
+    {
+      "round": 1,
+      "method": "batch_columns",
+      "seconds": 6.977571
+    },
+    {
+      "round": 2,
+      "method": "batch_columns",
+      "seconds": 7.081831
+    },
+    {
+      "round": 2,
+      "method": "original_rows",
+      "seconds": 10.511911
+    },
+    {
+      "round": 3,
+      "method": "original_rows",
+      "seconds": 10.179884
+    },
+    {
+      "round": 3,
+      "method": "batch_columns",
+      "seconds": 7.300704
+    }
+  ],
+  "median_seconds": {
+    "original_rows": 10.179884,
+    "batch_columns": 7.081831
+  },
+  "median_speedup": 1.437464971982528,
+  "raw_data_copied_bytes": 0,
+  "network_calls": 0,
+  "llm_calls": 0,
+  "method_note": "Alternating order, three reads per implementation, same source/columns/symbols; source bytes and hashes still scanned. Warm local filesystem results, no general performance guarantee."
+}

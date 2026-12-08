@@ -322,11 +322,18 @@ reference=np.array([18,20,22,24,26,28],float); source=reference/2; source[3:]/=1
 candidate=bridge_candidate(source,reference,3)
 assert candidate['status']=='candidate_only' and abs(candidate['post_segment_multiplier']-12)<1e-12
 assert not candidate['application_allowed']
-print(json.dumps({'status':'passed','scope':'synthetic_installed_signal_execution_price_integrity_and_basis_only','months':n,'execution_scenarios':15,'legacy_metrics_blocked':True,'basis_candidate_not_applied':True}))
+from digalpha.china_quote_contract import quote_return_checks,adjustment_checks,quote_range_checks
+direction,implied,_=quote_return_checks([10,5,5.5],[0,.1,np.nan])
+assert direction['neither_raw_match']==1 and np.allclose(implied,[2,1])
+adjustments,_,_,_,_=adjustment_checks(implied,[1,1,1],[False,False])
+assert adjustments['ordinary_disagreements']==1
+quote_ranges,_,_,_=quote_range_checks([10,5,5.5],[5.1,5.1,5.6],[4.9,4.9,5.4],[1,1,1])
+assert quote_ranges['outside_declared_daily_range']==1
+print(json.dumps({'status':'passed','scope':'synthetic_installed_signal_execution_and_source_contracts_only','months':n,'execution_scenarios':15,'legacy_metrics_blocked':True,'basis_candidate_not_applied':True,'quote_contract_conflict_detected':True}))
 '''
         china=json.loads(_run(['-c',china_probe],cwd=work,env=environment))
         if china['status']!='passed': raise ValueError('Installed Chinese factor engineering check failed.')
-        for command in ('china-data-audit','china-price-audit','china-basis-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'):
+        for command in ('china-data-audit','china-price-audit','china-basis-audit','china-quote-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'):
             _run(['-m','digalpha',command,'--help'],cwd=work,env=environment)
         if _manifest(target)!=baseline:
             raise ValueError('Research commands changed the installed package.')
