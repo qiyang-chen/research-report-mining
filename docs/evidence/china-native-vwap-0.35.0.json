@@ -1,0 +1,2170 @@
+{
+  "version": "0.35.0",
+  "implementation_sha256": "92710574f9b022a1296af5280a1bdf551bb52cb8a8240f825b10ea13c25687b6",
+  "elapsed_seconds": 30.489,
+  "report": "run-20261208T123836Z-060e0337.json",
+  "data_identity": {
+    "provider": "local_native_vwap_and_invariant_amplitude",
+    "research_domain": "cn_equity",
+    "source_scope": "cn_csi500_vwap_rank_amplitude_v1",
+    "return_contract": "cn_native_vwap_research_v1",
+    "archive": {
+      "file": "qlib_data_cn_1d_v3_latest.zip",
+      "bytes": 240739135,
+      "sha256": "018a0ce1b7f7c8c429f19d1cdbe1429d0297c6c4a881c631dfaeb95ecd05306a"
+    },
+    "context_references": [
+      {
+        "file": "S_DQ_VWAP_0930_1000.csv",
+        "bytes": 227016293,
+        "sha256": "6106dc0e4fb107388e21ca0f1e111f1366a924356d31ab7c30180e9475370026",
+        "columns_loaded": 1751,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      },
+      {
+        "file": "S_DQ_RET_VWAP_0930_1000.csv",
+        "bytes": 262612433,
+        "sha256": "17b0572a49cb8c7ca907a90c33e5c300b54bc21af8fe64ef1c5eb98c9250ac33",
+        "columns_loaded": 1751,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      },
+      {
+        "file": "S_DQ_MV.csv",
+        "bytes": 201510176,
+        "sha256": "fb04a18fa43da546e5146dd3affef425ebc520c374ab30e6bd8f6e18700e6414",
+        "columns_loaded": 86,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      },
+      {
+        "file": "SW_IND_CODE.csv",
+        "bytes": 175241578,
+        "sha256": "261a8d32fdce7b9429f2597ce24878155f94218dbacb0cffd91fbc4b98b38c41",
+        "columns_loaded": 86,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      },
+      {
+        "file": "S_RESTRICT.csv",
+        "bytes": 147297168,
+        "sha256": "619d419ab0108d3508f95471ba20d0b7ba0944a1a0b96c320b226ac15e7e2a9e",
+        "columns_loaded": 172,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      }
+    ],
+    "feature_bytes_read": 76051452,
+    "raw_data_retained": false,
+    "download_bytes": 0
+  },
+  "data_audit": {
+    "native_vwap": {
+      "contract": "cn_native_vwap_research_v1",
+      "status": "research_contract_checked",
+      "archive_sha256": "018a0ce1b7f7c8c429f19d1cdbe1429d0297c6c4a881c631dfaeb95ecd05306a",
+      "context_sha256": [
+        "6106dc0e4fb107388e21ca0f1e111f1366a924356d31ab7c30180e9475370026",
+        "17b0572a49cb8c7ca907a90c33e5c300b54bc21af8fe64ef1c5eb98c9250ac33",
+        "fb04a18fa43da546e5146dd3affef425ebc520c374ab30e6bd8f6e18700e6414",
+        "261a8d32fdce7b9429f2597ce24878155f94218dbacb0cffd91fbc4b98b38c41",
+        "619d419ab0108d3508f95471ba20d0b7ba0944a1a0b96c320b226ac15e7e2a9e"
+      ],
+      "direction": {
+        "forward_only": 2399649,
+        "backward_only": 0,
+        "both_ambiguous": 113,
+        "neither_raw_match": 7202,
+        "same_pair_comparisons": 2406964,
+        "forward_price_pairs": 2411447,
+        "backward_price_pairs": 2406964,
+        "nonpositive_forward_gross": 0
+      },
+      "price_repair_applied": false,
+      "execution_certified": false,
+      "input_sha256": "74ebc33997d9a7efbf24e095ce1515aee31b64f60d06445eca182cae3dbaa317",
+      "scope": "Fixed native-return research assumption; no certification of all corporate actions or historical revisions."
+    },
+    "calendar_alignment": {
+      "basis": "Union of Qlib and three matching context calendars within source coverage; no price filling.",
+      "qlib_sessions": 5491,
+      "aligned_sessions": 5610,
+      "context_dates_absent_from_qlib": [
+        "2000-05-08",
+        "2000-11-22",
+        "2001-05-28",
+        "2001-09-05",
+        "2002-02-04",
+        "2002-06-28",
+        "2002-09-20",
+        "2003-01-03",
+        "2003-01-06",
+        "2003-01-07",
+        "2003-01-08",
+        "2003-04-25",
+        "2003-04-29",
+        "2003-06-30",
+        "2003-12-12",
+        "2004-03-30",
+        "2004-05-31",
+        "2005-04-27",
+        "2005-06-28",
+        "2005-09-28",
+        "2006-02-15",
+        "2006-02-27",
+        "2006-02-28",
+        "2006-03-01",
+        "2006-03-02",
+        "2006-03-03",
+        "2006-03-06",
+        "2006-03-07",
+        "2006-03-08",
+        "2006-03-21",
+        "2006-03-22",
+        "2006-03-23",
+        "2006-03-24",
+        "2006-03-27",
+        "2006-03-28",
+        "2006-03-29",
+        "2006-03-30",
+        "2006-03-31",
+        "2006-04-03",
+        "2006-04-04",
+        "2006-04-05",
+        "2006-04-06",
+        "2006-04-07",
+        "2006-04-10",
+        "2006-04-11",
+        "2006-04-12",
+        "2006-04-13",
+        "2006-04-14",
+        "2006-04-17",
+        "2006-04-18",
+        "2006-04-19",
+        "2006-04-20",
+        "2006-04-21",
+        "2006-04-24",
+        "2006-04-25",
+        "2006-04-26",
+        "2006-04-27",
+        "2006-04-28",
+        "2006-05-08",
+        "2006-05-09",
+        "2006-05-10",
+        "2006-05-11",
+        "2006-05-30",
+        "2006-06-15",
+        "2006-11-16",
+        "2006-11-17",
+        "2006-11-20",
+        "2006-11-21",
+        "2007-05-22",
+        "2008-03-19",
+        "2008-11-20",
+        "2009-05-05",
+        "2010-02-26",
+        "2010-03-01",
+        "2010-03-02",
+        "2010-03-03",
+        "2010-03-04",
+        "2010-03-05",
+        "2010-03-08",
+        "2010-03-09",
+        "2010-03-10",
+        "2010-03-30",
+        "2010-04-28",
+        "2010-09-20",
+        "2011-04-28",
+        "2012-06-13",
+        "2014-03-17",
+        "2015-06-08",
+        "2015-06-09",
+        "2015-06-10",
+        "2015-06-11",
+        "2015-06-12",
+        "2015-06-15",
+        "2015-06-16",
+        "2015-10-15",
+        "2015-10-16",
+        "2015-10-19",
+        "2015-10-20",
+        "2015-10-21",
+        "2015-10-22",
+        "2015-10-23",
+        "2016-02-16",
+        "2016-02-17",
+        "2016-02-18",
+        "2016-02-19",
+        "2016-02-22",
+        "2016-02-23",
+        "2016-02-24",
+        "2016-02-25",
+        "2016-02-26",
+        "2016-02-29",
+        "2016-03-01",
+        "2016-03-02",
+        "2016-03-03",
+        "2016-03-04",
+        "2016-03-07",
+        "2016-03-08",
+        "2016-03-09",
+        "2016-03-10"
+      ],
+      "independently_certified_exchange_calendar": false
+    },
+    "missing_feature_members": [
+      {
+        "symbol": "SH600087",
+        "field": "high"
+      },
+      {
+        "symbol": "SH600087",
+        "field": "low"
+      },
+      {
+        "symbol": "SH600087",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH600102",
+        "field": "high"
+      },
+      {
+        "symbol": "SH600102",
+        "field": "low"
+      },
+      {
+        "symbol": "SH600102",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH600263",
+        "field": "high"
+      },
+      {
+        "symbol": "SH600263",
+        "field": "low"
+      },
+      {
+        "symbol": "SH600263",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH600401",
+        "field": "high"
+      },
+      {
+        "symbol": "SH600401",
+        "field": "low"
+      },
+      {
+        "symbol": "SH600401",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH600553",
+        "field": "high"
+      },
+      {
+        "symbol": "SH600553",
+        "field": "low"
+      },
+      {
+        "symbol": "SH600553",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH600607",
+        "field": "high"
+      },
+      {
+        "symbol": "SH600607",
+        "field": "low"
+      },
+      {
+        "symbol": "SH600607",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH600747",
+        "field": "high"
+      },
+      {
+        "symbol": "SH600747",
+        "field": "low"
+      },
+      {
+        "symbol": "SH600747",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH600840",
+        "field": "high"
+      },
+      {
+        "symbol": "SH600840",
+        "field": "low"
+      },
+      {
+        "symbol": "SH600840",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH600991",
+        "field": "high"
+      },
+      {
+        "symbol": "SH600991",
+        "field": "low"
+      },
+      {
+        "symbol": "SH600991",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688002",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688002",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688002",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688005",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688005",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688005",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688006",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688006",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688006",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688029",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688029",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688029",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688065",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688065",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688065",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688088",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688088",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688088",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688099",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688099",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688099",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688188",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688188",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688188",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688208",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688208",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688208",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688289",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688289",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688289",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688321",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688321",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688321",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688521",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688521",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688521",
+        "field": "volume"
+      },
+      {
+        "symbol": "SH688536",
+        "field": "high"
+      },
+      {
+        "symbol": "SH688536",
+        "field": "low"
+      },
+      {
+        "symbol": "SH688536",
+        "field": "volume"
+      },
+      {
+        "symbol": "SZ000022",
+        "field": "high"
+      },
+      {
+        "symbol": "SZ000022",
+        "field": "low"
+      },
+      {
+        "symbol": "SZ000022",
+        "field": "volume"
+      },
+      {
+        "symbol": "SZ000033",
+        "field": "high"
+      },
+      {
+        "symbol": "SZ000033",
+        "field": "low"
+      },
+      {
+        "symbol": "SZ000033",
+        "field": "volume"
+      },
+      {
+        "symbol": "SZ000043",
+        "field": "high"
+      },
+      {
+        "symbol": "SZ000043",
+        "field": "low"
+      },
+      {
+        "symbol": "SZ000043",
+        "field": "volume"
+      },
+      {
+        "symbol": "SZ000418",
+        "field": "high"
+      },
+      {
+        "symbol": "SZ000418",
+        "field": "low"
+      },
+      {
+        "symbol": "SZ000418",
+        "field": "volume"
+      },
+      {
+        "symbol": "SZ000515",
+        "field": "high"
+      },
+      {
+        "symbol": "SZ000515",
+        "field": "low"
+      },
+      {
+        "symbol": "SZ000515",
+        "field": "volume"
+      },
+      {
+        "symbol": "SZ000594",
+        "field": "high"
+      },
+      {
+        "symbol": "SZ000594",
+        "field": "low"
+      },
+      {
+        "symbol": "SZ000594",
+        "field": "volume"
+      },
+      {
+        "symbol": "SZ000693",
+        "field": "high"
+      },
+      {
+        "symbol": "SZ000693",
+        "field": "low"
+      },
+      {
+        "symbol": "SZ000693",
+        "field": "volume"
+      },
+      {
+        "symbol": "SZ000748",
+        "field": "high"
+      },
+      {
+        "symbol": "SZ000748",
+        "field": "low"
+      },
+      {
+        "symbol": "SZ000748",
+        "field": "volume"
+      },
+      {
+        "symbol": "SZ000916",
+        "field": "high"
+      },
+      {
+        "symbol": "SZ000916",
+        "field": "low"
+      },
+      {
+        "symbol": "SZ000916",
+        "field": "volume"
+      },
+      {
+        "symbol": "SZ002018",
+        "field": "high"
+      },
+      {
+        "symbol": "SZ002018",
+        "field": "low"
+      },
+      {
+        "symbol": "SZ002018",
+        "field": "volume"
+      },
+      {
+        "symbol": "SZ002143",
+        "field": "high"
+      },
+      {
+        "symbol": "SZ002143",
+        "field": "low"
+      },
+      {
+        "symbol": "SZ002143",
+        "field": "volume"
+      },
+      {
+        "symbol": "SZ002477",
+        "field": "high"
+      },
+      {
+        "symbol": "SZ002477",
+        "field": "low"
+      },
+      {
+        "symbol": "SZ002477",
+        "field": "volume"
+      }
+    ],
+    "signal_first": "2015-02-27",
+    "signal_last": "2022-02-28",
+    "last_exit": "2022-04-01",
+    "monthly_intervals": 85,
+    "historical_symbols": 1540,
+    "raw_data_copied_bytes": 0
+  },
+  "quality": {
+    "status": "incomplete_history",
+    "scheduled_months": 85,
+    "complete_outcome_months": 3,
+    "unavailable_outcome_months": 82,
+    "insufficient_signal_months": [
+      "2015-06-30",
+      "2015-10-30",
+      "2016-02-29",
+      "2016-03-31",
+      "2019-04-30"
+    ],
+    "promotion_allowed": false,
+    "full_period_performance_identified": false,
+    "mean_scope": "Descriptive means of observable months only; missingness may be nonrandom.",
+    "execution_certified": false
+  },
+  "first": {
+    "signal": "2015-02-27",
+    "entry": "2015-03-02",
+    "exit": "2015-04-01",
+    "common_universe": 240,
+    "missing_forward_endpoints": 26,
+    "status": "missing_forward_endpoints",
+    "entry_restricted_or_flat": 1,
+    "exit_restricted_or_flat": 23,
+    "equal_weight_return": null
+  },
+  "last": {
+    "signal": "2022-02-28",
+    "entry": "2022-03-01",
+    "exit": "2022-04-01",
+    "common_universe": 481,
+    "missing_forward_endpoints": 2,
+    "status": "missing_forward_endpoints",
+    "entry_restricted_or_flat": 1,
+    "exit_restricted_or_flat": 0,
+    "equal_weight_return": null
+  },
+  "summary": {
+    "development": {
+      "amplitude": {
+        "rank_ic": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 23,
+            "observed_periods": 0,
+            "missing_periods": 23,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 23,
+            "observed_periods": 0,
+            "missing_periods": 23,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 23,
+            "observed_periods": 0,
+            "missing_periods": 23,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 19,
+        "diagnostics": {
+          "size_rank_correlation": -0.18933756217427034,
+          "volatility_rank_correlation": -0.8496607491851137,
+          "reversal_rank_correlation": 0.3288282173608604,
+          "amplitude_rank_correlation": -1.0,
+          "entry_blocked_target_weight": 0.0006049606775559588,
+          "exit_blocked_target_weight": 0.036441926927505044,
+          "top_log_size_minus_universe": -0.09871075779915457
+        }
+      },
+      "ideal": {
+        "rank_ic": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 23,
+            "observed_periods": 0,
+            "missing_periods": 23,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 23,
+            "observed_periods": 0,
+            "missing_periods": 23,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 23,
+            "observed_periods": 0,
+            "missing_periods": 23,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 19,
+        "diagnostics": {
+          "size_rank_correlation": -0.009775025998303438,
+          "volatility_rank_correlation": -0.13881575938307675,
+          "reversal_rank_correlation": 0.13528922764928597,
+          "amplitude_rank_correlation": -0.11471432784633218,
+          "entry_blocked_target_weight": 0.0,
+          "exit_blocked_target_weight": 0.06279189254625488,
+          "top_log_size_minus_universe": 0.029280759779387728
+        }
+      },
+      "ideal_size_industry": {
+        "rank_ic": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 23,
+            "observed_periods": 0,
+            "missing_periods": 23,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 23,
+            "observed_periods": 0,
+            "missing_periods": 23,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 23,
+            "observed_periods": 0,
+            "missing_periods": 23,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 19,
+        "diagnostics": {
+          "size_rank_correlation": 0.0033751528965681784,
+          "volatility_rank_correlation": -0.13938509872929863,
+          "reversal_rank_correlation": 0.12011773216766775,
+          "amplitude_rank_correlation": -0.10809445896524514,
+          "entry_blocked_target_weight": 0.0,
+          "exit_blocked_target_weight": 0.05412080473217378,
+          "top_log_size_minus_universe": 0.040118889941002045
+        }
+      },
+      "ideal_controls": {
+        "rank_ic": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 23,
+          "observed_periods": 0,
+          "missing_periods": 23,
+          "mean": null,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 23,
+            "observed_periods": 0,
+            "missing_periods": 23,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 23,
+            "observed_periods": 0,
+            "missing_periods": 23,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 23,
+            "observed_periods": 0,
+            "missing_periods": 23,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 19,
+        "diagnostics": {
+          "size_rank_correlation": -0.006798550050759182,
+          "volatility_rank_correlation": -0.013444606344614108,
+          "reversal_rank_correlation": 0.00590045210470698,
+          "amplitude_rank_correlation": -0.01768309511724355,
+          "entry_blocked_target_weight": 0.000687096330905593,
+          "exit_blocked_target_weight": 0.061842116561941406,
+          "top_log_size_minus_universe": 0.03584502943316602
+        }
+      }
+    },
+    "historical_evaluation": {
+      "amplitude": {
+        "rank_ic": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": -0.26768607093873154,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": 0.0834217008345994,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": -0.049945413777639724,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": -0.142696898628396,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 40,
+            "observed_periods": 1,
+            "missing_periods": 39,
+            "mean": 0.0834217008345994,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 39,
+        "diagnostics": {
+          "size_rank_correlation": -0.06883516716165439,
+          "volatility_rank_correlation": -0.8827584507895554,
+          "reversal_rank_correlation": 0.20489606090304718,
+          "amplitude_rank_correlation": -1.0,
+          "entry_blocked_target_weight": 0.011239655166596457,
+          "exit_blocked_target_weight": 0.024838315334443733,
+          "top_log_size_minus_universe": -0.0028104659222605187
+        }
+      },
+      "ideal": {
+        "rank_ic": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": -0.05888123057691973,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": 0.10458105011527352,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": -0.028786064496965608,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": -0.05718034540189909,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 40,
+            "observed_periods": 1,
+            "missing_periods": 39,
+            "mean": 0.10458105011527352,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 39,
+        "diagnostics": {
+          "size_rank_correlation": -0.01768694387422513,
+          "volatility_rank_correlation": -0.12161330071087131,
+          "reversal_rank_correlation": 0.14431106536514227,
+          "amplitude_rank_correlation": -0.11038922510695502,
+          "entry_blocked_target_weight": 0.015614982294724888,
+          "exit_blocked_target_weight": 0.030556709576905785,
+          "top_log_size_minus_universe": -0.004431539906290684
+        }
+      },
+      "ideal_size_industry": {
+        "rank_ic": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": 0.06234917272869319,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": 0.1575392555577661,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": 0.02417214094552697,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": -0.005158213549514984,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 40,
+            "observed_periods": 1,
+            "missing_periods": 39,
+            "mean": 0.1575392555577661,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 39,
+        "diagnostics": {
+          "size_rank_correlation": -0.0014304202113574482,
+          "volatility_rank_correlation": -0.09649916882561078,
+          "reversal_rank_correlation": 0.09677770154289235,
+          "amplitude_rank_correlation": -0.08134227418560666,
+          "entry_blocked_target_weight": 0.0145521279519087,
+          "exit_blocked_target_weight": 0.03430290153272087,
+          "top_log_size_minus_universe": -0.015246646419419026
+        }
+      },
+      "ideal_controls": {
+        "rank_ic": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": 0.0630766159134707,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": 0.15341481638793913,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": 0.020047701775700005,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 40,
+          "observed_periods": 1,
+          "missing_periods": 39,
+          "mean": 0.029941574845690322,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 40,
+            "observed_periods": 1,
+            "missing_periods": 39,
+            "mean": 0.15341481638793913,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 40,
+            "observed_periods": 0,
+            "missing_periods": 40,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 39,
+        "diagnostics": {
+          "size_rank_correlation": -0.001629065043908224,
+          "volatility_rank_correlation": 0.016085621364338967,
+          "reversal_rank_correlation": -0.021471988783883903,
+          "amplitude_rank_correlation": 0.010021324742859508,
+          "entry_blocked_target_weight": 0.012975487084752909,
+          "exit_blocked_target_weight": 0.03385768017572769,
+          "top_log_size_minus_universe": -0.004441693627506346
+        }
+      }
+    },
+    "post_publication": {
+      "amplitude": {
+        "rank_ic": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": 0.0464102063862884,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": 0.025564024919461123,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": -0.008849251022667752,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": 0.000965659829947639,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 22,
+            "observed_periods": 2,
+            "missing_periods": 20,
+            "mean": 0.025564024919461123,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 22,
+        "diagnostics": {
+          "size_rank_correlation": -0.32677339785595383,
+          "volatility_rank_correlation": -0.9089949491203718,
+          "reversal_rank_correlation": 0.22753742088161016,
+          "amplitude_rank_correlation": -0.9999999999999999,
+          "entry_blocked_target_weight": 0.0018736818509899158,
+          "exit_blocked_target_weight": 0.007980298068506066,
+          "top_log_size_minus_universe": -0.22031555209850842
+        }
+      },
+      "ideal": {
+        "rank_ic": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": 0.06098857647521827,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": 0.03876229772739747,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": 0.0043490217852685965,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": 0.005884938109014592,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 22,
+            "observed_periods": 2,
+            "missing_periods": 20,
+            "mean": 0.03876229772739747,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 22,
+        "diagnostics": {
+          "size_rank_correlation": -0.020447292714341123,
+          "volatility_rank_correlation": -0.22137721088073004,
+          "reversal_rank_correlation": 0.051509736245870255,
+          "amplitude_rank_correlation": -0.18635359280964803,
+          "entry_blocked_target_weight": 0.00047250047250047244,
+          "exit_blocked_target_weight": 0.007955444513948017,
+          "top_log_size_minus_universe": 0.030680866018079813
+        }
+      },
+      "ideal_size_industry": {
+        "rank_ic": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": -0.025640565602042545,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": 0.03895867836026637,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": 0.004545402418137492,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": -0.0081436390561495,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 22,
+            "observed_periods": 2,
+            "missing_periods": 20,
+            "mean": 0.03895867836026637,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 22,
+        "diagnostics": {
+          "size_rank_correlation": -0.011256896509351529,
+          "volatility_rank_correlation": -0.17188709308192804,
+          "reversal_rank_correlation": 0.03204478822155906,
+          "amplitude_rank_correlation": -0.13677303352932885,
+          "entry_blocked_target_weight": 0.00046860356138706655,
+          "exit_blocked_target_weight": 0.007953400148962559,
+          "top_log_size_minus_universe": 0.024244711760549542
+        }
+      },
+      "ideal_controls": {
+        "rank_ic": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": -0.018565783229794557,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": 0.03423534192817691,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": -0.00017793401395195703,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 22,
+          "observed_periods": 2,
+          "missing_periods": 20,
+          "mean": -0.010129879215353636,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 22,
+            "observed_periods": 2,
+            "missing_periods": 20,
+            "mean": 0.03423534192817691,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 22,
+            "observed_periods": 0,
+            "missing_periods": 22,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 22,
+        "diagnostics": {
+          "size_rank_correlation": -0.009266866598403294,
+          "volatility_rank_correlation": -0.005396298401553174,
+          "reversal_rank_correlation": -0.012541071963637906,
+          "amplitude_rank_correlation": -0.00458311279097508,
+          "entry_blocked_target_weight": 0.0009344369100466661,
+          "exit_blocked_target_weight": 0.00906966421393108,
+          "top_log_size_minus_universe": 0.030732036655764346
+        }
+      }
+    },
+    "all": {
+      "amplitude": {
+        "rank_ic": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": -0.05828855272205158,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": 0.04484991689117388,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": -0.022547971940991743,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": -0.04692185965616691,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 85,
+            "observed_periods": 3,
+            "missing_periods": 82,
+            "mean": 0.04484991689117388,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 85,
+            "observed_periods": 0,
+            "missing_periods": 85,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 85,
+            "observed_periods": 0,
+            "missing_periods": 85,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 80,
+        "diagnostics": {
+          "size_rank_correlation": -0.16838749941808304,
+          "volatility_rank_correlation": -0.8821127836994751,
+          "reversal_rank_correlation": 0.24055632205588262,
+          "amplitude_rank_correlation": -1.0,
+          "entry_blocked_target_weight": 0.00613827256365754,
+          "exit_blocked_target_weight": 0.022958218339662936,
+          "top_log_size_minus_universe": -0.08540068394149103
+        }
+      },
+      "ideal": {
+        "rank_ic": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": 0.0210319741245056,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": 0.06070188185668948,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": -0.006696006975476138,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": -0.015136823061289972,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 85,
+            "observed_periods": 3,
+            "missing_periods": 82,
+            "mean": 0.06070188185668948,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 85,
+            "observed_periods": 0,
+            "missing_periods": 85,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 85,
+            "observed_periods": 0,
+            "missing_periods": 85,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 80,
+        "diagnostics": {
+          "size_rank_correlation": -0.016566959309725623,
+          "volatility_rank_correlation": -0.15313395994223122,
+          "reversal_rank_correlation": 0.11664801339982662,
+          "amplitude_rank_correlation": -0.13230663812579765,
+          "entry_blocked_target_weight": 0.007742241498616012,
+          "exit_blocked_target_weight": 0.0319972176398128,
+          "top_log_size_minus_universe": 0.013231042898259826
+        }
+      },
+      "ideal_size_industry": {
+        "rank_ic": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": 0.0036893471748693668,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": 0.07848553742609961,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": 0.011087648593933986,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": -0.007148497220604661,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 85,
+            "observed_periods": 3,
+            "missing_periods": 82,
+            "mean": 0.07848553742609961,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 85,
+            "observed_periods": 0,
+            "missing_periods": 85,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 85,
+            "observed_periods": 0,
+            "missing_periods": 85,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 80,
+        "diagnostics": {
+          "size_rank_correlation": -0.002991377580173484,
+          "volatility_rank_correlation": -0.1274162563482239,
+          "reversal_rank_correlation": 0.08451940765290986,
+          "amplitude_rank_correlation": -0.10293937689029439,
+          "entry_blocked_target_weight": 0.007223028355936935,
+          "exit_blocked_target_weight": 0.0317635406620574,
+          "top_log_size_minus_universe": 0.008762791965672334
+        }
+      },
+      "ideal_controls": {
+        "rank_ic": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": 0.00864834981796053,
+          "mean_ci": null
+        },
+        "long_gross": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": 0.07396183341476432,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "long_excess": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": 0.006563944582598697,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "spread_gross": {
+          "periods": 85,
+          "observed_periods": 3,
+          "missing_periods": 82,
+          "mean": 0.0032272721383276837,
+          "mean_ci": null,
+          "total_return": null,
+          "annualized_return": null,
+          "sharpe_zero_rf": null,
+          "max_drawdown_monthly": null
+        },
+        "cost_proxy": {
+          "0": {
+            "periods": 85,
+            "observed_periods": 3,
+            "missing_periods": 82,
+            "mean": 0.07396183341476432,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "10": {
+            "periods": 85,
+            "observed_periods": 0,
+            "missing_periods": 85,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          },
+          "30": {
+            "periods": 85,
+            "observed_periods": 0,
+            "missing_periods": 85,
+            "mean": null,
+            "mean_ci": null,
+            "total_return": null,
+            "annualized_return": null,
+            "sharpe_zero_rf": null,
+            "max_drawdown_monthly": null
+          }
+        },
+        "diagnostic_periods": 80,
+        "diagnostics": {
+          "size_rank_correlation": -0.004957213160521471,
+          "volatility_rank_correlation": 0.003164664347842269,
+          "reversal_rank_correlation": -0.012515031947275917,
+          "amplitude_rank_correlation": -0.0005746952957194797,
+          "entry_blocked_target_weight": 0.006745705482669955,
+          "exit_blocked_target_weight": 0.03368727942795937,
+          "top_log_size_minus_universe": 0.014799178927302781
+        }
+      }
+    }
+  },
+  "research_scope": "native_vwap_rank_adaptation_not_legacy_price_repair",
+  "llm_calls": 0,
+  "raw_data_copied_bytes": 0,
+  "replay": {
+    "elapsed_seconds": 27.867,
+    "status": "matched",
+    "kind": "china_vwap_replay",
+    "signal_sha256": "d370031187f0ac8fb98520ee31f8d622ba727ec49212c9862de541a9d7e2916e",
+    "months": 85,
+    "raw_data_copied_bytes": 0,
+    "network_calls": 0,
+    "scope": "Same-engine full reexecution with source hashes; independent formula tests are separate."
+  },
+  "library": {
+    "entry_count": 253,
+    "evidence_count": 640,
+    "outcome_counts": {
+      "descriptive_reference": 44,
+      "development_only": 110,
+      "diagnostic_only": 28,
+      "exploratory_positive_joint_interval": 21,
+      "failed_bankruptcy": 1,
+      "historical_proxy_unconfirmed": 12,
+      "improvement_unconfirmed": 236,
+      "input_integrity_blocked": 120,
+      "synthetic_only": 59,
+      "unreviewed_research_lead": 9
+    },
+    "cached_matches_full": true,
+    "warm_cache_stats": {
+      "mode": "sha256_verified_projections",
+      "source_files_hashed": 181,
+      "source_bytes_hashed": 22023339,
+      "source_reports_parsed": 0,
+      "source_bytes_parsed": 0,
+      "projection_hits": 181,
+      "cache_read_bytes": 899629,
+      "cache_load": "valid",
+      "cache_write": "unchanged",
+      "cache_bytes_written": 0,
+      "source_verification": "Every source payload is read and hashed even on a hit; timestamp/size alone is never trusted.",
+      "trace_handling": "Full source JSON traces are decoded only on misses, then discarded from the projection. Cache is rebuildable metadata."
+    },
+    "view_bytes": 1023710
+  },
+  "preservation": {
+    "old_files_checked": 386,
+    "changed_old_files": [],
+    "exclusions": [
+      "library-cache.json",
+      "library.html",
+      "research-poll-state.json"
+    ],
+    "excluded_transient_leases": [
+      ".experiment.lease",
+      ".research-poll.lease",
+      ".write.lease",
+      "workflow-01ac0a985d3342fd.lease",
+      "workflow-05f14009840a4ce4.lease",
+      "workflow-6d9c762f4ced46ed.lease",
+      "workflow-8fbd4cf3937b4b79.lease",
+      "workflow-c83a070572b549ec.lease"
+    ]
+  },
+  "storage": {
+    "before_bytes": 31576685,
+    "after_bytes": 31887927,
+    "growth_bytes": 311242,
+    "remaining_bytes": 1666505
+  },
+  "local_structure_status": "healthy"
+}

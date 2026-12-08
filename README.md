@@ -2,13 +2,15 @@
 
 公开研究驱动的单机因子研究系统，包含美国公开组合研究和中国本地行情实验：**研究来源 → 明确公式 → 复现或代理实现 → 暴露与成本诊断 → 改良实验 → 复核 → 保留全部结果**。
 
-当前版本 **0.34.0**。传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
+当前版本 **0.35.0**。传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
 
 **中国数据检查更新：已有 Qlib 文件在 2020-09-28 出现集中价格归一化断点，0.30／0.31 的中国结果暂停用于收益与 IC 比较。** 新版先检查价格口径，未通过便停止实验；原报告保留，因子库显示阻塞原因。详见[价格完整性检查](docs/china_price_integrity.md)。此前的回放一致只证明计算可复现，不能证明价格口径正确。
 
 0.33.0 进一步区分[收益字段口径和衔接证据](docs/china_return_basis.md)：原来的 1,062 条收益差异均与 `close/factor` 还原的源价格收益一致，不能统称为坏行情；但旧压缩包缺少跨断点报价，仍不足以修复归一化断点。新增诊断不自动重标度或解除阻塞。
 
 0.34.0 增加[本地 VWAP 数据契约检查](docs/china_quote_contract.md)，分别验证实际覆盖、收益方向、复权变化和价格单位。宽表批量读取在同一真实样本的三轮交替测试中将中位耗时从 10.18 秒降到 7.08 秒，数值与来源信息一致，不新增行情缓存。
+
+0.35.0 用本地公司行为与参考价格追查股份单位、差异化分红和分位取整，并新增[原生 VWAP 研究入口](docs/china_native_vwap.md)。它用原生复权收益和不受日内价格缩放影响的振幅，独立运行 VWAP 排序改写实验；原 Qlib 开盘价格链和旧阻塞结果不会被自动修复或解封。
 
 ## 从空目录运行
 
@@ -54,6 +56,8 @@ python -B -m digalpha --store .digalpha-demo storage
 python -B -m digalpha china-data-audit --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
 python -B -m digalpha china-price-audit --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest --report
 python -B -m digalpha china-amplitude-study --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
+python -B -m digalpha china-vwap-study --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
+python -B -m digalpha china-vwap-replay .digalpha\run-REPLACE.json --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
 python -B -m digalpha china-amplitude-replay .digalpha\run-REPLACE.json --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
 ```
 

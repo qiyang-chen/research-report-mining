@@ -1,0 +1,700 @@
+{
+  "kind": "china_native_vwap_gap_diagnostic",
+  "universe": "csi500",
+  "data_identity": {
+    "provider": "local_native_vwap_and_invariant_amplitude",
+    "research_domain": "cn_equity",
+    "source_scope": "cn_csi500_vwap_rank_amplitude_v1",
+    "return_contract": "cn_native_vwap_research_v1",
+    "archive": {
+      "file": "qlib_data_cn_1d_v3_latest.zip",
+      "bytes": 240739135,
+      "sha256": "018a0ce1b7f7c8c429f19d1cdbe1429d0297c6c4a881c631dfaeb95ecd05306a"
+    },
+    "context_references": [
+      {
+        "file": "S_DQ_VWAP_0930_1000.csv",
+        "bytes": 227016293,
+        "sha256": "6106dc0e4fb107388e21ca0f1e111f1366a924356d31ab7c30180e9475370026",
+        "columns_loaded": 1751,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      },
+      {
+        "file": "S_DQ_RET_VWAP_0930_1000.csv",
+        "bytes": 262612433,
+        "sha256": "17b0572a49cb8c7ca907a90c33e5c300b54bc21af8fe64ef1c5eb98c9250ac33",
+        "columns_loaded": 1751,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      },
+      {
+        "file": "S_DQ_MV.csv",
+        "bytes": 201510176,
+        "sha256": "fb04a18fa43da546e5146dd3affef425ebc520c374ab30e6bd8f6e18700e6414",
+        "columns_loaded": 86,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      },
+      {
+        "file": "SW_IND_CODE.csv",
+        "bytes": 175241578,
+        "sha256": "261a8d32fdce7b9429f2597ce24878155f94218dbacb0cffd91fbc4b98b38c41",
+        "columns_loaded": 86,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      },
+      {
+        "file": "S_RESTRICT.csv",
+        "bytes": 147297168,
+        "sha256": "619d419ab0108d3508f95471ba20d0b7ba0944a1a0b96c320b226ac15e7e2a9e",
+        "columns_loaded": 172,
+        "rows_scanned": 5762,
+        "matched_symbols": 1537,
+        "missing_symbol_rows": [
+          "SH000905",
+          "SZ000022",
+          "SZ000043"
+        ]
+      }
+    ],
+    "feature_bytes_read": 76051452,
+    "raw_data_retained": false,
+    "download_bytes": 0
+  },
+  "counts": {
+    "incomplete_security_months": 877,
+    "missing_entry_quote": 0,
+    "missing_exit_quote": 450,
+    "missing_daily_return": 877,
+    "both_endpoints_present_but_daily_path_missing": 427,
+    "missing_daily_cells": 5824,
+    "missing_return_with_two_quotes": 0
+  },
+  "periods": [
+    {
+      "signal": "2015-02-27",
+      "common_names": 240,
+      "incomplete_names": 26
+    },
+    {
+      "signal": "2015-03-31",
+      "common_names": 417,
+      "incomplete_names": 52
+    },
+    {
+      "signal": "2015-04-30",
+      "common_names": 385,
+      "incomplete_names": 48
+    },
+    {
+      "signal": "2015-05-29",
+      "common_names": 383,
+      "incomplete_names": 58
+    },
+    {
+      "signal": "2015-06-30",
+      "common_names": 0,
+      "incomplete_names": 0
+    },
+    {
+      "signal": "2015-07-31",
+      "common_names": 222,
+      "incomplete_names": 11
+    },
+    {
+      "signal": "2015-08-31",
+      "common_names": 354,
+      "incomplete_names": 14
+    },
+    {
+      "signal": "2015-09-30",
+      "common_names": 391,
+      "incomplete_names": 24
+    },
+    {
+      "signal": "2015-10-30",
+      "common_names": 0,
+      "incomplete_names": 0
+    },
+    {
+      "signal": "2015-11-30",
+      "common_names": 399,
+      "incomplete_names": 28
+    },
+    {
+      "signal": "2015-12-31",
+      "common_names": 313,
+      "incomplete_names": 12
+    },
+    {
+      "signal": "2016-01-29",
+      "common_names": 432,
+      "incomplete_names": 25
+    },
+    {
+      "signal": "2016-02-29",
+      "common_names": 0,
+      "incomplete_names": 0
+    },
+    {
+      "signal": "2016-03-31",
+      "common_names": 0,
+      "incomplete_names": 0
+    },
+    {
+      "signal": "2016-04-29",
+      "common_names": 418,
+      "incomplete_names": 18
+    },
+    {
+      "signal": "2016-05-31",
+      "common_names": 435,
+      "incomplete_names": 8
+    },
+    {
+      "signal": "2016-06-30",
+      "common_names": 450,
+      "incomplete_names": 21
+    },
+    {
+      "signal": "2016-07-29",
+      "common_names": 446,
+      "incomplete_names": 14
+    },
+    {
+      "signal": "2016-08-31",
+      "common_names": 461,
+      "incomplete_names": 38
+    },
+    {
+      "signal": "2016-09-30",
+      "common_names": 435,
+      "incomplete_names": 12
+    },
+    {
+      "signal": "2016-10-31",
+      "common_names": 443,
+      "incomplete_names": 27
+    },
+    {
+      "signal": "2016-11-30",
+      "common_names": 440,
+      "incomplete_names": 21
+    },
+    {
+      "signal": "2016-12-30",
+      "common_names": 440,
+      "incomplete_names": 14
+    },
+    {
+      "signal": "2017-01-26",
+      "common_names": 445,
+      "incomplete_names": 13
+    },
+    {
+      "signal": "2017-02-28",
+      "common_names": 445,
+      "incomplete_names": 13
+    },
+    {
+      "signal": "2017-03-31",
+      "common_names": 444,
+      "incomplete_names": 26
+    },
+    {
+      "signal": "2017-04-28",
+      "common_names": 422,
+      "incomplete_names": 15
+    },
+    {
+      "signal": "2017-05-31",
+      "common_names": 438,
+      "incomplete_names": 16
+    },
+    {
+      "signal": "2017-06-30",
+      "common_names": 267,
+      "incomplete_names": 8
+    },
+    {
+      "signal": "2017-07-31",
+      "common_names": 453,
+      "incomplete_names": 13
+    },
+    {
+      "signal": "2017-08-31",
+      "common_names": 458,
+      "incomplete_names": 17
+    },
+    {
+      "signal": "2017-09-29",
+      "common_names": 455,
+      "incomplete_names": 9
+    },
+    {
+      "signal": "2017-10-31",
+      "common_names": 459,
+      "incomplete_names": 20
+    },
+    {
+      "signal": "2017-11-30",
+      "common_names": 453,
+      "incomplete_names": 19
+    },
+    {
+      "signal": "2017-12-29",
+      "common_names": 436,
+      "incomplete_names": 16
+    },
+    {
+      "signal": "2018-01-31",
+      "common_names": 418,
+      "incomplete_names": 16
+    },
+    {
+      "signal": "2018-02-28",
+      "common_names": 425,
+      "incomplete_names": 11
+    },
+    {
+      "signal": "2018-03-30",
+      "common_names": 439,
+      "incomplete_names": 16
+    },
+    {
+      "signal": "2018-04-27",
+      "common_names": 436,
+      "incomplete_names": 13
+    },
+    {
+      "signal": "2018-05-31",
+      "common_names": 445,
+      "incomplete_names": 15
+    },
+    {
+      "signal": "2018-06-29",
+      "common_names": 438,
+      "incomplete_names": 1
+    },
+    {
+      "signal": "2018-07-31",
+      "common_names": 451,
+      "incomplete_names": 2
+    },
+    {
+      "signal": "2018-08-31",
+      "common_names": 452,
+      "incomplete_names": 6
+    },
+    {
+      "signal": "2018-09-28",
+      "common_names": 457,
+      "incomplete_names": 6
+    },
+    {
+      "signal": "2018-10-31",
+      "common_names": 449,
+      "incomplete_names": 2
+    },
+    {
+      "signal": "2018-11-30",
+      "common_names": 463,
+      "incomplete_names": 4
+    },
+    {
+      "signal": "2018-12-28",
+      "common_names": 461,
+      "incomplete_names": 2
+    },
+    {
+      "signal": "2019-01-31",
+      "common_names": 471,
+      "incomplete_names": 1
+    },
+    {
+      "signal": "2019-02-28",
+      "common_names": 461,
+      "incomplete_names": 7
+    },
+    {
+      "signal": "2019-03-29",
+      "common_names": 448,
+      "incomplete_names": 11
+    },
+    {
+      "signal": "2019-04-30",
+      "common_names": 0,
+      "incomplete_names": 0
+    },
+    {
+      "signal": "2019-05-31",
+      "common_names": 462,
+      "incomplete_names": 2
+    },
+    {
+      "signal": "2019-06-28",
+      "common_names": 475,
+      "incomplete_names": 2
+    },
+    {
+      "signal": "2019-07-31",
+      "common_names": 496,
+      "incomplete_names": 1
+    },
+    {
+      "signal": "2019-08-30",
+      "common_names": 488,
+      "incomplete_names": 6
+    },
+    {
+      "signal": "2019-09-30",
+      "common_names": 489,
+      "incomplete_names": 3
+    },
+    {
+      "signal": "2019-10-31",
+      "common_names": 480,
+      "incomplete_names": 2
+    },
+    {
+      "signal": "2019-11-29",
+      "common_names": 491,
+      "incomplete_names": 1
+    },
+    {
+      "signal": "2019-12-31",
+      "common_names": 489,
+      "incomplete_names": 3
+    },
+    {
+      "signal": "2020-01-23",
+      "common_names": 240,
+      "incomplete_names": 0
+    },
+    {
+      "signal": "2020-02-28",
+      "common_names": 256,
+      "incomplete_names": 3
+    },
+    {
+      "signal": "2020-03-31",
+      "common_names": 488,
+      "incomplete_names": 9
+    },
+    {
+      "signal": "2020-04-30",
+      "common_names": 484,
+      "incomplete_names": 3
+    },
+    {
+      "signal": "2020-05-29",
+      "common_names": 485,
+      "incomplete_names": 8
+    },
+    {
+      "signal": "2020-06-30",
+      "common_names": 490,
+      "incomplete_names": 4
+    },
+    {
+      "signal": "2020-07-31",
+      "common_names": 480,
+      "incomplete_names": 5
+    },
+    {
+      "signal": "2020-08-31",
+      "common_names": 487,
+      "incomplete_names": 5
+    },
+    {
+      "signal": "2020-09-30",
+      "common_names": 491,
+      "incomplete_names": 2
+    },
+    {
+      "signal": "2020-10-30",
+      "common_names": 492,
+      "incomplete_names": 5
+    },
+    {
+      "signal": "2020-11-30",
+      "common_names": 492,
+      "incomplete_names": 4
+    },
+    {
+      "signal": "2020-12-31",
+      "common_names": 484,
+      "incomplete_names": 4
+    },
+    {
+      "signal": "2021-01-29",
+      "common_names": 479,
+      "incomplete_names": 4
+    },
+    {
+      "signal": "2021-02-26",
+      "common_names": 478,
+      "incomplete_names": 3
+    },
+    {
+      "signal": "2021-03-31",
+      "common_names": 484,
+      "incomplete_names": 3
+    },
+    {
+      "signal": "2021-04-30",
+      "common_names": 483,
+      "incomplete_names": 0
+    },
+    {
+      "signal": "2021-05-31",
+      "common_names": 486,
+      "incomplete_names": 3
+    },
+    {
+      "signal": "2021-06-30",
+      "common_names": 484,
+      "incomplete_names": 2
+    },
+    {
+      "signal": "2021-07-30",
+      "common_names": 487,
+      "incomplete_names": 7
+    },
+    {
+      "signal": "2021-08-31",
+      "common_names": 482,
+      "incomplete_names": 2
+    },
+    {
+      "signal": "2021-09-30",
+      "common_names": 484,
+      "incomplete_names": 2
+    },
+    {
+      "signal": "2021-10-29",
+      "common_names": 484,
+      "incomplete_names": 0
+    },
+    {
+      "signal": "2021-11-30",
+      "common_names": 479,
+      "incomplete_names": 3
+    },
+    {
+      "signal": "2021-12-31",
+      "common_names": 477,
+      "incomplete_names": 2
+    },
+    {
+      "signal": "2022-01-28",
+      "common_names": 481,
+      "incomplete_names": 3
+    },
+    {
+      "signal": "2022-02-28",
+      "common_names": 481,
+      "incomplete_names": 2
+    }
+  ],
+  "top_blocking_symbols": [
+    {
+      "symbol": "SH600086",
+      "months": 6
+    },
+    {
+      "symbol": "SH600859",
+      "months": 6
+    },
+    {
+      "symbol": "SH600645",
+      "months": 5
+    },
+    {
+      "symbol": "SH600970",
+      "months": 5
+    },
+    {
+      "symbol": "SZ000959",
+      "months": 5
+    },
+    {
+      "symbol": "SZ300134",
+      "months": 5
+    },
+    {
+      "symbol": "SH600525",
+      "months": 5
+    },
+    {
+      "symbol": "SZ002437",
+      "months": 5
+    },
+    {
+      "symbol": "SH600122",
+      "months": 5
+    },
+    {
+      "symbol": "SH600175",
+      "months": 5
+    },
+    {
+      "symbol": "SZ000877",
+      "months": 5
+    },
+    {
+      "symbol": "SZ000401",
+      "months": 5
+    }
+  ],
+  "examples": [
+    {
+      "symbol": "SH600062",
+      "signal": "2015-02-27",
+      "entry": "2015-03-02",
+      "exit": "2015-04-01",
+      "missing_entry_quote": false,
+      "missing_exit_quote": true,
+      "missing_return_days": 14,
+      "first_missing_return_start": "2015-03-12",
+      "first_missing_return_end": "2015-03-13"
+    },
+    {
+      "symbol": "SH600073",
+      "signal": "2015-02-27",
+      "entry": "2015-03-02",
+      "exit": "2015-04-01",
+      "missing_entry_quote": false,
+      "missing_exit_quote": false,
+      "missing_return_days": 12,
+      "first_missing_return_start": "2015-03-11",
+      "first_missing_return_end": "2015-03-12"
+    },
+    {
+      "symbol": "SH600086",
+      "signal": "2015-02-27",
+      "entry": "2015-03-02",
+      "exit": "2015-04-01",
+      "missing_entry_quote": false,
+      "missing_exit_quote": true,
+      "missing_return_days": 10,
+      "first_missing_return_start": "2015-03-18",
+      "first_missing_return_end": "2015-03-19"
+    },
+    {
+      "symbol": "SH600280",
+      "signal": "2015-02-27",
+      "entry": "2015-03-02",
+      "exit": "2015-04-01",
+      "missing_entry_quote": false,
+      "missing_exit_quote": false,
+      "missing_return_days": 2,
+      "first_missing_return_start": "2015-03-26",
+      "first_missing_return_end": "2015-03-27"
+    },
+    {
+      "symbol": "SH600337",
+      "signal": "2015-02-27",
+      "entry": "2015-03-02",
+      "exit": "2015-04-01",
+      "missing_entry_quote": false,
+      "missing_exit_quote": true,
+      "missing_return_days": 9,
+      "first_missing_return_start": "2015-03-19",
+      "first_missing_return_end": "2015-03-20"
+    },
+    {
+      "symbol": "SH600380",
+      "signal": "2015-02-27",
+      "entry": "2015-03-02",
+      "exit": "2015-04-01",
+      "missing_entry_quote": false,
+      "missing_exit_quote": false,
+      "missing_return_days": 6,
+      "first_missing_return_start": "2015-03-02",
+      "first_missing_return_end": "2015-03-03"
+    },
+    {
+      "symbol": "SH600418",
+      "signal": "2015-02-27",
+      "entry": "2015-03-02",
+      "exit": "2015-04-01",
+      "missing_entry_quote": false,
+      "missing_exit_quote": false,
+      "missing_return_days": 2,
+      "first_missing_return_start": "2015-03-04",
+      "first_missing_return_end": "2015-03-05"
+    },
+    {
+      "symbol": "SH600478",
+      "signal": "2015-02-27",
+      "entry": "2015-03-02",
+      "exit": "2015-04-01",
+      "missing_entry_quote": false,
+      "missing_exit_quote": false,
+      "missing_return_days": 6,
+      "first_missing_return_start": "2015-03-20",
+      "first_missing_return_end": "2015-03-23"
+    },
+    {
+      "symbol": "SH600490",
+      "signal": "2015-02-27",
+      "entry": "2015-03-02",
+      "exit": "2015-04-01",
+      "missing_entry_quote": false,
+      "missing_exit_quote": false,
+      "missing_return_days": 2,
+      "first_missing_return_start": "2015-03-30",
+      "first_missing_return_end": "2015-03-31"
+    },
+    {
+      "symbol": "SH600522",
+      "signal": "2015-02-27",
+      "entry": "2015-03-02",
+      "exit": "2015-04-01",
+      "missing_entry_quote": false,
+      "missing_exit_quote": true,
+      "missing_return_days": 18,
+      "first_missing_return_start": "2015-03-06",
+      "first_missing_return_end": "2015-03-09"
+    }
+  ],
+  "reason_status": "Missing observations, not certified suspension/delisting causes. Combined restriction flags cannot establish ownership cash flows.",
+  "automatic_fill_allowed": false,
+  "raw_data_copied_bytes": 0,
+  "llm_calls": 0,
+  "network_calls": 0,
+  "available_status_snapshot": {
+    "file": "is_suspended.parquet",
+    "bytes": 36717,
+    "sha256": "56edb5f62ea31051351c0339706dae7c31d9788d7c4b1eab3386631064a95e37",
+    "sessions": 2847,
+    "securities": 20,
+    "overlap_with_historical_universe": 0,
+    "covers_top_12_blocking_symbols": 0
+  },
+  "elapsed_seconds": 38.871,
+  "repeated_counts_matched": true,
+  "diagnostic_tool_sha256": "9c4a8708e8c0aa696ce1eb633aece72323ad1f32c09ae96eea9f664ac519b13e"
+}

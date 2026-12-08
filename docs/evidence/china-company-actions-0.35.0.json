@@ -1,0 +1,68 @@
+{
+  "kind": "china_selected_corporate_action_reconciliation",
+  "source_diagnostic": "china-quote-contract-0.34.0.json",
+  "source_archive": {
+    "file": "qlib_data_cn_1d_v3_latest.zip",
+    "bytes": 240739135,
+    "sha256": "018a0ce1b7f7c8c429f19d1cdbe1429d0297c6c4a881c631dfaeb95ecd05306a"
+  },
+  "context_references": [
+    {
+      "file": "S_DQ_VWAP_0930_1000.csv",
+      "bytes": 227016293,
+      "sha256": "6106dc0e4fb107388e21ca0f1e111f1366a924356d31ab7c30180e9475370026",
+      "columns_loaded": 2978,
+      "rows_scanned": 5762,
+      "matched_symbols": 1537,
+      "missing_symbol_rows": [
+        "SH000905",
+        "SZ000022",
+        "SZ000043"
+      ]
+    },
+    {
+      "file": "S_DQ_RET_VWAP_0930_1000.csv",
+      "bytes": 262612433,
+      "sha256": "17b0572a49cb8c7ca907a90c33e5c300b54bc21af8fe64ef1c5eb98c9250ac33",
+      "columns_loaded": 2978,
+      "rows_scanned": 5762,
+      "matched_symbols": 1537,
+      "missing_symbol_rows": [
+        "SH000905",
+        "SZ000022",
+        "SZ000043"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "symbol": "SH600004",
+      "date": "2017-07-14",
+      "vwap_implied_adjustment": 1.4777547852840578,
+      "qlib_factor_ratio": 1.0191412656988479,
+      "announced_post_pre_share_ratio": 1.45,
+      "implied_share_ratio": 1.449999950959427,
+      "source_url": "https://static.cninfo.com.cn/finalpage/2018-04-21/1204678232.PDF",
+      "evidence_location": "2017 annual report, printed page 31",
+      "scope": "Selected original CSI500 discrepancy; not a full-universe repair table.",
+      "share_ratio_relative_difference": -3.382108482163915e-08,
+      "source_factor_relative_difference": 0.449999950959427
+    },
+    {
+      "symbol": "SH600008",
+      "date": "2016-05-23",
+      "vwap_implied_adjustment": 2.0376411543369444,
+      "qlib_factor_ratio": 1.0188206120660044,
+      "announced_post_pre_share_ratio": 2.0,
+      "implied_share_ratio": 1.9999999314942556,
+      "source_url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=3155699&stockid=600008",
+      "evidence_location": "2016 annual report, profit distribution section",
+      "scope": "Selected original CSI500 discrepancy; not a full-universe repair table.",
+      "share_ratio_relative_difference": -3.425287220526485e-08,
+      "source_factor_relative_difference": 0.9999999314942556
+    }
+  ],
+  "price_repair_applied": false,
+  "downloaded_pdf_bytes": 0,
+  "llm_calls": 0
+}

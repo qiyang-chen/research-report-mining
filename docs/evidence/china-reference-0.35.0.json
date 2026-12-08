@@ -1,0 +1,326 @@
+{
+  "kind": "china_local_reference_reconciliation",
+  "reference_symbols": [
+    "SZ000001",
+    "SZ000333",
+    "SZ000538",
+    "SZ000651",
+    "SZ000725",
+    "SZ000858",
+    "SZ002415",
+    "SZ002594",
+    "SH600031",
+    "SH600036",
+    "SH600048",
+    "SH600276",
+    "SH600309",
+    "SH600519",
+    "SH600887",
+    "SH600900",
+    "SH601088",
+    "SH601318",
+    "SH601668",
+    "SH601899"
+  ],
+  "scope": {
+    "first": "2015-01-05",
+    "last": "2022-04-01"
+  },
+  "sources": [
+    {
+      "file": "qlib_data_cn_1d_v3_latest.zip",
+      "bytes": 240739135,
+      "sha256": "018a0ce1b7f7c8c429f19d1cdbe1429d0297c6c4a881c631dfaeb95ecd05306a"
+    },
+    {
+      "file": "ricequant_daily_none.parquet",
+      "bytes": 2387231,
+      "sha256": "a409d0fbb32f199853603bf530c80356376f788a277543d3c4878fe61e5a7907"
+    },
+    {
+      "file": "ex_factor.parquet",
+      "bytes": 14391,
+      "sha256": "1b7c93def7373641968d9fd042adf3bb9a522f4ae9ff8c08dc4e3a8cd48e8dc0"
+    },
+    {
+      "file": "split.parquet",
+      "bytes": 5700,
+      "sha256": "7ac5413fb26194bc2cd78217cf25def0e76bf2c8be15971397bc97050ad1fcb1"
+    },
+    {
+      "file": "S_DQ_VWAP_0930_1000.csv",
+      "bytes": 227016293,
+      "sha256": "6106dc0e4fb107388e21ca0f1e111f1366a924356d31ab7c30180e9475370026",
+      "columns_loaded": 1765,
+      "rows_scanned": 5762,
+      "matched_symbols": 20,
+      "missing_symbol_rows": []
+    },
+    {
+      "file": "S_DQ_RET_VWAP_0930_1000.csv",
+      "bytes": 262612433,
+      "sha256": "17b0572a49cb8c7ca907a90c33e5c300b54bc21af8fe64ef1c5eb98c9250ac33",
+      "columns_loaded": 1765,
+      "rows_scanned": 5762,
+      "matched_symbols": 20,
+      "missing_symbol_rows": []
+    }
+  ],
+  "counts": {
+    "range_pairs": 34404,
+    "range_conflicts": 1,
+    "action_pairs": 144,
+    "factor_difference_gt_1e_5": 15,
+    "factor_difference_gt_1e_4": 6,
+    "factor_difference_gt_1e_3": 0,
+    "split_pairs": 17,
+    "split_unit_agreements_1e_3": 17,
+    "qlib_action_difference_gt_1e_3": 26,
+    "reset_pairs": 20,
+    "reset_raw_close_agreements_1e_3": 14,
+    "selected_action_events": 148,
+    "selected_split_events": 18,
+    "factor_disagreements_explained_by_cent_rounding_1e_6": 6
+  },
+  "examples": {
+    "split_units": [
+      {
+        "symbol": "SZ000001",
+        "date": "2015-04-13",
+        "reference_split": 1.2,
+        "unit_before": 1.4399999400446335,
+        "unit_after": 1.2000028215608367,
+        "implied_unit_step": 1.1999971284831097
+      },
+      {
+        "symbol": "SZ000001",
+        "date": "2016-06-16",
+        "reference_split": 1.2,
+        "unit_before": 1.2000000416701277,
+        "unit_after": 1.0000000545343242,
+        "implied_unit_step": 1.19999997622894
+      },
+      {
+        "symbol": "SZ000333",
+        "date": "2016-05-06",
+        "reference_split": 1.5,
+        "unit_before": 1.500002245141343,
+        "unit_after": 0.9999999975001136,
+        "implied_unit_step": 1.5000022488911784
+      },
+      {
+        "symbol": "SZ000651",
+        "date": "2015-07-03",
+        "reference_split": 2.0,
+        "unit_before": 2.0000000495901737,
+        "unit_after": 1.0000000040830297,
+        "implied_unit_step": 2.0000000414241144
+      },
+      {
+        "symbol": "SZ002415",
+        "date": "2016-05-18",
+        "reference_split": 1.5,
+        "unit_before": 2.2499932361192454,
+        "unit_after": 1.5000036694455143,
+        "implied_unit_step": 1.4999918213206567
+      },
+      {
+        "symbol": "SZ002415",
+        "date": "2017-05-16",
+        "reference_split": 1.5,
+        "unit_before": 1.5000018827544,
+        "unit_after": 0.9999999816214743,
+        "implied_unit_step": 1.5000019103222235
+      },
+      {
+        "symbol": "SH600276",
+        "date": "2016-06-16",
+        "reference_split": 1.2,
+        "unit_before": 2.246404196805159,
+        "unit_after": 1.8719961575960453,
+        "implied_unit_step": 1.2000047049722131
+      },
+      {
+        "symbol": "SH600276",
+        "date": "2017-05-31",
+        "reference_split": 1.2,
+        "unit_before": 1.8720019782292132,
+        "unit_after": 1.5599983035472864,
+        "implied_unit_step": 1.2000025730620734
+      }
+    ],
+    "factor_disagreement": [
+      {
+        "symbol": "SZ000651",
+        "date": "2021-08-23",
+        "native_factor": 1.0641735918337374,
+        "reference_factor": 1.0642893423024986,
+        "relative_difference": -0.00010875845896451963,
+        "rounding_hypothesis": {
+          "previous_close": 46.1,
+          "reference_ex_price": 43.315288585213686,
+          "rounded_ex_price": 43.32,
+          "factor_after_cent_rounding": 1.0641735918744228,
+          "relative_difference_after_rounding": -3.823197314289928e-11
+        }
+      },
+      {
+        "symbol": "SH600031",
+        "date": "2019-07-17",
+        "native_factor": 1.0197568389521752,
+        "reference_factor": 1.0196410123966944,
+        "relative_difference": 0.00011359542630451358,
+        "rounding_hypothesis": {
+          "previous_close": 13.42,
+          "reference_ex_price": 13.161494915211305,
+          "rounded_ex_price": 13.16,
+          "factor_after_cent_rounding": 1.019756838905775,
+          "relative_difference_after_rounding": 4.550115839663249e-11
+        }
+      },
+      {
+        "symbol": "SH600031",
+        "date": "2020-07-22",
+        "native_factor": 1.0187165775269926,
+        "reference_factor": 1.0185703490752818,
+        "relative_difference": 0.00014356244695679088,
+        "rounding_hypothesis": {
+          "previous_close": 22.86,
+          "reference_ex_price": 22.44322154159863,
+          "rounded_ex_price": 22.44,
+          "factor_after_cent_rounding": 1.0187165775401068,
+          "relative_difference_after_rounding": -1.2873258015133615e-11
+        }
+      },
+      {
+        "symbol": "SH600031",
+        "date": "2021-06-16",
+        "native_factor": 1.0218181818538237,
+        "reference_factor": 1.0216696645419054,
+        "relative_difference": 0.0001453672523250571,
+        "rounding_hypothesis": {
+          "previous_close": 28.1,
+          "reference_ex_price": 27.503997598479575,
+          "rounded_ex_price": 27.5,
+          "factor_after_cent_rounding": 1.021818181818182,
+          "relative_difference_after_rounding": 3.488076494306824e-11
+        }
+      },
+      {
+        "symbol": "SH600900",
+        "date": "2016-07-19",
+        "native_factor": 1.0281910728020558,
+        "reference_factor": 1.027945567425984,
+        "relative_difference": 0.00023883110531475182,
+        "rounding_hypothesis": {
+          "previous_close": 13.13,
+          "reference_ex_price": 12.773049873523979,
+          "rounded_ex_price": 12.77,
+          "factor_after_cent_rounding": 1.0281910728269383,
+          "relative_difference_after_rounding": -2.4200308423871775e-11
+        }
+      },
+      {
+        "symbol": "SH600900",
+        "date": "2017-07-14",
+        "native_factor": 1.0489655172560872,
+        "reference_factor": 1.0491900706111337,
+        "relative_difference": -0.00021402542907755784,
+        "rounding_hypothesis": {
+          "previous_close": 15.21,
+          "reference_ex_price": 14.49689663107511,
+          "rounded_ex_price": 14.5,
+          "factor_after_cent_rounding": 1.0489655172413794,
+          "relative_difference_after_rounding": 1.4021228622596027e-11
+        }
+      }
+    ],
+    "range_disagreement": [
+      {
+        "symbol": "SH600048",
+        "date": "2017-01-03",
+        "vwap": 9.254339612973634,
+        "reference_low": 9.08,
+        "reference_high": 9.21
+      }
+    ],
+    "reset_continuity": [
+      {
+        "symbol": "SZ000001",
+        "date": "2020-09-28",
+        "unit_before": 1.000658764824548,
+        "unit_after": 1.0006535351276398,
+        "qlib_normalized_close_gross": 0.31580004635012354,
+        "reference_raw_close_gross": 1.0078999341672152
+      },
+      {
+        "symbol": "SZ000333",
+        "date": "2020-09-28",
+        "unit_before": 0.9988633559878376,
+        "unit_after": 0.9999999670311809,
+        "qlib_normalized_close_gross": 0.12482523055876342,
+        "reference_raw_close_gross": 1.008534850640114
+      },
+      {
+        "symbol": "SZ000538",
+        "date": "2020-09-28",
+        "unit_before": 0.9995138875962595,
+        "unit_after": 1.3972276255488396,
+        "qlib_normalized_close_gross": 0.009917707813365312,
+        "reference_raw_close_gross": 0.980544747081712
+      },
+      {
+        "symbol": "SZ000651",
+        "date": "2020-09-28",
+        "unit_before": 1.001110036917691,
+        "unit_after": 0.9998114932328463,
+        "qlib_normalized_close_gross": 0.0002088451637456217,
+        "reference_raw_close_gross": 0.9798558491960822
+      },
+      {
+        "symbol": "SZ000725",
+        "date": "2020-09-28",
+        "unit_before": 0.9959016382538797,
+        "unit_after": 1.0000000573694705,
+        "qlib_normalized_close_gross": 0.9184434672122038,
+        "reference_raw_close_gross": 1.0020576131687242
+      },
+      {
+        "symbol": "SZ000858",
+        "date": "2020-09-28",
+        "unit_before": 1.001106236980078,
+        "unit_after": 0.9999999302066862,
+        "qlib_normalized_close_gross": 0.013183060603939308,
+        "reference_raw_close_gross": 1.0134898710865563
+      },
+      {
+        "symbol": "SZ002415",
+        "date": "2020-09-28",
+        "unit_before": 0.9999999913632311,
+        "unit_after": 0.9994512502849102,
+        "qlib_normalized_close_gross": 0.08163433086343477,
+        "reference_raw_close_gross": 1.0099805932908235
+      },
+      {
+        "symbol": "SZ002594",
+        "date": "2020-09-28",
+        "unit_before": 1.0006665887243824,
+        "unit_after": 0.9999999508261681,
+        "qlib_normalized_close_gross": 0.23760956496694668,
+        "reference_raw_close_gross": 1.0124655057569703
+      }
+    ]
+  },
+  "raw_data_copied_bytes": 0,
+  "llm_calls": 0,
+  "network_calls": 0,
+  "price_repair_applied": false,
+  "all_symbols_certified": false,
+  "limitations": [
+    "The 20-name supplied snapshot is limited reference evidence, not full-universe vendor certification.",
+    "Different local source labels do not establish independent upstream provenance.",
+    "A split-unit match explains a pricing difference; it does not authorize applying one multiplier everywhere.",
+    "Remaining small factor differences and quote conflicts are reported, not rounded away."
+  ],
+  "elapsed_seconds": 12.03
+}

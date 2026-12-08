@@ -108,7 +108,12 @@ def phase_masks(dates):
 
 
 def run_china_amplitude(inputs,repeats=999):
-    p=protocol(repeats); n,m=inputs.eligible.shape
+    return _run_amplitude(inputs,repeats,protocol(repeats),require_legacy_prices=True)
+
+
+def _run_amplitude(inputs,repeats,p,*,require_legacy_prices):
+    """Shared statistics; public adapters must validate their own input contract."""
+    n,m=inputs.eligible.shape
     if (not 6<=n<=240 or not 40<=m<=2000 or n!=len(inputs.dates) or m!=len(inputs.symbols) or inputs.features.shape!=(n,m,4)
             or inputs.forward.shape!=(n,m) or inputs.entry_bad.shape!=(n,m) or inputs.exit_bad.shape!=(n,m)
             or set(inputs.contexts)!={'size','industry','restricted'} or any(v.shape!=(n,m) for v in inputs.contexts.values())):
@@ -116,7 +121,7 @@ def run_china_amplitude(inputs,repeats=999):
     for i,d in enumerate(inputs.dates):
         if not d['signal']<d['entry']<d['exit'] or (i and inputs.dates[i-1]['exit']!=d['entry']):
             raise ValueError('Monthly timing must be consecutive with next-session execution after the signal.')
-    if inputs.identity.get('research_domain')!='synthetic' and inputs.identity.get('provider')!='synthetic':
+    if require_legacy_prices and inputs.identity.get('research_domain')!='synthetic' and inputs.identity.get('provider')!='synthetic':
         from .china_price_integrity import require_price_integrity
         archive_hash=inputs.identity.get('archive',{}).get('sha256')
         if not archive_hash: raise ValueError('Chinese price integrity requires a bound source archive hash.')

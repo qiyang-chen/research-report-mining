@@ -154,6 +154,8 @@ def parser():
                            ('china-price-audit','Check price normalization and reported return consistency before research'),
                            ('china-basis-audit','Diagnose return conventions and reference overlap; never repair prices or approve research'),
                            ('china-quote-audit','Check local VWAP return timing, observed coverage and adjustment/quote units offline'),
+                           ('china-vwap-study','Run a separate native VWAP rank adaptation with scale-invariant daily amplitudes'),
+                           ('china-vwap-replay','Reexecute the native VWAP adaptation against its bound inputs'),
                            ('china-amplitude-study','Run fixed Chinese amplitude-factor comparisons on existing local data'),
                            ('china-amplitude-replay','Recompute a Chinese amplitude report against its original external inputs'),
                            ('china-gap-audit','Diagnose endpoint gaps and cross-source quote presence offline; stdout only'),
@@ -346,12 +348,16 @@ def main(argv=None):
         if args.command=='research-feeds':
             from .research_feeds import FEEDS
             print(json.dumps({'feeds':FEEDS,'automatic_scheduling_enabled':None,'scheduling_owner':'External Windows Task Scheduler'},ensure_ascii=False,indent=2)); return 0
-        if args.command in {'china-data-audit','china-price-audit','china-basis-audit','china-quote-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'}:
+        if args.command in {'china-data-audit','china-price-audit','china-basis-audit','china-quote-audit','china-vwap-study','china-vwap-replay','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'}:
             from .china_data import inspect_china_sources,load_china_inputs
             from .china_amplitude import protocol,definitions,run_china_amplitude
             from .network import network_policy
             execution_mode=args.command in {'china-gap-audit','china-execution-study','china-execution-replay'}
             make_protocol=protocol; run_operation=run_china_amplitude; expected_kind='china_amplitude_study'
+            native_mode=args.command in {'china-vwap-study','china-vwap-replay'}
+            if native_mode:
+                from .china_vwap import protocol as native_protocol,definitions,load_native_inputs,run_native_study
+                make_protocol=native_protocol; run_operation=run_native_study; expected_kind='china_vwap_study'
             if execution_mode:
                 from .china_execution import protocol as execution_protocol,run_china_execution
                 make_protocol=execution_protocol; run_operation=run_china_execution; expected_kind='china_execution_study'
@@ -402,8 +408,10 @@ def main(argv=None):
                     if old.get('runtime')!=runtime: raise ValueError('Chinese study runtime versions changed; exact replay requires the recorded runtime.')
                 else: universe=args.universe; repeats=getattr(args,'bootstrap_repeats',999)
                 fixed=make_protocol(repeats); code=implementation_digest()
-                try: inputs=load_china_inputs(args.qlib_zip,args.context_root,universe,include_execution=execution_mode,
-                                             diagnostic_only=args.command=='china-gap-audit')
+                try:
+                    inputs=(load_native_inputs(args.qlib_zip,args.context_root,universe) if native_mode else
+                            load_china_inputs(args.qlib_zip,args.context_root,universe,include_execution=execution_mode,
+                                              diagnostic_only=args.command=='china-gap-audit'))
                 except zipfile.BadZipFile as exc: raise ValueError('Invalid Chinese source ZIP archive.') from exc
                 if implementation_digest()!=code: raise ValueError('Implementation changed during Chinese data loading; restart the command.')
                 if args.command=='china-gap-audit':

@@ -20,7 +20,7 @@ def _digest(value):
 
 def _code_digest():
     digest = hashlib.sha256()
-    for name in ('library.py', 'library_cache.py', 'evidence.py', 'china_price_integrity.py','china_quote_contract.py'):
+    for name in ('library.py', 'library_cache.py', 'evidence.py', 'china_price_integrity.py','china_quote_contract.py','china_vwap.py'):
         digest.update((Path(__file__).parent / name).read_bytes())
     return digest.hexdigest()
 
@@ -82,9 +82,9 @@ def project_record(record, *, plan=False):
     elif kind == 'industry_seasonality_study':
         p['books'] = {name:_pick(book,('metrics','paired_sharpe_difference')) for name,book in record['books'].items()}
         p['development'] = record['development']
-    elif kind in {'china_amplitude_study','china_execution_study'}:
+    elif kind in {'china_amplitude_study','china_execution_study','china_vwap_study'}:
         p.update(_pick(record,('source','summary')))
-        p['data_audit']={'price_integrity':record.get('data_audit',{}).get('price_integrity')}
+        p['data_audit']=_pick(record.get('data_audit',{}),('price_integrity','native_vwap'))
     elif kind == 'china_price_integrity_audit':
         p.update(_pick(record,('protocol','archive','status','scope','issue_count','reason_counts')))
     elif kind == 'china_return_basis_audit':

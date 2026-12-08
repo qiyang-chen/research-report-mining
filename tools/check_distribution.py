@@ -329,11 +329,18 @@ adjustments,_,_,_,_=adjustment_checks(implied,[1,1,1],[False,False])
 assert adjustments['ordinary_disagreements']==1
 quote_ranges,_,_,_=quote_range_checks([10,5,5.5],[5.1,5.1,5.6],[4.9,4.9,5.4],[1,1,1])
 assert quote_ranges['outside_declared_daily_range']==1
+from digalpha.china_vwap import native_features,compound_native,protocol as native_protocol
+low=np.arange(1,21,dtype=float); high=low*1.02; volume=np.ones(20); r=np.full(20,.01)
+scale=np.r_[np.ones(10),np.full(10,.002)]
+assert np.allclose(native_features(high,low,volume,r),native_features(high*scale,low*scale,volume,r))
+assert abs(compound_native([0,.1,-.05])-.045)<1e-12
+assert np.isnan(compound_native([.1,np.nan,.1]))
+assert 'cash-dividend' in native_protocol(99)['cash_dividends']
 print(json.dumps({'status':'passed','scope':'synthetic_installed_signal_execution_and_source_contracts_only','months':n,'execution_scenarios':15,'legacy_metrics_blocked':True,'basis_candidate_not_applied':True,'quote_contract_conflict_detected':True}))
 '''
         china=json.loads(_run(['-c',china_probe],cwd=work,env=environment))
         if china['status']!='passed': raise ValueError('Installed Chinese factor engineering check failed.')
-        for command in ('china-data-audit','china-price-audit','china-basis-audit','china-quote-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'):
+        for command in ('china-data-audit','china-price-audit','china-basis-audit','china-quote-audit','china-vwap-study','china-vwap-replay','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'):
             _run(['-m','digalpha',command,'--help'],cwd=work,env=environment)
         if _manifest(target)!=baseline:
             raise ValueError('Research commands changed the installed package.')

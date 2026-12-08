@@ -368,18 +368,22 @@ def build_library(store, cards, *, reader=None):
                             observed_months=s['returns']['observed_periods'],missing_months=s['returns']['missing_periods'],
                             observed_mean=s['returns']['mean'],long_excess_mean=s['excess_vs_same_cost_reference']['mean'],
                             execution_scope='conditional_restriction_timing_unverified',is_new_market_validation=False)
-        elif kind == 'china_amplitude_study':
+        elif kind in {'china_amplitude_study','china_vwap_study'}:
+            if kind=='china_vwap_study':
+                from .china_vwap import validate_native_summary
+                validate_native_summary(identity,record.get('data_audit'))
             source_catalog[record['source']['id']]=record['source']
             synthetic=record.get('data_kind')=='synthetic' or record.get('data_identity',{}).get('research_domain')=='synthetic'
             for name,spec in record['candidate_definitions'].items():
-                target=entry(('synthetic.' if synthetic else '')+'cn.'+record['universe']+'.amplitude',name)
+                suffix='.vwap_amplitude' if kind=='china_vwap_study' else '.amplitude'
+                target=entry(('synthetic.' if synthetic else '')+'cn.'+record['universe']+suffix,name)
                 version=definition(target,spec)
                 for phase in ('development','historical_evaluation','post_publication'):
                     s=record['summary'][phase][name]
                     add(target,run_id,phase,'synthetic_only' if synthetic else 'historical_proxy_unconfirmed',definition_sha256=version,
                         metrics={'periods':s['rank_ic']['periods'],'rank_ic_mean':s['rank_ic']['mean']},
                         long_excess_mean=s['long_excess']['mean'],missing_months=s['rank_ic']['missing_periods'],
-                        execution_scope='theoretical_prices_unfilled_trading_restrictions',is_new_market_validation=False)
+                        execution_scope='native_vwap_research_assumption_unfilled' if kind=='china_vwap_study' else 'theoretical_prices_unfilled_trading_restrictions',is_new_market_validation=False)
         elif kind == 'study_inference_sensitivity_audit':
             inference_applications.append({'run_id': run_id, 'source_run_id': record['source_run_id'],
                 'source_reference': record['source_reference'], 'primary_comparison': record['protocol']['primary_comparison'],
