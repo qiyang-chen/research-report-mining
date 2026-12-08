@@ -1,0 +1,591 @@
+{
+  "version": "0.33.0",
+  "implementation_sha256": "d011f4eabf1e60fbaf7cea194b796cdf535193a0cfafb146103485158421131a",
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3"
+  },
+  "audit_seconds": 2.098,
+  "same_engine_reexecution_seconds": 3.018,
+  "same_engine_reexecution_matched": true,
+  "audit_report": "run-20261208T042826Z-c05ef4be.json",
+  "audit": {
+    "kind": "china_return_basis_audit",
+    "protocol": "cn_return_basis_diagnostic_v1",
+    "universe": "csi500",
+    "status": "diagnosed",
+    "data_kind": "source_contract_diagnostic",
+    "is_new_market_validation": false,
+    "archive": {
+      "file": "qlib_data_cn_1d_v3_latest.zip",
+      "bytes": 240739135,
+      "sha256": "018a0ce1b7f7c8c429f19d1cdbe1429d0297c6c4a881c631dfaeb95ecd05306a"
+    },
+    "reference_archive": {
+      "file": "qlib_data_cn_1d_latest.zip",
+      "bytes": 196549189,
+      "sha256": "8a323fec32e1bd0c1662c1fc753ad033f190523e450936e63c9509796ea32e41"
+    },
+    "research_admission": "not_granted",
+    "scope": {
+      "first": "2009-12-31",
+      "last": "2022-04-01",
+      "historical_symbols": 1540,
+      "reference_calendar_last": "2020-09-25"
+    },
+    "convention_counts": {
+      "both_conventions_match": 3765329,
+      "adjusted_only": 9925,
+      "raw_only": 1062,
+      "neither_matches": 0,
+      "unclassified_transitions": 806724
+    },
+    "yearly_convention_evidence": [
+      {
+        "year": 2009,
+        "both_conventions_match": 0,
+        "adjusted_only": 0,
+        "raw_only": 0,
+        "neither_matches": 0
+      },
+      {
+        "year": 2010,
+        "both_conventions_match": 240922,
+        "adjusted_only": 632,
+        "raw_only": 0,
+        "neither_matches": 0
+      },
+      {
+        "year": 2011,
+        "both_conventions_match": 277376,
+        "adjusted_only": 738,
+        "raw_only": 0,
+        "neither_matches": 0
+      },
+      {
+        "year": 2012,
+        "both_conventions_match": 298101,
+        "adjusted_only": 859,
+        "raw_only": 0,
+        "neither_matches": 0
+      },
+      {
+        "year": 2013,
+        "both_conventions_match": 301679,
+        "adjusted_only": 947,
+        "raw_only": 0,
+        "neither_matches": 0
+      },
+      {
+        "year": 2014,
+        "both_conventions_match": 299251,
+        "adjusted_only": 932,
+        "raw_only": 0,
+        "neither_matches": 0
+      },
+      {
+        "year": 2015,
+        "both_conventions_match": 266009,
+        "adjusted_only": 727,
+        "raw_only": 0,
+        "neither_matches": 0
+      },
+      {
+        "year": 2016,
+        "both_conventions_match": 285725,
+        "adjusted_only": 911,
+        "raw_only": 0,
+        "neither_matches": 0
+      },
+      {
+        "year": 2017,
+        "both_conventions_match": 322541,
+        "adjusted_only": 1014,
+        "raw_only": 0,
+        "neither_matches": 0
+      },
+      {
+        "year": 2018,
+        "both_conventions_match": 331407,
+        "adjusted_only": 1088,
+        "raw_only": 0,
+        "neither_matches": 0
+      },
+      {
+        "year": 2019,
+        "both_conventions_match": 349497,
+        "adjusted_only": 1049,
+        "raw_only": 0,
+        "neither_matches": 0
+      },
+      {
+        "year": 2020,
+        "both_conventions_match": 353510,
+        "adjusted_only": 1028,
+        "raw_only": 17,
+        "neither_matches": 0
+      },
+      {
+        "year": 2021,
+        "both_conventions_match": 353116,
+        "adjusted_only": 0,
+        "raw_only": 1043,
+        "neither_matches": 0
+      },
+      {
+        "year": 2022,
+        "both_conventions_match": 86195,
+        "adjusted_only": 0,
+        "raw_only": 2,
+        "neither_matches": 0
+      }
+    ],
+    "normalization_boundaries": [
+      {
+        "date": "2020-09-28",
+        "reset_symbols": 1445,
+        "before": {
+          "both_conventions_match": 3235953,
+          "adjusted_only": 9925,
+          "raw_only": 0,
+          "neither_matches": 0
+        },
+        "from_boundary": {
+          "both_conventions_match": 529376,
+          "adjusted_only": 0,
+          "raw_only": 1062,
+          "neither_matches": 0
+        }
+      }
+    ],
+    "boundary_dates_truncated": false,
+    "bridge_counts": {
+      "reference_missing_adjacent_prices": 1445
+    },
+    "overlap": {
+      "close": {
+        "finite_pairs": 3283346,
+        "unequal_finite_pairs": 0,
+        "missing_value_disagreements": 0
+      },
+      "factor": {
+        "finite_pairs": 3280781,
+        "unequal_finite_pairs": 0,
+        "missing_value_disagreements": 0
+      },
+      "change": {
+        "finite_pairs": 3282930,
+        "unequal_finite_pairs": 0,
+        "missing_value_disagreements": 0
+      }
+    },
+    "missing_members": {
+      "source": {
+        "factor": 35,
+        "close": 34,
+        "change": 34
+      },
+      "reference": {
+        "factor": 44,
+        "close": 43,
+        "change": 43
+      }
+    },
+    "examples": {
+      "adjusted_only": [
+        {
+          "symbol": "SH600004",
+          "date": "2010-08-19",
+          "classification": "adjusted_only",
+          "adjusted_return": 0.0016639755745870843,
+          "raw_return": -0.033994877318743955,
+          "reported_change": 0.0016639516688883305
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2011-08-17",
+          "classification": "adjusted_only",
+          "adjusted_return": 0.006297285094783778,
+          "raw_return": -0.0514520476862943,
+          "reported_change": 0.0062973350286483765
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2012-07-25",
+          "classification": "adjusted_only",
+          "adjusted_return": 0.002763735428489289,
+          "raw_return": -0.0716372033206234,
+          "reported_change": 0.0027637185994535685
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2013-07-26",
+          "classification": "adjusted_only",
+          "adjusted_return": 0.011451611497784508,
+          "raw_return": -0.06346797266063475,
+          "reported_change": 0.011451647616922855
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2014-08-08",
+          "classification": "adjusted_only",
+          "adjusted_return": 0.02415377680454589,
+          "raw_return": -0.04979769177701454,
+          "reported_change": 0.024153809994459152
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2016-08-05",
+          "classification": "adjusted_only",
+          "adjusted_return": 0.011813608301496137,
+          "raw_return": -0.022962628758086634,
+          "reported_change": 0.011813657358288765
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2017-07-14",
+          "classification": "adjusted_only",
+          "adjusted_return": 0.028427943485773932,
+          "raw_return": 0.009112257642278632,
+          "reported_change": 0.02842792309820652
+        },
+        {
+          "symbol": "SH600004",
+          "date": "2018-07-13",
+          "classification": "adjusted_only",
+          "adjusted_return": 0.004216506116787588,
+          "raw_return": -0.012439501486057991,
+          "reported_change": 0.004216502420604229
+        }
+      ],
+      "raw_only": [
+        {
+          "symbol": "SH600004",
+          "date": "2021-08-13",
+          "classification": "raw_only",
+          "adjusted_return": 0.00486334202227412,
+          "raw_return": -1.3837533341387598e-09,
+          "reported_change": 0.0
+        },
+        {
+          "symbol": "SH600006",
+          "date": "2021-07-14",
+          "classification": "raw_only",
+          "adjusted_return": 0.03984538320897868,
+          "raw_return": 0.028608568886085095,
+          "reported_change": 0.02860855497419834
+        },
+        {
+          "symbol": "SH600008",
+          "date": "2021-05-28",
+          "classification": "raw_only",
+          "adjusted_return": -0.006756770824537739,
+          "raw_return": -0.029702923434138162,
+          "reported_change": -0.029702942818403244
+        },
+        {
+          "symbol": "SH600012",
+          "date": "2021-07-21",
+          "classification": "raw_only",
+          "adjusted_return": 0.020168121587699428,
+          "raw_return": -0.01779930810718411,
+          "reported_change": -0.017799297347664833
+        },
+        {
+          "symbol": "SH600017",
+          "date": "2021-06-04",
+          "classification": "raw_only",
+          "adjusted_return": -0.0054843799163344364,
+          "raw_return": -0.01805044601283301,
+          "reported_change": -0.018050525337457657
+        },
+        {
+          "symbol": "SH600020",
+          "date": "2021-07-15",
+          "classification": "raw_only",
+          "adjusted_return": 0.001564928544305566,
+          "raw_return": -0.00928791500021886,
+          "reported_change": -0.00928791705518961
+        },
+        {
+          "symbol": "SH600021",
+          "date": "2021-05-28",
+          "classification": "raw_only",
+          "adjusted_return": -0.015602804813507398,
+          "raw_return": -0.030726255726365004,
+          "reported_change": -0.030726227909326553
+        },
+        {
+          "symbol": "SH600022",
+          "date": "2021-06-17",
+          "classification": "raw_only",
+          "adjusted_return": -0.01775152420595938,
+          "raw_return": -0.04046249005712799,
+          "reported_change": -0.04046245664358139
+        }
+      ],
+      "neither_matches": [],
+      "bridge": [
+        {
+          "symbol": "SH600004",
+          "date": "2020-09-28",
+          "status": "unresolved",
+          "reason": "reference_missing_adjacent_prices"
+        },
+        {
+          "symbol": "SH600006",
+          "date": "2020-09-28",
+          "status": "unresolved",
+          "reason": "reference_missing_adjacent_prices"
+        },
+        {
+          "symbol": "SH600012",
+          "date": "2020-09-28",
+          "status": "unresolved",
+          "reason": "reference_missing_adjacent_prices"
+        },
+        {
+          "symbol": "SH600017",
+          "date": "2020-09-28",
+          "status": "unresolved",
+          "reason": "reference_missing_adjacent_prices"
+        },
+        {
+          "symbol": "SH600020",
+          "date": "2020-09-28",
+          "status": "unresolved",
+          "reason": "reference_missing_adjacent_prices"
+        },
+        {
+          "symbol": "SH600021",
+          "date": "2020-09-28",
+          "status": "unresolved",
+          "reason": "reference_missing_adjacent_prices"
+        },
+        {
+          "symbol": "SH600022",
+          "date": "2020-09-28",
+          "status": "unresolved",
+          "reason": "reference_missing_adjacent_prices"
+        },
+        {
+          "symbol": "SH600026",
+          "date": "2020-09-28",
+          "status": "unresolved",
+          "reason": "reference_missing_adjacent_prices"
+        }
+      ]
+    },
+    "evidence_sha256": "9671c7cac8c2b566349e5a23b587b2e3ab2d31866005207a2765d449e3d055e0",
+    "reference_independence_verified": false,
+    "same_archive_content": false,
+    "calendar_alignment": {
+      "basis": "Union of Qlib and three matching context calendars within source coverage; no price filling.",
+      "qlib_sessions": 5491,
+      "aligned_sessions": 5610,
+      "context_dates_absent_from_qlib": [
+        "2000-05-08",
+        "2000-11-22",
+        "2001-05-28",
+        "2001-09-05",
+        "2002-02-04",
+        "2002-06-28",
+        "2002-09-20",
+        "2003-01-03",
+        "2003-01-06",
+        "2003-01-07",
+        "2003-01-08",
+        "2003-04-25",
+        "2003-04-29",
+        "2003-06-30",
+        "2003-12-12",
+        "2004-03-30",
+        "2004-05-31",
+        "2005-04-27",
+        "2005-06-28",
+        "2005-09-28",
+        "2006-02-15",
+        "2006-02-27",
+        "2006-02-28",
+        "2006-03-01",
+        "2006-03-02",
+        "2006-03-03",
+        "2006-03-06",
+        "2006-03-07",
+        "2006-03-08",
+        "2006-03-21",
+        "2006-03-22",
+        "2006-03-23",
+        "2006-03-24",
+        "2006-03-27",
+        "2006-03-28",
+        "2006-03-29",
+        "2006-03-30",
+        "2006-03-31",
+        "2006-04-03",
+        "2006-04-04",
+        "2006-04-05",
+        "2006-04-06",
+        "2006-04-07",
+        "2006-04-10",
+        "2006-04-11",
+        "2006-04-12",
+        "2006-04-13",
+        "2006-04-14",
+        "2006-04-17",
+        "2006-04-18",
+        "2006-04-19",
+        "2006-04-20",
+        "2006-04-21",
+        "2006-04-24",
+        "2006-04-25",
+        "2006-04-26",
+        "2006-04-27",
+        "2006-04-28",
+        "2006-05-08",
+        "2006-05-09",
+        "2006-05-10",
+        "2006-05-11",
+        "2006-05-30",
+        "2006-06-15",
+        "2006-11-16",
+        "2006-11-17",
+        "2006-11-20",
+        "2006-11-21",
+        "2007-05-22",
+        "2008-03-19",
+        "2008-11-20",
+        "2009-05-05",
+        "2010-02-26",
+        "2010-03-01",
+        "2010-03-02",
+        "2010-03-03",
+        "2010-03-04",
+        "2010-03-05",
+        "2010-03-08",
+        "2010-03-09",
+        "2010-03-10",
+        "2010-03-30",
+        "2010-04-28",
+        "2010-09-20",
+        "2011-04-28",
+        "2012-06-13",
+        "2014-03-17",
+        "2015-06-08",
+        "2015-06-09",
+        "2015-06-10",
+        "2015-06-11",
+        "2015-06-12",
+        "2015-06-15",
+        "2015-06-16",
+        "2015-10-15",
+        "2015-10-16",
+        "2015-10-19",
+        "2015-10-20",
+        "2015-10-21",
+        "2015-10-22",
+        "2015-10-23",
+        "2016-02-16",
+        "2016-02-17",
+        "2016-02-18",
+        "2016-02-19",
+        "2016-02-22",
+        "2016-02-23",
+        "2016-02-24",
+        "2016-02-25",
+        "2016-02-26",
+        "2016-02-29",
+        "2016-03-01",
+        "2016-03-02",
+        "2016-03-03",
+        "2016-03-04",
+        "2016-03-07",
+        "2016-03-08",
+        "2016-03-09",
+        "2016-03-10"
+      ],
+      "independently_certified_exchange_calendar": false
+    },
+    "feature_bytes_read": 142467952,
+    "method": {
+      "return_absolute_tolerance": 1e-05,
+      "scale_relative_tolerance": 1e-05,
+      "adjacent_observations_each_side": 3,
+      "source_conventions_inferred_for_admission": false,
+      "prices_modified": false
+    },
+    "raw_data_copied_bytes": 0,
+    "network_calls": 0,
+    "llm_calls": 0,
+    "limitations": [
+      "Numerical classification of field meaning; matching flat-factor dates cannot distinguish conventions.",
+      "Normalized close and close/factor test different economic quantities; neither is automatically certified.",
+      "Reference overlap is an algebraic check, not independent vendor or corporate-action evidence.",
+      "A candidate multiplier never changes research inputs or clears the price integrity gate.",
+      "Overlap windows include later observations for retrospective diagnostics, never for opening decisions.",
+      "Finite overlap equality does not establish complete coverage; missing-value disagreements are counted separately."
+    ],
+    "engine_version": "0.33.0",
+    "implementation_sha256": "d011f4eabf1e60fbaf7cea194b796cdf535193a0cfafb146103485158421131a"
+  },
+  "library": {
+    "entry_count": 249,
+    "evidence_count": 628,
+    "blocked_evidence": 120,
+    "linked_legacy_runs": 6,
+    "basis_audits": [
+      {
+        "run_id": "run-20261208T042826Z-c05ef4be",
+        "archive_sha256": "018a0ce1b7f7c8c429f19d1cdbe1429d0297c6c4a881c631dfaeb95ecd05306a",
+        "reference_archive_sha256": "8a323fec32e1bd0c1662c1fc753ad033f190523e450936e63c9509796ea32e41",
+        "universe": "csi500",
+        "research_admission": "not_granted",
+        "convention_counts": {
+          "both_conventions_match": 3765329,
+          "adjusted_only": 9925,
+          "raw_only": 1062,
+          "neither_matches": 0,
+          "unclassified_transitions": 806724
+        },
+        "bridge_counts": {
+          "reference_missing_adjacent_prices": 1445
+        }
+      }
+    ],
+    "cached_matches_full": true,
+    "warm_cache_stats": {
+      "mode": "sha256_verified_projections",
+      "source_files_hashed": 177,
+      "source_bytes_hashed": 21762523,
+      "source_reports_parsed": 0,
+      "source_bytes_parsed": 0,
+      "projection_hits": 177,
+      "cache_read_bytes": 862455,
+      "cache_load": "valid",
+      "cache_write": "unchanged",
+      "cache_bytes_written": 0,
+      "source_verification": "Every source payload is read and hashed even on a hit; timestamp/size alone is never trusted.",
+      "trace_handling": "Full source JSON traces are decoded only on misses, then discarded from the projection. Cache is rebuildable metadata."
+    },
+    "view_bytes": 1011207
+  },
+  "preservation": {
+    "old_files_checked": 388,
+    "changed_old_files": [],
+    "exclusions": [
+      "library-cache.json",
+      "library.html",
+      "research-poll-state.json"
+    ]
+  },
+  "storage": {
+    "before_bytes": 31479728,
+    "after_bytes": 31508856,
+    "remaining_bytes": 2045576
+  },
+  "local_structure_status": "healthy",
+  "research_admission": "not_granted",
+  "source_prices_modified": false,
+  "new_market_returns_produced": false
+}

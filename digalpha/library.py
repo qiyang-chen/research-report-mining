@@ -80,6 +80,7 @@ def build_library(store, cards, *, reader=None):
     inference_checks = []
     inference_applications = []
     input_audits = []
+    basis_audits = []
     read_bytes, read_files, evidence_count = 0, 0, 0
 
     def entry(namespace, name):
@@ -317,6 +318,24 @@ def build_library(store, cards, *, reader=None):
                     definition_sha256=version,metrics=_metrics(detail['metrics']),sharpe_difference=band,
                     interval_scope='joint_ten_contrast_studentized_b12_l6' if band else None,
                     cost_basis='monthly_funded_drift_aware_industry_proxy_no_constituent_costs')
+        elif kind == 'china_return_basis_audit':
+            source_hash=record.get('archive',{}).get('sha256')
+            reference_hash=record.get('reference_archive',{}).get('sha256')
+            if (record.get('protocol')!='cn_return_basis_diagnostic_v1' or record.get('research_admission')!='not_granted'
+                    or record.get('universe') not in {'csi300','csi500'}
+                    or any(not isinstance(s,str) or len(s)!=64 or any(c not in '0123456789abcdef' for c in s)
+                           for s in (source_hash,reference_hash))):
+                raise ValueError('Invalid saved return basis diagnostic.')
+            for key in ('convention_counts','bridge_counts'):
+                counts=record.get(key)
+                if (not isinstance(counts,dict) or any(type(n) is not int or n<0 for n in counts.values())
+                        or sum(counts.values())>20000000):
+                    raise ValueError('Invalid bounded return basis counts.')
+            if set(record['convention_counts'])!={'both_conventions_match','adjusted_only','raw_only','neither_matches','unclassified_transitions'}:
+                raise ValueError('Incomplete return basis classification counts.')
+            basis_audits.append({'run_id':run_id,'archive_sha256':source_hash,'reference_archive_sha256':reference_hash,
+                                 'universe':record['universe'],'research_admission':'not_granted',
+                                 'convention_counts':record['convention_counts'],'bridge_counts':record['bridge_counts']})
         elif kind == 'china_price_integrity_audit':
             from .china_price_integrity import PROTOCOL
             source_hash=record.get('archive',{}).get('sha256')
@@ -411,6 +430,8 @@ def build_library(store, cards, *, reader=None):
                 check['status']='blocked'
                 check['audit_run_ids'].append(audit['run_id'])
         # A later passing audit never certifies a historical computation retroactively.
+        check['basis_audit_run_ids']=[a['run_id'] for a in basis_audits
+            if a['archive_sha256']==check['archive_sha256'] and a['universe']==check['universe']]
     for target in factors.values():
         for evidence in target['evidence']:
             check=runs[evidence['run_id']].get('input_integrity')
@@ -445,6 +466,7 @@ def build_library(store, cards, *, reader=None):
             'quarantined_reports': quarantined, 'evidence_admission': gate.summary(),
             'failed_attempts': failed_attempts, 'inference_checks': inference_checks, 'inference_applications': inference_applications,
             'input_integrity_audits':input_audits,
+            'return_basis_audits':basis_audits,
             'source_catalog': list(source_catalog.values()), 'entry_count': len(ordered), 'evidence_count': evidence_count,
             'namespace_counts': dict(sorted(Counter(item['namespace'] for item in ordered).items())),
             'outcome_counts': dict(sorted(Counter(e['outcome'] for item in ordered for e in item['evidence']).items())),

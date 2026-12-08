@@ -57,7 +57,18 @@ def render_library(record):
         for identifier,run in blocked_inputs:
             check=run['input_integrity']
             links='；'.join(_local(record['runs'][i]['html_file'] or record['runs'][i]['file'],'价格检查') for i in check['audit_run_ids'])
+            for identifier_basis in check.get('basis_audit_run_ids',[]):
+                basis_run=record['runs'][identifier_basis]
+                links+='；'+_local(basis_run['html_file'] or basis_run['file'],'收益口径与衔接诊断')
             panel.append('<li>'+_local(run['html_file'] or run['file'],identifier)+'：'+esc(check['status'])+' '+links+'</li>')
+        panel.append('</ul></section>')
+        parts.insert(2,''.join(panel))
+    if record.get('return_basis_audits'):
+        panel=['<section id="return-basis"><h2>收益口径与衔接诊断</h2><p>区分原始收益、复权收益和无法判断的情况；诊断不解除回测阻塞，也不修改价格。</p><ul>']
+        for audit in record['return_basis_audits']:
+            run=record['runs'][audit['run_id']]
+            panel.append('<li>'+_local(run['html_file'] or run['file'],audit['run_id'])+'<pre>'+
+                         esc(json.dumps({'口径分类':audit['convention_counts'],'衔接证据':audit['bridge_counts']},ensure_ascii=False,indent=2))+'</pre></li>')
         panel.append('</ul></section>')
         parts.insert(2,''.join(panel))
     if quarantined:

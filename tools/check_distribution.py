@@ -315,11 +315,18 @@ save_report(store,legacy)
 full=build_library(store,cards); cached=build_library_cached(store,cards)
 assert full=={k:v for k,v in cached.items() if k!='cache_stats'}
 assert full['outcome_counts']['input_integrity_unverified']==12
-print(json.dumps({'status':'passed','scope':'synthetic_installed_signal_execution_and_price_integrity_library_only','months':n,'execution_scenarios':15,'legacy_metrics_blocked':True}))
+from digalpha.china_basis import classify_returns,bridge_candidate
+codes,_,_=classify_returns([10,10.5],[1,1.1],[np.nan,(10.5/1.1)/10-1])
+assert codes.tolist()==[2]
+reference=np.array([18,20,22,24,26,28],float); source=reference/2; source[3:]/=12
+candidate=bridge_candidate(source,reference,3)
+assert candidate['status']=='candidate_only' and abs(candidate['post_segment_multiplier']-12)<1e-12
+assert not candidate['application_allowed']
+print(json.dumps({'status':'passed','scope':'synthetic_installed_signal_execution_price_integrity_and_basis_only','months':n,'execution_scenarios':15,'legacy_metrics_blocked':True,'basis_candidate_not_applied':True}))
 '''
         china=json.loads(_run(['-c',china_probe],cwd=work,env=environment))
         if china['status']!='passed': raise ValueError('Installed Chinese factor engineering check failed.')
-        for command in ('china-data-audit','china-price-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'):
+        for command in ('china-data-audit','china-price-audit','china-basis-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'):
             _run(['-m','digalpha',command,'--help'],cwd=work,env=environment)
         if _manifest(target)!=baseline:
             raise ValueError('Research commands changed the installed package.')

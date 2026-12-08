@@ -152,6 +152,7 @@ def parser():
     plan.add_argument('review_file')
     for name,help_text in [('china-data-audit','Read existing Chinese ZIP/CSV coverage; no extraction or network'),
                            ('china-price-audit','Check price normalization and reported return consistency before research'),
+                           ('china-basis-audit','Diagnose return conventions and reference overlap; never repair prices or approve research'),
                            ('china-amplitude-study','Run fixed Chinese amplitude-factor comparisons on existing local data'),
                            ('china-amplitude-replay','Recompute a Chinese amplitude report against its original external inputs'),
                            ('china-gap-audit','Diagnose endpoint gaps and cross-source quote presence offline; stdout only'),
@@ -163,7 +164,9 @@ def parser():
         if name.endswith('-replay'): china.add_argument('report',type=Path)
         else: china.add_argument('--universe',choices=['csi300','csi500'],default='csi500')
         if name.endswith('-study'): china.add_argument('--bootstrap-repeats',type=int,default=999)
-        if name=='china-price-audit': china.add_argument('--report',action='store_true',help='Save a small immutable audit and flag matching historical evidence')
+        if name in {'china-price-audit','china-basis-audit'}:
+            china.add_argument('--report',action='store_true',help='Save a small immutable diagnostic report')
+        if name=='china-basis-audit': china.add_argument('--reference-zip',type=Path,required=True)
     demo = commands.add_parser("demo", help="Offline in-memory synthetic engineering check")
     demo.add_argument("--days", type=int, default=1008)
     demo.add_argument("--assets", type=int, default=40)
@@ -342,7 +345,7 @@ def main(argv=None):
         if args.command=='research-feeds':
             from .research_feeds import FEEDS
             print(json.dumps({'feeds':FEEDS,'automatic_scheduling_enabled':None,'scheduling_owner':'External Windows Task Scheduler'},ensure_ascii=False,indent=2)); return 0
-        if args.command in {'china-data-audit','china-price-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'}:
+        if args.command in {'china-data-audit','china-price-audit','china-basis-audit','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'}:
             from .china_data import inspect_china_sources,load_china_inputs
             from .china_amplitude import protocol,definitions,run_china_amplitude
             from .network import network_policy
@@ -365,6 +368,15 @@ def main(argv=None):
                     if args.report: result['saved']=save_report(BoundedStore(args.store),record)
                     print(json.dumps(result,ensure_ascii=False,indent=2))
                     return 2 if record['status']=='blocked' else 0
+                if args.command=='china-basis-audit':
+                    from .china_basis import audit_return_basis
+                    code=implementation_digest()
+                    record=audit_return_basis(args.qlib_zip,args.context_root,args.reference_zip,args.universe)
+                    if implementation_digest()!=code: raise ValueError('Implementation changed during basis diagnosis.')
+                    record.update(engine_version=__version__,implementation_sha256=code)
+                    result=dict(record)
+                    if args.report: result['saved']=save_report(BoundedStore(args.store),record)
+                    print(json.dumps(result,ensure_ascii=False,indent=2)); return 0
                 old=None
                 runtime={'python':platform.python_version(),'numpy':np.__version__,'pandas':pd.__version__}
                 if args.command.endswith('-replay'):
@@ -932,7 +944,7 @@ def main(argv=None):
             record = draft_research(args.text.read_text(encoding="utf-8"), source, store, args.enable_llm)
             print(json.dumps({"kind": record["kind"], **save_report(store, record)}, indent=2))
         return 0
-    except (ValueError, RuntimeError, OSError) as exc:
+    except (ValueError, RuntimeError, OSError, zipfile.BadZipFile) as exc:
         print(f"digAlpha: {exc}", file=sys.stderr)
         if plan_record is not None and store is not None:
             try:

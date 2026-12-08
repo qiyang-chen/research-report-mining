@@ -76,6 +76,9 @@ def render_report(record: dict, catalog: dict | None = None) -> str:
     elif kind == 'china_price_integrity_audit':
         from .china_price_integrity import render_price_audit
         sections.append(render_price_audit(record))
+    elif kind == 'china_return_basis_audit':
+        from .china_basis import render_basis_audit
+        sections.append(render_basis_audit(record))
     elif kind == 'china_amplitude_study':
         from .china_amplitude import render_china
         sections.append(render_china(record))

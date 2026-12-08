@@ -87,6 +87,8 @@ def project_record(record, *, plan=False):
         p['data_audit']={'price_integrity':record.get('data_audit',{}).get('price_integrity')}
     elif kind == 'china_price_integrity_audit':
         p.update(_pick(record,('protocol','archive','status','scope','issue_count','reason_counts')))
+    elif kind == 'china_return_basis_audit':
+        p.update(_pick(record,('protocol','archive','reference_archive','research_admission','convention_counts','bridge_counts')))
     elif kind == 'study_inference_sensitivity_audit':
         p.update(_pick(record, ('source_run_id', 'source_reference', 'method_summary')))
         p['protocol'] = _pick(record['protocol'], ('primary_comparison', 'primary_method'))
