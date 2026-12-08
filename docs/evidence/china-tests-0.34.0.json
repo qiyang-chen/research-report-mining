@@ -1,6 +1,17 @@
 {
   "status": "passed",
-  "elapsed_seconds": 167.937,
-  "test_count": 529,
-  "network_attempts": 0
+  "elapsed_seconds": 157.554,
+  "test_count": 530,
+  "network_attempts": 0,
+  "prior_local_validation": {
+    "status": "passed",
+    "elapsed_seconds": 167.937,
+    "test_count": 529,
+    "network_attempts": 0
+  },
+  "ci_regression": {
+    "initial_run": "https://github.com/qiyang-chen/research-report-mining/actions/runs/48054112601",
+    "failure": "Test perturbed a date outside the diagnostic scope; local CSV round-trip differences masked the invalid test setup.",
+    "fix": "Preserve other rows as decimal text, scale an included symbol across the window, and verify outside-scope changes affect only the source identity."
+  }
 }

@@ -1,5 +1,6 @@
 from contextlib import redirect_stdout,redirect_stderr
 import copy
+import csv
 import io
 import json
 from pathlib import Path
@@ -160,12 +161,36 @@ class QuoteSourceTests(unittest.TestCase):
     def test_digest_covers_conflicts_beyond_bounded_examples(self):
         source,context,_=self.source(range_conflict=True)
         original_report=audit_quote_contract(source,context)
-        path=context/PRICE_FILE; frame=pd.read_csv(path,index_col=0)
-        frame.iloc[-1,-10]*=1.001; frame.to_csv(path)
+        path=context/PRICE_FILE
+        with path.open(newline='',encoding='utf-8') as stream: rows=list(csv.reader(stream))
+        self.assertIn(original_report['scope']['first'],rows[0])
+        self.assertIn(original_report['scope']['last'],rows[0])
+        symbol='SH'+rows[-1][0].split('.')[0]
+        self.assertNotIn(symbol,{row['symbol'] for row in original_report['examples']['range_disagreement']})
+        # Scale the final symbol's whole price series. This changes quotes inside
+        # the audited window while preserving return ratios and bounded examples.
+        # Keep every other row's decimal text intact: a pandas CSV round trip can
+        # otherwise change unrelated floats and make a broken test pass.
+        rows[-1][1:]=[str(float(value)*1.001) for value in rows[-1][1:]]
+        with path.open('w',newline='',encoding='utf-8') as stream: csv.writer(stream).writerows(rows)
         changed=audit_quote_contract(source,context)
         self.assertEqual(len(changed['examples']['range_disagreement']),8)
         self.assertEqual(original_report['examples'],changed['examples'])
         self.assertNotEqual(original_report['evidence_sha256'],changed['evidence_sha256'])
+
+    def test_out_of_scope_quote_changes_source_hash_but_not_diagnostic_digest(self):
+        source,context,_=self.source(range_conflict=True)
+        original_report=audit_quote_contract(source,context)
+        path=context/PRICE_FILE
+        with path.open(newline='',encoding='utf-8') as stream: rows=list(csv.reader(stream))
+        outside=[i for i,date in enumerate(rows[0][1:],1) if date>original_report['scope']['last']]
+        self.assertTrue(outside)
+        index=outside[0]; rows[-1][index]=str(float(rows[-1][index])*1.001)
+        with path.open('w',newline='',encoding='utf-8') as stream: csv.writer(stream).writerows(rows)
+        changed=audit_quote_contract(source,context)
+        self.assertNotEqual(original_report['context_references'][0]['sha256'],changed['context_references'][0]['sha256'])
+        self.assertEqual(original_report['evidence_sha256'],changed['evidence_sha256'])
+        self.assertEqual(original_report['examples'],changed['examples'])
 
     def test_cell_budget_precedes_large_csv_reads_and_zip_budget_is_enforced(self):
         source,context,_=self.source()
