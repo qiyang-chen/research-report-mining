@@ -172,6 +172,11 @@ def parser():
         if name in {'china-price-audit','china-basis-audit','china-quote-audit'}:
             china.add_argument('--report',action='store_true',help='Save a small immutable diagnostic report')
         if name=='china-basis-audit': china.add_argument('--reference-zip',type=Path,required=True)
+    for name in ('china-attribution', 'china-attribution-replay'):
+        attribution=commands.add_parser(name,help='Explain an existing complete-case study using fixed cross-sectional controls')
+        attribution.add_argument('report',type=Path)
+        attribution.add_argument('--qlib-zip',type=Path,required=True)
+        attribution.add_argument('--context-root',type=Path,required=True)
     demo = commands.add_parser("demo", help="Offline in-memory synthetic engineering check")
     demo.add_argument("--days", type=int, default=1008)
     demo.add_argument("--assets", type=int, default=40)
@@ -350,6 +355,12 @@ def main(argv=None):
         if args.command=='research-feeds':
             from .research_feeds import FEEDS
             print(json.dumps({'feeds':FEEDS,'automatic_scheduling_enabled':None,'scheduling_owner':'External Windows Task Scheduler'},ensure_ascii=False,indent=2)); return 0
+        if args.command in {'china-attribution','china-attribution-replay'}:
+            from .china_attribution import command
+            from .network import network_policy
+            with network_policy(False):
+                result=command(args.report,args.qlib_zip,args.context_root,args.store,replay=args.command.endswith('-replay'))
+            print(json.dumps(result,ensure_ascii=False,indent=2)); return 0
         if args.command in {'china-data-audit','china-price-audit','china-basis-audit','china-quote-audit','china-vwap-study','china-vwap-replay','china-complete-study','china-complete-replay','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'}:
             from .china_data import inspect_china_sources,load_china_inputs
             from .china_amplitude import protocol,definitions,run_china_amplitude

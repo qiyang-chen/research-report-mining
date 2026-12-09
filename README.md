@@ -2,7 +2,7 @@
 
 公开研究驱动的单机因子研究系统，包含美国公开组合研究和中国本地行情实验：**研究来源 → 明确公式 → 复现或代理实现 → 暴露与成本诊断 → 改良实验 → 复核 → 保留全部结果**。
 
-当前版本 **0.36.0**。传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
+当前版本 **0.37.0**。传统 NumPy/pandas 计算核心，LLM 默认关闭，不需要 API key。适合在有限存储下进行可追溯的研究；不包含下单功能，也不将历史探索结果直接认定为可交易 alpha。
 
 **中国数据检查更新：已有 Qlib 文件在 2020-09-28 出现集中价格归一化断点，0.30／0.31 的中国结果暂停用于收益与 IC 比较。** 新版先检查价格口径，未通过便停止实验；原报告保留，因子库显示阻塞原因。详见[价格完整性检查](docs/china_price_integrity.md)。此前的回放一致只证明计算可复现，不能证明价格口径正确。
 
@@ -13,6 +13,8 @@
 0.35.0 用本地公司行为与参考价格追查股份单位、差异化分红和分位取整，并新增[原生 VWAP 研究入口](docs/china_native_vwap.md)。它用原生复权收益和不受日内价格缩放影响的振幅，独立运行 VWAP 排序改写实验；原 Qlib 开盘价格链和旧阻塞结果不会被自动修复或解封。
 
 0.36.0 增加[完整样本评估](docs/china_complete_case.md)：利用现有 loopera 早盘收益，只评估信号及收益链条完整的股票月份；局部缺失不再阻塞整月。打分和原始分组先于结果筛选，报告覆盖率及条件样本 IC／组差，不生成事后筛样本的组合净值。
+
+0.37.0 增加[完整样本收益差诊断](docs/china_attribution.md)：先复核已有实验，再用固定的市值／行业及风格模型分解高低组差，比较相同月份上的改良前后差异。原信号和分组不变，只保存小型月度统计。
 
 ## 从空目录运行
 
@@ -58,6 +60,8 @@ python -B -m digalpha --store .digalpha-demo storage
 python -B -m digalpha china-data-audit --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
 python -B -m digalpha china-complete-study --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
 python -B -m digalpha china-complete-replay .digalpha\run-REPLACE.json --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
+python -B -m digalpha china-attribution .digalpha\run-COMPLETE.json --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
+python -B -m digalpha china-attribution-replay .digalpha\run-ATTRIBUTION.json --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
 python -B -m digalpha china-price-audit --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest --report
 python -B -m digalpha china-amplitude-study --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest
 python -B -m digalpha china-vwap-study --qlib-zip D:\existing-data\qlib.zip --context-root D:\existing-data\backtest

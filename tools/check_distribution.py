@@ -339,11 +339,17 @@ assert 'cash-dividend' in native_protocol(99)['cash_dividends']
 from digalpha.china_complete_case import protocol as complete_protocol,group_observation
 observed=group_observation(np.full(10,.1),np.r_[np.full(9,.02),np.nan],np.r_[np.ones(9,bool),False],complete_protocol(99),True)
 assert abs(observed['mean']-.02)<1e-12 and abs(observed['missing_weight']-.1)<1e-12
+from digalpha.china_attribution import fit_model,decompose
+f=np.random.default_rng(45).normal(size=(60,4)); size=np.exp(np.linspace(1,3,60)); industry=np.arange(60)%3+1
+status,fit=fit_model(f,size,industry,.01*np.sin(np.arange(60)), 'size_industry_styles')
+assert status['status']=='fitted'
+piece=decompose(np.r_[np.full(10,.1),np.zeros(40),np.full(10,-.1)],.01*np.sin(np.arange(60)),fit)
+assert abs(piece['raw_spread']-piece['modeled_spread']-piece['residual_spread'])<1e-12
 print(json.dumps({'status':'passed','scope':'synthetic_installed_signal_execution_and_source_contracts_only','months':n,'execution_scenarios':15,'legacy_metrics_blocked':True,'basis_candidate_not_applied':True,'quote_contract_conflict_detected':True}))
 '''
         china=json.loads(_run(['-c',china_probe],cwd=work,env=environment))
         if china['status']!='passed': raise ValueError('Installed Chinese factor engineering check failed.')
-        for command in ('china-data-audit','china-price-audit','china-basis-audit','china-quote-audit','china-vwap-study','china-vwap-replay','china-complete-study','china-complete-replay','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'):
+        for command in ('china-data-audit','china-price-audit','china-basis-audit','china-quote-audit','china-vwap-study','china-vwap-replay','china-complete-study','china-complete-replay','china-attribution','china-attribution-replay','china-amplitude-study','china-amplitude-replay','china-gap-audit','china-execution-study','china-execution-replay'):
             _run(['-m','digalpha',command,'--help'],cwd=work,env=environment)
         if _manifest(target)!=baseline:
             raise ValueError('Research commands changed the installed package.')

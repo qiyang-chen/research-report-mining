@@ -1,0 +1,2226 @@
+{
+  "version": "0.37.0",
+  "report": "run-20261209T003741Z-74e490fa.json",
+  "implementation_sha256": "0a58cfcaa5be74bc8b788c80b56ab708d8da432d287ba2a1269b5df4c2eb6973",
+  "source_reference": {
+    "file": "run-20261208T131533Z-6b01ed1c.json",
+    "sha256": "0ef8590885378dbea843f0f3d4f4874b21c8c2b8fc367760a7fb39709093f381",
+    "run_id": "run-20261208T131533Z-6b01ed1c"
+  },
+  "parent_science_reproduced": true,
+  "quality": {
+    "status": "descriptive_association_only",
+    "scheduled_months": 85,
+    "fitted_months": {
+      "size_industry": 80,
+      "size_industry_styles": 80
+    },
+    "promotion_allowed": false,
+    "execution_certified": false,
+    "causal_identification": false
+  },
+  "summary": {
+    "development": {
+      "size_industry": {
+        "amplitude": {
+          "raw_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.02342997744782929
+          },
+          "modeled_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0065415004954286924
+          },
+          "residual_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.016888476952400592
+          },
+          "size_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.004956435193219853
+          },
+          "industry_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0015850653022088457
+          },
+          "volatility_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.1340850241297116
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.12497814996265512
+          }
+        },
+        "ideal": {
+          "raw_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.011817881243859069
+          },
+          "modeled_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0017073844669530103
+          },
+          "residual_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.01011049677690606
+          },
+          "size_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.000875825404965244
+          },
+          "industry_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0008315590619877634
+          },
+          "volatility_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.05886629983417014
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.12076581650031926
+          }
+        },
+        "ideal_size_industry": {
+          "raw_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.013490402796497337
+          },
+          "modeled_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": -0.0013628621023683396
+          },
+          "residual_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.014853264898865678
+          },
+          "size_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": -0.00018624693989859067
+          },
+          "industry_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": -0.0011766151624697525
+          },
+          "volatility_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0569936732392792
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.12182548894122028
+          }
+        },
+        "ideal_controls": {
+          "raw_spread": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": 0.005317340759644131
+          },
+          "modeled_spread": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": -0.0010206158543268895
+          },
+          "residual_spread": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": 0.006337956613971019
+          },
+          "size_contribution": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": 0.0002813306368976268
+          },
+          "industry_contribution": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": -0.0013019464912245216
+          },
+          "volatility_contribution": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.03694517809006117
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": 0.12062036811976845
+          }
+        }
+      },
+      "size_industry_styles": {
+        "amplitude": {
+          "raw_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.02342997744782929
+          },
+          "modeled_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.023250500331447033
+          },
+          "residual_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0001794771163822554
+          },
+          "size_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.004152127978157784
+          },
+          "industry_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": -0.00436267380362884
+          },
+          "volatility_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.01531011906558164
+          },
+          "past_return_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.008150927091336455
+          },
+          "partial_rank_ic": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.04145022079639606
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.12497814996265512
+          }
+        },
+        "ideal": {
+          "raw_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.011817881243859069
+          },
+          "modeled_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.007558022459147282
+          },
+          "residual_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0042598587847117895
+          },
+          "size_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.001056463120554625
+          },
+          "industry_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0005685061127254824
+          },
+          "volatility_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.002829718223115439
+          },
+          "past_return_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.0031033350027517338
+          },
+          "partial_rank_ic": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.03420667864884932
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.12076581650031926
+          }
+        },
+        "ideal_size_industry": {
+          "raw_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.013490402796497337
+          },
+          "modeled_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.004598738495110923
+          },
+          "residual_spread": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.008891664301386415
+          },
+          "size_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": -0.0002978797462831526
+          },
+          "industry_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": -0.0012414764924506196
+          },
+          "volatility_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.002951466613088039
+          },
+          "past_return_contribution": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.003186628120756655
+          },
+          "partial_rank_ic": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.03152803663906285
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.12182548894122028
+          }
+        },
+        "ideal_controls": {
+          "raw_spread": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": 0.005317340759644131
+          },
+          "modeled_spread": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": -0.001080347738162746
+          },
+          "residual_spread": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": 0.006397688497806874
+          },
+          "size_contribution": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": 0.0001563564607567985
+          },
+          "industry_contribution": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": -0.00142209513535208
+          },
+          "volatility_contribution": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": 0.00016951091330344448
+          },
+          "past_return_contribution": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": 1.588002312908833e-05
+          },
+          "partial_rank_ic": {
+            "periods": 23,
+            "observed_periods": 19,
+            "missing_periods": 4,
+            "mean": 0.032910137877448016
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 23,
+            "observed_periods": 18,
+            "missing_periods": 5,
+            "mean": 0.12062036811976845
+          }
+        }
+      }
+    },
+    "historical_evaluation": {
+      "size_industry": {
+        "amplitude": {
+          "raw_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0055003885545489295
+          },
+          "modeled_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.003140810760961596
+          },
+          "residual_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.002359577793587334
+          },
+          "size_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0012066110835995626
+          },
+          "industry_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.001934199677362033
+          },
+          "volatility_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.03650718944609393
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.12473386499995447
+          }
+        },
+        "ideal": {
+          "raw_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.007280756614167463
+          },
+          "modeled_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0024952782012467845
+          },
+          "residual_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.004785478412920679
+          },
+          "size_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0005768287197838529
+          },
+          "industry_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0019184494814629312
+          },
+          "volatility_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.034680856709394935
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.11577338654967154
+          }
+        },
+        "ideal_size_industry": {
+          "raw_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.005125132508781494
+          },
+          "modeled_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0002591828576129425
+          },
+          "residual_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.005384315366394437
+          },
+          "size_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 8.149197858405085e-05
+          },
+          "industry_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0003406748361969946
+          },
+          "volatility_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.03760139998114646
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.11545619960410938
+          }
+        },
+        "ideal_controls": {
+          "raw_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.006263411921514156
+          },
+          "modeled_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0006363294871705893
+          },
+          "residual_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.005627082434343565
+          },
+          "size_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.00011569791100579364
+          },
+          "industry_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0005206315761647962
+          },
+          "volatility_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.030805814485377565
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.11598252348653258
+          }
+        }
+      },
+      "size_industry_styles": {
+        "amplitude": {
+          "raw_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0055003885545489295
+          },
+          "modeled_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0026599377390729337
+          },
+          "residual_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0028404508154759975
+          },
+          "size_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0008866971320361459
+          },
+          "industry_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0021559925044027325
+          },
+          "volatility_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.004232068648632908
+          },
+          "past_return_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0038493167512669633
+          },
+          "partial_rank_ic": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.00443911810380809
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.12473386499995447
+          }
+        },
+        "ideal": {
+          "raw_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.007280756614167463
+          },
+          "modeled_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0015231331597168629
+          },
+          "residual_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.005757623454450601
+          },
+          "size_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0005877563767822421
+          },
+          "industry_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.001858157744274836
+          },
+          "volatility_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0012918356632256327
+          },
+          "past_return_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0022146166245658487
+          },
+          "partial_rank_ic": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.03481577414001014
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.11577338654967154
+          }
+        },
+        "ideal_size_industry": {
+          "raw_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.005125132508781494
+          },
+          "modeled_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.001159299895838312
+          },
+          "residual_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.006284432404619806
+          },
+          "size_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 3.599483303906888e-05
+          },
+          "industry_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0002537135913002189
+          },
+          "volatility_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0009698361047888095
+          },
+          "past_return_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -0.0019114172423659714
+          },
+          "partial_rank_ic": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.03737653627582958
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.11545619960410938
+          }
+        },
+        "ideal_controls": {
+          "raw_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.006263411921514156
+          },
+          "modeled_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0005923325124751625
+          },
+          "residual_spread": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.005671079409038992
+          },
+          "size_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 5.3456766864145615e-05
+          },
+          "industry_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.0006402754262809563
+          },
+          "volatility_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -2.94647243291073e-05
+          },
+          "past_return_contribution": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": -7.193495634083113e-05
+          },
+          "partial_rank_ic": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.033317320863526234
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 40,
+            "observed_periods": 39,
+            "missing_periods": 1,
+            "mean": 0.11598252348653258
+          }
+        }
+      }
+    },
+    "post_publication": {
+      "size_industry": {
+        "amplitude": {
+          "raw_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.006087080551469612
+          },
+          "modeled_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.005348920588551471
+          },
+          "residual_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0007381599629181422
+          },
+          "size_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0024379074968953877
+          },
+          "industry_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0029110130916560843
+          },
+          "volatility_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.07106451401537116
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.1300617825731797
+          }
+        },
+        "ideal": {
+          "raw_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.002301997233581525
+          },
+          "modeled_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -7.689014279348245e-05
+          },
+          "residual_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.002378887376375006
+          },
+          "size_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0010067995420607742
+          },
+          "industry_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.001083689684854259
+          },
+          "volatility_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.015877992405386447
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.11872301933298539
+          }
+        },
+        "ideal_size_industry": {
+          "raw_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.002857406866479665
+          },
+          "modeled_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0012621583903293368
+          },
+          "residual_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.004119565256809
+          },
+          "size_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0001715349373178912
+          },
+          "industry_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.001090623453011447
+          },
+          "volatility_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.01778316275690093
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.12321017963949527
+          }
+        },
+        "ideal_controls": {
+          "raw_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.003592952858173912
+          },
+          "modeled_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.00077191004873168
+          },
+          "residual_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.00436486290690559
+          },
+          "size_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0003132435414564499
+          },
+          "industry_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0004586665072752296
+          },
+          "volatility_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.010479512141360295
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.11905030608337543
+          }
+        }
+      },
+      "size_industry_styles": {
+        "amplitude": {
+          "raw_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.006087080551469612
+          },
+          "modeled_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.004297552773082069
+          },
+          "residual_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.001789527778387541
+          },
+          "size_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.002275263630017102
+          },
+          "industry_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0031780557007649968
+          },
+          "volatility_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0018790758382744527
+          },
+          "past_return_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0007233092805744265
+          },
+          "partial_rank_ic": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.052647163896826936
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.1300617825731797
+          }
+        },
+        "ideal": {
+          "raw_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.002301997233581525
+          },
+          "modeled_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0008699482707914843
+          },
+          "residual_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0031719455043730093
+          },
+          "size_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0007227851656380281
+          },
+          "industry_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0007706495800585294
+          },
+          "volatility_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0015193174852875585
+          },
+          "past_return_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.000697233628916572
+          },
+          "partial_rank_ic": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.006061536904315639
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.11872301933298539
+          }
+        },
+        "ideal_size_industry": {
+          "raw_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.002857406866479665
+          },
+          "modeled_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0017526211099470007
+          },
+          "residual_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.004610027976426664
+          },
+          "size_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.00012562483408600983
+          },
+          "industry_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0010842638902292653
+          },
+          "volatility_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0009055611191094677
+          },
+          "past_return_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.0003628287334777382
+          },
+          "partial_rank_ic": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.007755529235360622
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.12321017963949527
+          }
+        },
+        "ideal_controls": {
+          "raw_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.003592952858173912
+          },
+          "modeled_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0004752447865876427
+          },
+          "residual_spread": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.004068197644761552
+          },
+          "size_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.00025592146408280804
+          },
+          "industry_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": -0.0003367891724599386
+          },
+          "volatility_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 9.919137816813157e-05
+          },
+          "past_return_contribution": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 1.827447178697178e-05
+          },
+          "partial_rank_ic": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.00888302141039526
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 22,
+            "observed_periods": 22,
+            "missing_periods": 0,
+            "mean": 0.11905030608337543
+          }
+        }
+      }
+    },
+    "all": {
+      "size_industry": {
+        "amplitude": {
+          "raw_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.004557127375170997
+          },
+          "modeled_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.001493414283547191
+          },
+          "residual_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.003063713091623805
+          },
+          "size_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.00125935501678116
+          },
+          "industry_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.00023405926676603304
+          },
+          "volatility_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.06918518944000436
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.12625706001123282
+          }
+        },
+        "ideal": {
+          "raw_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.006989164884058087
+          },
+          "modeled_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.00160080714474094
+          },
+          "residual_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.005388357739317147
+          },
+          "size_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0007660824086405867
+          },
+          "industry_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0008347247361003519
+          },
+          "volatility_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.03525411176792672
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.11777023767836167
+          }
+        },
+        "ideal_size_industry": {
+          "raw_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.006488259650481004
+          },
+          "modeled_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": -0.0007971249497393578
+          },
+          "residual_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.007285384600220361
+          },
+          "size_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": -5.167841642861059e-05
+          },
+          "industry_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": -0.000745446533310749
+          },
+          "volatility_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.03675704964328546
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.11910125033140431
+          }
+        },
+        "ideal_controls": {
+          "raw_spread": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": 0.005304179259398384
+          },
+          "modeled_spread": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": -0.00013337033481427833
+          },
+          "residual_spread": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": 0.005437549594212663
+          },
+          "size_contribution": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": 3.398496305495364e-05
+          },
+          "industry_contribution": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": -0.00016735529786923278
+          },
+          "volatility_contribution": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": 0.0
+          },
+          "past_return_contribution": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": 0.0
+          },
+          "partial_rank_ic": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.026674180196885167
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": 0.1178935667843653
+          }
+        }
+      },
+      "size_industry_styles": {
+        "amplitude": {
+          "raw_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.004557127375170997
+          },
+          "modeled_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.005407101193518184
+          },
+          "residual_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": -0.000849973818347189
+          },
+          "size_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0011795630411995557
+          },
+          "industry_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": -0.0012132160565478073
+          },
+          "volatility_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.005182540888758707
+          },
+          "past_return_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.00025821332010773045
+          },
+          "partial_rank_ic": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.026486467586377915
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.12625706001123282
+          }
+        },
+        "ideal": {
+          "raw_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.006989164884058087
+          },
+          "modeled_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0022983219749417904
+          },
+          "residual_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.004690842909116295
+          },
+          "size_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0007362071453635242
+          },
+          "industry_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0008289434675901889
+          },
+          "volatility_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.000884015655358334
+          },
+          "past_return_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": -0.00015084429337025723
+          },
+          "partial_rank_ic": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.026763698721043457
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.11777023767836167
+          }
+        },
+        "ideal_size_industry": {
+          "raw_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.006488259650481004
+          },
+          "modeled_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 4.5070888132242236e-05
+          },
+          "residual_spread": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.006443188762348761
+          },
+          "size_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": -8.77457880093554e-05
+          },
+          "industry_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": -0.0007167086125289268
+          },
+          "volatility_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.0009247391139378502
+          },
+          "past_return_contribution": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": -7.52138252673275e-05
+          },
+          "partial_rank_ic": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.027841740675968518
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.11910125033140431
+          }
+        },
+        "ideal_controls": {
+          "raw_spread": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": 0.005304179259398384
+          },
+          "modeled_spread": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": -8.608451399147137e-05
+          },
+          "residual_spread": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": 0.005390263773389856
+          },
+          "size_contribution": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": -9.253696310097778e-06
+          },
+          "industry_contribution": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": -0.00010172572918352912
+          },
+          "volatility_contribution": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": 5.169977861171785e-05
+          },
+          "past_return_contribution": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": -2.6804867109562595e-05
+          },
+          "partial_rank_ic": {
+            "periods": 85,
+            "observed_periods": 80,
+            "missing_periods": 5,
+            "mean": 0.026501182554721642
+          },
+          "top5_absolute_contribution_fraction": {
+            "periods": 85,
+            "observed_periods": 79,
+            "missing_periods": 6,
+            "mean": 0.1178935667843653
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "development": {
+      "size_industry": [
+        {
+          "candidates": [
+            "ideal",
+            "amplitude"
+          ],
+          "scheduled_months": 23,
+          "joint_months": 19,
+          "missing_months": 4,
+          "joint_calendar_sha256": "afdc249628abcf9f4c42eaf2797a9043af88df09ab3686dd505695d7d3ae117b",
+          "raw_spread_difference": -0.011612096203970218,
+          "modeled_spread_difference": -0.004834116028475683,
+          "residual_spread_difference": -0.006777980175494533
+        },
+        {
+          "candidates": [
+            "ideal_size_industry",
+            "ideal"
+          ],
+          "scheduled_months": 23,
+          "joint_months": 19,
+          "missing_months": 4,
+          "joint_calendar_sha256": "afdc249628abcf9f4c42eaf2797a9043af88df09ab3686dd505695d7d3ae117b",
+          "raw_spread_difference": 0.0016725215526382676,
+          "modeled_spread_difference": -0.003070246569321349,
+          "residual_spread_difference": 0.004742768121959617
+        },
+        {
+          "candidates": [
+            "ideal_controls",
+            "ideal_size_industry"
+          ],
+          "scheduled_months": 23,
+          "joint_months": 18,
+          "missing_months": 5,
+          "joint_calendar_sha256": "5f771da5b2bde744d2b2c8ae72434346f18720bb97d2a9bf2467a2a824b4c12e",
+          "raw_spread_difference": -0.004016195918518046,
+          "modeled_spread_difference": 0.0004886848422691683,
+          "residual_spread_difference": -0.0045048807607872155
+        }
+      ],
+      "size_industry_styles": [
+        {
+          "candidates": [
+            "ideal",
+            "amplitude"
+          ],
+          "scheduled_months": 23,
+          "joint_months": 19,
+          "missing_months": 4,
+          "joint_calendar_sha256": "afdc249628abcf9f4c42eaf2797a9043af88df09ab3686dd505695d7d3ae117b",
+          "raw_spread_difference": -0.011612096203970218,
+          "modeled_spread_difference": -0.01569247787229975,
+          "residual_spread_difference": 0.004080381668329533
+        },
+        {
+          "candidates": [
+            "ideal_size_industry",
+            "ideal"
+          ],
+          "scheduled_months": 23,
+          "joint_months": 19,
+          "missing_months": 4,
+          "joint_calendar_sha256": "afdc249628abcf9f4c42eaf2797a9043af88df09ab3686dd505695d7d3ae117b",
+          "raw_spread_difference": 0.0016725215526382676,
+          "modeled_spread_difference": -0.0029592839640363577,
+          "residual_spread_difference": 0.004631805516674626
+        },
+        {
+          "candidates": [
+            "ideal_controls",
+            "ideal_size_industry"
+          ],
+          "scheduled_months": 23,
+          "joint_months": 18,
+          "missing_months": 5,
+          "joint_calendar_sha256": "5f771da5b2bde744d2b2c8ae72434346f18720bb97d2a9bf2467a2a824b4c12e",
+          "raw_spread_difference": -0.004016195918518046,
+          "modeled_spread_difference": -0.0030718272680132267,
+          "residual_spread_difference": -0.0009443686505048236
+        }
+      ]
+    },
+    "historical_evaluation": {
+      "size_industry": [
+        {
+          "candidates": [
+            "ideal",
+            "amplitude"
+          ],
+          "scheduled_months": 40,
+          "joint_months": 39,
+          "missing_months": 1,
+          "joint_calendar_sha256": "cab710a265d57512bb536c6ace1de6a4204a27a7262c1b9e39e6cc0806b41a8a",
+          "raw_spread_difference": 0.012781145168716389,
+          "modeled_spread_difference": 0.005636088962208382,
+          "residual_spread_difference": 0.007145056206508013
+        },
+        {
+          "candidates": [
+            "ideal_size_industry",
+            "ideal"
+          ],
+          "scheduled_months": 40,
+          "joint_months": 39,
+          "missing_months": 1,
+          "joint_calendar_sha256": "cab710a265d57512bb536c6ace1de6a4204a27a7262c1b9e39e6cc0806b41a8a",
+          "raw_spread_difference": -0.002155624105385969,
+          "modeled_spread_difference": -0.002754461058859728,
+          "residual_spread_difference": 0.0005988369534737591
+        },
+        {
+          "candidates": [
+            "ideal_controls",
+            "ideal_size_industry"
+          ],
+          "scheduled_months": 40,
+          "joint_months": 39,
+          "missing_months": 1,
+          "joint_calendar_sha256": "cab710a265d57512bb536c6ace1de6a4204a27a7262c1b9e39e6cc0806b41a8a",
+          "raw_spread_difference": 0.001138279412732661,
+          "modeled_spread_difference": 0.000895512344783532,
+          "residual_spread_difference": 0.00024276706794912803
+        }
+      ],
+      "size_industry_styles": [
+        {
+          "candidates": [
+            "ideal",
+            "amplitude"
+          ],
+          "scheduled_months": 40,
+          "joint_months": 39,
+          "missing_months": 1,
+          "joint_calendar_sha256": "cab710a265d57512bb536c6ace1de6a4204a27a7262c1b9e39e6cc0806b41a8a",
+          "raw_spread_difference": 0.012781145168716389,
+          "modeled_spread_difference": 0.004183070898789794,
+          "residual_spread_difference": 0.008598074269926597
+        },
+        {
+          "candidates": [
+            "ideal_size_industry",
+            "ideal"
+          ],
+          "scheduled_months": 40,
+          "joint_months": 39,
+          "missing_months": 1,
+          "joint_calendar_sha256": "cab710a265d57512bb536c6ace1de6a4204a27a7262c1b9e39e6cc0806b41a8a",
+          "raw_spread_difference": -0.002155624105385969,
+          "modeled_spread_difference": -0.0026824330555551743,
+          "residual_spread_difference": 0.0005268089501692048
+        },
+        {
+          "candidates": [
+            "ideal_controls",
+            "ideal_size_industry"
+          ],
+          "scheduled_months": 40,
+          "joint_months": 39,
+          "missing_months": 1,
+          "joint_calendar_sha256": "cab710a265d57512bb536c6ace1de6a4204a27a7262c1b9e39e6cc0806b41a8a",
+          "raw_spread_difference": 0.001138279412732661,
+          "modeled_spread_difference": 0.0017516324083134739,
+          "residual_spread_difference": -0.0006133529955808144
+        }
+      ]
+    },
+    "post_publication": {
+      "size_industry": [
+        {
+          "candidates": [
+            "ideal",
+            "amplitude"
+          ],
+          "scheduled_months": 22,
+          "joint_months": 22,
+          "missing_months": 0,
+          "joint_calendar_sha256": "731cdfab4a5802ce1566133ef6b3a0a9b5dd4c4acb9da9af36733e372d53911c",
+          "raw_spread_difference": -0.0037850833178880855,
+          "modeled_spread_difference": -0.005425810731344954,
+          "residual_spread_difference": 0.0016407274134568634
+        },
+        {
+          "candidates": [
+            "ideal_size_industry",
+            "ideal"
+          ],
+          "scheduled_months": 22,
+          "joint_months": 22,
+          "missing_months": 0,
+          "joint_calendar_sha256": "731cdfab4a5802ce1566133ef6b3a0a9b5dd4c4acb9da9af36733e372d53911c",
+          "raw_spread_difference": 0.0005554096328981398,
+          "modeled_spread_difference": -0.001185268247535854,
+          "residual_spread_difference": 0.0017406778804339932
+        },
+        {
+          "candidates": [
+            "ideal_controls",
+            "ideal_size_industry"
+          ],
+          "scheduled_months": 22,
+          "joint_months": 22,
+          "missing_months": 0,
+          "joint_calendar_sha256": "731cdfab4a5802ce1566133ef6b3a0a9b5dd4c4acb9da9af36733e372d53911c",
+          "raw_spread_difference": 0.0007355459916942469,
+          "modeled_spread_difference": 0.0004902483415976569,
+          "residual_spread_difference": 0.0002452976500965916
+        }
+      ],
+      "size_industry_styles": [
+        {
+          "candidates": [
+            "ideal",
+            "amplitude"
+          ],
+          "scheduled_months": 22,
+          "joint_months": 22,
+          "missing_months": 0,
+          "joint_calendar_sha256": "731cdfab4a5802ce1566133ef6b3a0a9b5dd4c4acb9da9af36733e372d53911c",
+          "raw_spread_difference": -0.0037850833178880855,
+          "modeled_spread_difference": -0.005167501043873555,
+          "residual_spread_difference": 0.0013824177259854679
+        },
+        {
+          "candidates": [
+            "ideal_size_industry",
+            "ideal"
+          ],
+          "scheduled_months": 22,
+          "joint_months": 22,
+          "missing_months": 0,
+          "joint_calendar_sha256": "731cdfab4a5802ce1566133ef6b3a0a9b5dd4c4acb9da9af36733e372d53911c",
+          "raw_spread_difference": 0.0005554096328981398,
+          "modeled_spread_difference": -0.0008826728391555155,
+          "residual_spread_difference": 0.0014380824720536549
+        },
+        {
+          "candidates": [
+            "ideal_controls",
+            "ideal_size_industry"
+          ],
+          "scheduled_months": 22,
+          "joint_months": 22,
+          "missing_months": 0,
+          "joint_calendar_sha256": "731cdfab4a5802ce1566133ef6b3a0a9b5dd4c4acb9da9af36733e372d53911c",
+          "raw_spread_difference": 0.0007355459916942469,
+          "modeled_spread_difference": 0.0012773763233593582,
+          "residual_spread_difference": -0.0005418303316651123
+        }
+      ]
+    },
+    "all": {
+      "size_industry": [
+        {
+          "candidates": [
+            "ideal",
+            "amplitude"
+          ],
+          "scheduled_months": 85,
+          "joint_months": 80,
+          "missing_months": 5,
+          "joint_calendar_sha256": "c5ce3488711d8bee4f2d5aab417e4fe8bf503cec43cc594c14ec13ed94f6a790",
+          "raw_spread_difference": 0.00243203750888709,
+          "modeled_spread_difference": 0.0001073928611937485,
+          "residual_spread_difference": 0.0023246446476933432
+        },
+        {
+          "candidates": [
+            "ideal_size_industry",
+            "ideal"
+          ],
+          "scheduled_months": 85,
+          "joint_months": 80,
+          "missing_months": 5,
+          "joint_calendar_sha256": "c5ce3488711d8bee4f2d5aab417e4fe8bf503cec43cc594c14ec13ed94f6a790",
+          "raw_spread_difference": -0.0005009052335770824,
+          "modeled_spread_difference": -0.002397932094480298,
+          "residual_spread_difference": 0.001897026860903215
+        },
+        {
+          "candidates": [
+            "ideal_controls",
+            "ideal_size_industry"
+          ],
+          "scheduled_months": 85,
+          "joint_months": 79,
+          "missing_months": 6,
+          "joint_calendar_sha256": "7d686fa9243539b593efcef01b0fc1d5e0599bc4cfb87c333ac44ff5884dc28e",
+          "raw_spread_difference": -0.00014831161543642574,
+          "modeled_spread_difference": 0.0006899591407917875,
+          "residual_spread_difference": -0.0008382707562282138
+        }
+      ],
+      "size_industry_styles": [
+        {
+          "candidates": [
+            "ideal",
+            "amplitude"
+          ],
+          "scheduled_months": 85,
+          "joint_months": 80,
+          "missing_months": 5,
+          "joint_calendar_sha256": "c5ce3488711d8bee4f2d5aab417e4fe8bf503cec43cc594c14ec13ed94f6a790",
+          "raw_spread_difference": 0.00243203750888709,
+          "modeled_spread_difference": -0.003108779218576393,
+          "residual_spread_difference": 0.005540816727463485
+        },
+        {
+          "candidates": [
+            "ideal_size_industry",
+            "ideal"
+          ],
+          "scheduled_months": 85,
+          "joint_months": 80,
+          "missing_months": 5,
+          "joint_calendar_sha256": "c5ce3488711d8bee4f2d5aab417e4fe8bf503cec43cc594c14ec13ed94f6a790",
+          "raw_spread_difference": -0.0005009052335770824,
+          "modeled_spread_difference": -0.0022532510868095495,
+          "residual_spread_difference": 0.0017523458532324667
+        },
+        {
+          "candidates": [
+            "ideal_controls",
+            "ideal_size_industry"
+          ],
+          "scheduled_months": 85,
+          "joint_months": 79,
+          "missing_months": 6,
+          "joint_calendar_sha256": "7d686fa9243539b593efcef01b0fc1d5e0599bc4cfb87c333ac44ff5884dc28e",
+          "raw_spread_difference": -0.00014831161543642574,
+          "modeled_spread_difference": 0.0005205449647328262,
+          "residual_spread_difference": -0.0006688565801692538
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 32.22894100000849,
+  "replay": {
+    "status": "matched",
+    "parent_science_reproduced": true,
+    "signal_sha256": "d370031187f0ac8fb98520ee31f8d622ba727ec49212c9862de541a9d7e2916e",
+    "network_calls": 0,
+    "raw_data_copied_bytes": 0,
+    "seconds": 26.20830230001593
+  },
+  "library": {
+    "entries": 257,
+    "evidence": 688,
+    "outcome_counts": {
+      "descriptive_reference": 44,
+      "development_only": 110,
+      "diagnostic_only": 52,
+      "exploratory_positive_joint_interval": 21,
+      "failed_bankruptcy": 1,
+      "historical_proxy_unconfirmed": 36,
+      "improvement_unconfirmed": 236,
+      "input_integrity_blocked": 120,
+      "synthetic_only": 59,
+      "unreviewed_research_lead": 9
+    },
+    "full_cold_warm_cache_identical": true
+  },
+  "storage": {
+    "before_bytes": 32803094,
+    "after_bytes": 33279955,
+    "growth_bytes": 476861,
+    "remaining_bytes": 274477
+  },
+  "preservation": {
+    "old_files_checked": 395,
+    "changed_old_files": [],
+    "exclusions": [
+      "library-cache.json",
+      "library.html",
+      "research-poll-state.json"
+    ],
+    "transient_leases_excluded": true,
+    "only_derived_cache_and_view_rebuilt": true
+  },
+  "local_structure_status": "healthy",
+  "llm_calls": 0,
+  "network_attempts": 0,
+  "raw_data_copied_bytes": 0,
+  "timing_scope": "Local observations with concurrent verification, not a benchmark."
+}

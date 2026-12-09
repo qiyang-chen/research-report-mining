@@ -368,6 +368,25 @@ def build_library(store, cards, *, reader=None):
                             observed_months=s['returns']['observed_periods'],missing_months=s['returns']['missing_periods'],
                             observed_mean=s['returns']['mean'],long_excess_mean=s['excess_vs_same_cost_reference']['mean'],
                             execution_scope='conditional_restriction_timing_unverified',is_new_market_validation=False)
+        elif kind == 'china_complete_case_attribution':
+            from .china_attribution import validate_summary,read_parent,MODELS
+            validate_summary(record)
+            parent,_=read_parent(store.root/record['source_reference']['file'],record['source_reference'])
+            if any(record.get(key)!=parent.get(key) for key in ('universe','candidate_definitions','source','data_identity','signal_sha256','outcome_sample_sha256')):
+                raise ValueError('Attribution identity differs from parent study.')
+            source_catalog[record['source']['id']]=record['source']
+            synthetic=record.get('data_kind')=='synthetic' or identity.get('research_domain')=='synthetic'
+            for name,spec in record['candidate_definitions'].items():
+                target=entry(('synthetic.' if synthetic else '')+'cn.'+record['universe']+'.vwap_complete_case',name)
+                version=definition(target,spec)
+                for phase in ('development','historical_evaluation','post_publication'):
+                    for model in MODELS:
+                        s=record['summary'][phase][model][name]
+                        add(target,run_id,phase,'synthetic_only' if synthetic else 'diagnostic_only',definition_sha256=version,
+                            model=model,source_run_id=record['source_reference']['run_id'],
+                            partial_rank_ic_mean=s['partial_rank_ic']['mean'],residual_spread_mean=s['residual_spread']['mean'],
+                            observed_months=s['raw_spread']['observed_periods'],missing_months=s['raw_spread']['missing_periods'],
+                            execution_scope='same_period_descriptive_association_not_causal_alpha',is_new_market_validation=False)
         elif kind == 'china_complete_case_study':
             from .china_complete_case import validate_complete_summary
             validate_complete_summary(record)

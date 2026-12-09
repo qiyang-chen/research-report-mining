@@ -1,0 +1,10 @@
+{
+  "version": "0.37.0",
+  "implementation_sha256": "0a58cfcaa5be74bc8b788c80b56ab708d8da432d287ba2a1269b5df4c2eb6973",
+  "status": "passed",
+  "tests": 574,
+  "seconds": 171.907,
+  "return_code": 0,
+  "transcript_sha256": "079e2c7db91ef83ad9c780065c8621db7d66105f5592cd2b9a669de2a95116f0",
+  "network_policy": "Python network audit events denied; attempted accesses fail the suite."
+}
