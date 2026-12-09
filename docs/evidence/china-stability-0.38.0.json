@@ -1,0 +1,740 @@
+{
+  "version": "0.38.0",
+  "report": "run-20261209T010548Z-e6a26bb0.json",
+  "implementation_sha256": "3bef7a17240be7811d7443bbce765170d601e1f583104fc95c8267c669bb4ebd",
+  "source_reference": {
+    "file": "run-20261209T003741Z-74e490fa.json",
+    "run_id": "run-20261209T003741Z-74e490fa",
+    "sha256": "f0e43266ee50fe660dc6c5f9e7f3e2eac0db5552988d65289041e0f65820ae5e"
+  },
+  "complete_source_reference": {
+    "file": "run-20261208T131533Z-6b01ed1c.json",
+    "sha256": "0ef8590885378dbea843f0f3d4f4874b21c8c2b8fc367760a7fb39709093f381",
+    "run_id": "run-20261208T131533Z-6b01ed1c"
+  },
+  "input_audit": {
+    "monthly_book_rows_checked": 680,
+    "aggregate_fields_checked": 1368,
+    "market_prices_reverified": false,
+    "regression_models_refitted": false,
+    "source_report_bytes": 687596,
+    "source_report_count": 2,
+    "market_data_files_opened": 0,
+    "market_data_bytes_read": 0
+  },
+  "quality": {
+    "status": "descriptive_stability_only",
+    "promotion_allowed": false,
+    "execution_certified": false,
+    "new_market_validation": false
+  },
+  "post_publication": [
+    {
+      "candidates": [
+        "ideal",
+        "amplitude"
+      ],
+      "planned_months": 22,
+      "joint_months": 22,
+      "missing_months": 0,
+      "joint_calendar_sha256": "731cdfab4a5802ce1566133ef6b3a0a9b5dd4c4acb9da9af36733e372d53911c",
+      "metrics": {
+        "raw_difference": {
+          "planned_months": 22,
+          "observed_months": 22,
+          "missing_months": 0,
+          "mean": -0.003785083317888086,
+          "median": 0.000487562147815322,
+          "positive_months": 11,
+          "negative_months": 11,
+          "zero_months": 0,
+          "positive_fraction": 0.5,
+          "annual": [
+            {
+              "signal_year": "2020",
+              "planned_months": 8,
+              "observed_months": 8,
+              "partial_calendar_year": true,
+              "mean": 0.020193761587697905,
+              "positive_months": 5,
+              "leave_year_out_months": 14,
+              "leave_year_out_mean": -0.017487280406794366
+            },
+            {
+              "signal_year": "2021",
+              "planned_months": 12,
+              "observed_months": 12,
+              "partial_calendar_year": false,
+              "mean": -0.0147455005449413,
+              "positive_months": 5,
+              "leave_year_out_months": 10,
+              "leave_year_out_mean": 0.009367417354575771
+            },
+            {
+              "signal_year": "2022",
+              "planned_months": 2,
+              "observed_months": 2,
+              "partial_calendar_year": true,
+              "mean": -0.03393795957791276,
+              "positive_months": 1,
+              "leave_year_out_months": 20,
+              "leave_year_out_mean": -0.0007697956918856183
+            }
+          ],
+          "omit_best_month": {
+            "removed_months": [
+              "2020-11-30"
+            ],
+            "remaining_months": 21,
+            "mean": -0.010399550630101326
+          },
+          "omit_worst_month": {
+            "removed_months": [
+              "2021-02-26"
+            ],
+            "remaining_months": 21,
+            "mean": 0.002058387129532277
+          },
+          "omit_top3_absolute_months_including_ties": {
+            "removed_months": [
+              "2020-11-30",
+              "2021-02-26",
+              "2021-03-31"
+            ],
+            "remaining_months": 19,
+            "mean": -0.011482375163251355
+          },
+          "top3_absolute_contribution_fraction": 0.35892895933671515
+        },
+        "size_industry_residual_difference": {
+          "planned_months": 22,
+          "observed_months": 22,
+          "missing_months": 0,
+          "mean": 0.0016407274134568634,
+          "median": -0.00204958469500746,
+          "positive_months": 11,
+          "negative_months": 11,
+          "zero_months": 0,
+          "positive_fraction": 0.5,
+          "annual": [
+            {
+              "signal_year": "2020",
+              "planned_months": 8,
+              "observed_months": 8,
+              "partial_calendar_year": true,
+              "mean": 0.012489194329220138,
+              "positive_months": 5,
+              "leave_year_out_months": 14,
+              "leave_year_out_mean": -0.0045583965384078644
+            },
+            {
+              "signal_year": "2021",
+              "planned_months": 12,
+              "observed_months": 12,
+              "partial_calendar_year": false,
+              "mean": -0.004648423645273606,
+              "positive_months": 5,
+              "leave_year_out_months": 10,
+              "leave_year_out_mean": 0.009187708683933427
+            },
+            {
+              "signal_year": "2022",
+              "planned_months": 2,
+              "observed_months": 2,
+              "partial_calendar_year": true,
+              "mean": -0.004018233897213416,
+              "positive_months": 1,
+              "leave_year_out_months": 20,
+              "leave_year_out_mean": 0.0022066235445238917
+            }
+          ],
+          "omit_best_month": {
+            "removed_months": [
+              "2020-11-30"
+            ],
+            "remaining_months": 21,
+            "mean": -0.0013857478205119675
+          },
+          "omit_worst_month": {
+            "removed_months": [
+              "2021-11-30"
+            ],
+            "remaining_months": 21,
+            "mean": 0.004173300864611735
+          },
+          "omit_top3_absolute_months_including_ties": {
+            "removed_months": [
+              "2020-11-30",
+              "2021-03-31",
+              "2021-11-30"
+            ],
+            "remaining_months": 19,
+            "mean": -0.002053781897390687
+          },
+          "top3_absolute_contribution_fraction": 0.30397463982955686
+        },
+        "style_residual_difference": {
+          "planned_months": 22,
+          "observed_months": 22,
+          "missing_months": 0,
+          "mean": 0.001382417725985468,
+          "median": -0.0028569179659359402,
+          "positive_months": 10,
+          "negative_months": 12,
+          "zero_months": 0,
+          "positive_fraction": 0.45454545454545453,
+          "annual": [
+            {
+              "signal_year": "2020",
+              "planned_months": 8,
+              "observed_months": 8,
+              "partial_calendar_year": true,
+              "mean": 0.007531683908648423,
+              "positive_months": 6,
+              "leave_year_out_months": 14,
+              "leave_year_out_mean": -0.002131448664107649
+            },
+            {
+              "signal_year": "2021",
+              "planned_months": 12,
+              "observed_months": 12,
+              "partial_calendar_year": false,
+              "mean": -0.0010437611429965487,
+              "positive_months": 3,
+              "leave_year_out_months": 10,
+              "leave_year_out_mean": 0.004293832368763888
+            },
+            {
+              "signal_year": "2022",
+              "planned_months": 2,
+              "observed_months": 2,
+              "partial_calendar_year": true,
+              "mean": -0.00865757379077425,
+              "positive_months": 1,
+              "leave_year_out_months": 20,
+              "leave_year_out_mean": 0.0023864168776614398
+            }
+          ],
+          "omit_best_month": {
+            "removed_months": [
+              "2021-08-31"
+            ],
+            "remaining_months": 21,
+            "mean": -0.0008192632789247002
+          },
+          "omit_worst_month": {
+            "removed_months": [
+              "2021-06-30"
+            ],
+            "remaining_months": 21,
+            "mean": 0.0026315357976357165
+          },
+          "omit_top3_absolute_months_including_ties": {
+            "removed_months": [
+              "2020-12-31",
+              "2021-03-31",
+              "2021-08-31"
+            ],
+            "remaining_months": 19,
+            "mean": -0.004598855719199608
+          },
+          "top3_absolute_contribution_fraction": 0.3280899511231186
+        }
+      },
+      "model_direction_conflict_months": 3,
+      "model_mean_direction_conflict": false
+    },
+    {
+      "candidates": [
+        "ideal_size_industry",
+        "ideal"
+      ],
+      "planned_months": 22,
+      "joint_months": 22,
+      "missing_months": 0,
+      "joint_calendar_sha256": "731cdfab4a5802ce1566133ef6b3a0a9b5dd4c4acb9da9af36733e372d53911c",
+      "metrics": {
+        "raw_difference": {
+          "planned_months": 22,
+          "observed_months": 22,
+          "missing_months": 0,
+          "mean": 0.0005554096328981395,
+          "median": 0.00022929392259853944,
+          "positive_months": 11,
+          "negative_months": 11,
+          "zero_months": 0,
+          "positive_fraction": 0.5,
+          "annual": [
+            {
+              "signal_year": "2020",
+              "planned_months": 8,
+              "observed_months": 8,
+              "partial_calendar_year": true,
+              "mean": 0.00043888289397512475,
+              "positive_months": 4,
+              "leave_year_out_months": 14,
+              "leave_year_out_mean": 0.0006219963408541478
+            },
+            {
+              "signal_year": "2021",
+              "planned_months": 12,
+              "observed_months": 12,
+              "partial_calendar_year": false,
+              "mean": -0.003277510694687123,
+              "positive_months": 5,
+              "leave_year_out_months": 10,
+              "leave_year_out_mean": 0.005154914026000454
+            },
+            {
+              "signal_year": "2022",
+              "planned_months": 2,
+              "observed_months": 2,
+              "partial_calendar_year": true,
+              "mean": 0.02401903855410177,
+              "positive_months": 2,
+              "leave_year_out_months": 20,
+              "leave_year_out_mean": -0.0017909532592222238
+            }
+          ],
+          "omit_best_month": {
+            "removed_months": [
+              "2021-07-30"
+            ],
+            "remaining_months": 21,
+            "mean": -0.002487819327888856
+          },
+          "omit_worst_month": {
+            "removed_months": [
+              "2021-03-31"
+            ],
+            "remaining_months": 21,
+            "mean": 0.0028494297242214316
+          },
+          "omit_top3_absolute_months_including_ties": {
+            "removed_months": [
+              "2021-03-31",
+              "2021-07-30",
+              "2022-02-28"
+            ],
+            "remaining_months": 19,
+            "mean": -0.002098617251145874
+          },
+          "top3_absolute_contribution_fraction": 0.40009190424804647
+        },
+        "size_industry_residual_difference": {
+          "planned_months": 22,
+          "observed_months": 22,
+          "missing_months": 0,
+          "mean": 0.0017406778804339932,
+          "median": 0.0029243797420958305,
+          "positive_months": 16,
+          "negative_months": 6,
+          "zero_months": 0,
+          "positive_fraction": 0.7272727272727273,
+          "annual": [
+            {
+              "signal_year": "2020",
+              "planned_months": 8,
+              "observed_months": 8,
+              "partial_calendar_year": true,
+              "mean": 0.003137599062469634,
+              "positive_months": 5,
+              "leave_year_out_months": 14,
+              "leave_year_out_mean": 0.0009424372049850552
+            },
+            {
+              "signal_year": "2021",
+              "planned_months": 12,
+              "observed_months": 12,
+              "partial_calendar_year": false,
+              "mean": 5.609369420849639e-05,
+              "positive_months": 9,
+              "leave_year_out_months": 10,
+              "leave_year_out_mean": 0.0037621789039045893
+            },
+            {
+              "signal_year": "2022",
+              "planned_months": 2,
+              "observed_months": 2,
+              "partial_calendar_year": true,
+              "mean": 0.006260498269644408,
+              "positive_months": 2,
+              "leave_year_out_months": 20,
+              "leave_year_out_mean": 0.0012886958415129516
+            }
+          ],
+          "omit_best_month": {
+            "removed_months": [
+              "2020-10-30"
+            ],
+            "remaining_months": 21,
+            "mean": 0.0011586284076335251
+          },
+          "omit_worst_month": {
+            "removed_months": [
+              "2021-03-31"
+            ],
+            "remaining_months": 21,
+            "mean": 0.0025633760394775796
+          },
+          "omit_top3_absolute_months_including_ties": {
+            "removed_months": [
+              "2020-06-30",
+              "2020-10-30",
+              "2021-03-31"
+            ],
+            "remaining_months": 19,
+            "mean": 0.0014036266954538883
+          },
+          "top3_absolute_contribution_fraction": 0.32311689773616015
+        },
+        "style_residual_difference": {
+          "planned_months": 22,
+          "observed_months": 22,
+          "missing_months": 0,
+          "mean": 0.0014380824720536553,
+          "median": 0.002703122425150686,
+          "positive_months": 14,
+          "negative_months": 8,
+          "zero_months": 0,
+          "positive_fraction": 0.6363636363636364,
+          "annual": [
+            {
+              "signal_year": "2020",
+              "planned_months": 8,
+              "observed_months": 8,
+              "partial_calendar_year": true,
+              "mean": 0.0032635976190569945,
+              "positive_months": 5,
+              "leave_year_out_months": 14,
+              "leave_year_out_mean": 0.0003949309594803185
+            },
+            {
+              "signal_year": "2021",
+              "planned_months": 12,
+              "observed_months": 12,
+              "partial_calendar_year": false,
+              "mean": -0.0005949906287612536,
+              "positive_months": 7,
+              "leave_year_out_months": 10,
+              "leave_year_out_mean": 0.0038777701930315456
+            },
+            {
+              "signal_year": "2022",
+              "planned_months": 2,
+              "observed_months": 2,
+              "partial_calendar_year": true,
+              "mean": 0.006334460488929751,
+              "positive_months": 2,
+              "leave_year_out_months": 20,
+              "leave_year_out_mean": 0.0009484446703660457
+            }
+          ],
+          "omit_best_month": {
+            "removed_months": [
+              "2020-06-30"
+            ],
+            "remaining_months": 21,
+            "mean": 0.0008648025479220912
+          },
+          "omit_worst_month": {
+            "removed_months": [
+              "2021-03-31"
+            ],
+            "remaining_months": 21,
+            "mean": 0.0021174061954776996
+          },
+          "omit_top3_absolute_months_including_ties": {
+            "removed_months": [
+              "2020-06-30",
+              "2020-10-30",
+              "2021-03-31"
+            ],
+            "remaining_months": 19,
+            "mean": 0.0009515758270325494
+          },
+          "top3_absolute_contribution_fraction": 0.3166545820790512
+        }
+      },
+      "model_direction_conflict_months": 2,
+      "model_mean_direction_conflict": false
+    },
+    {
+      "candidates": [
+        "ideal_controls",
+        "ideal_size_industry"
+      ],
+      "planned_months": 22,
+      "joint_months": 22,
+      "missing_months": 0,
+      "joint_calendar_sha256": "731cdfab4a5802ce1566133ef6b3a0a9b5dd4c4acb9da9af36733e372d53911c",
+      "metrics": {
+        "raw_difference": {
+          "planned_months": 22,
+          "observed_months": 22,
+          "missing_months": 0,
+          "mean": 0.0007355459916942468,
+          "median": 0.0007371461054220011,
+          "positive_months": 11,
+          "negative_months": 11,
+          "zero_months": 0,
+          "positive_fraction": 0.5,
+          "annual": [
+            {
+              "signal_year": "2020",
+              "planned_months": 8,
+              "observed_months": 8,
+              "partial_calendar_year": true,
+              "mean": 0.000875395194798156,
+              "positive_months": 3,
+              "leave_year_out_months": 14,
+              "leave_year_out_mean": 0.0006556321613491559
+            },
+            {
+              "signal_year": "2021",
+              "planned_months": 12,
+              "observed_months": 12,
+              "partial_calendar_year": false,
+              "mean": 0.0019204693275422235,
+              "positive_months": 8,
+              "leave_year_out_months": 10,
+              "leave_year_out_mean": -0.0006863620113233251
+            },
+            {
+              "signal_year": "2022",
+              "planned_months": 2,
+              "observed_months": 2,
+              "partial_calendar_year": true,
+              "mean": -0.006933390835809249,
+              "positive_months": 0,
+              "leave_year_out_months": 20,
+              "leave_year_out_mean": 0.0015024396744445965
+            }
+          ],
+          "omit_best_month": {
+            "removed_months": [
+              "2020-11-30"
+            ],
+            "remaining_months": 21,
+            "mean": -0.0002251458748401621
+          },
+          "omit_worst_month": {
+            "removed_months": [
+              "2021-02-26"
+            ],
+            "remaining_months": 21,
+            "mean": 0.0015395623706875368
+          },
+          "omit_top3_absolute_months_including_ties": {
+            "removed_months": [
+              "2020-10-30",
+              "2020-11-30",
+              "2021-02-26"
+            ],
+            "remaining_months": 19,
+            "mean": 0.0013827618711471966
+          },
+          "top3_absolute_contribution_fraction": 0.2843304105854139
+        },
+        "size_industry_residual_difference": {
+          "planned_months": 22,
+          "observed_months": 22,
+          "missing_months": 0,
+          "mean": 0.0002452976500965915,
+          "median": -0.0018193526730418364,
+          "positive_months": 8,
+          "negative_months": 14,
+          "zero_months": 0,
+          "positive_fraction": 0.36363636363636365,
+          "annual": [
+            {
+              "signal_year": "2020",
+              "planned_months": 8,
+              "observed_months": 8,
+              "partial_calendar_year": true,
+              "mean": 0.0016592055913168388,
+              "positive_months": 3,
+              "leave_year_out_months": 14,
+              "leave_year_out_mean": -0.0005626497448864069
+            },
+            {
+              "signal_year": "2021",
+              "planned_months": 12,
+              "observed_months": 12,
+              "partial_calendar_year": false,
+              "mean": -0.0002991296938726766,
+              "positive_months": 5,
+              "leave_year_out_months": 10,
+              "leave_year_out_mean": 0.0008986104628597131
+            },
+            {
+              "signal_year": "2022",
+              "planned_months": 2,
+              "observed_months": 2,
+              "partial_calendar_year": true,
+              "mean": -0.002143770050968789,
+              "positive_months": 0,
+              "leave_year_out_months": 20,
+              "leave_year_out_mean": 0.00048420442020312947
+            }
+          ],
+          "omit_best_month": {
+            "removed_months": [
+              "2020-11-30"
+            ],
+            "remaining_months": 21,
+            "mean": -0.0009403284086545235
+          },
+          "omit_worst_month": {
+            "removed_months": [
+              "2020-10-30"
+            ],
+            "remaining_months": 21,
+            "mean": 0.0009112595192502468
+          },
+          "omit_top3_absolute_months_including_ties": {
+            "removed_months": [
+              "2020-05-29",
+              "2020-10-30",
+              "2020-11-30"
+            ],
+            "remaining_months": 19,
+            "mean": -0.0013281584523461766
+          },
+          "top3_absolute_contribution_fraction": 0.3631634343316366
+        },
+        "style_residual_difference": {
+          "planned_months": 22,
+          "observed_months": 22,
+          "missing_months": 0,
+          "mean": -0.0005418303316651122,
+          "median": -9.005919753148246e-05,
+          "positive_months": 11,
+          "negative_months": 11,
+          "zero_months": 0,
+          "positive_fraction": 0.5,
+          "annual": [
+            {
+              "signal_year": "2020",
+              "planned_months": 8,
+              "observed_months": 8,
+              "partial_calendar_year": true,
+              "mean": -0.002133391110588245,
+              "positive_months": 4,
+              "leave_year_out_months": 14,
+              "leave_year_out_mean": 0.00036763297057667763
+            },
+            {
+              "signal_year": "2021",
+              "planned_months": 12,
+              "observed_months": 12,
+              "partial_calendar_year": false,
+              "mean": 0.0010401926251625436,
+              "positive_months": 7,
+              "leave_year_out_months": 10,
+              "leave_year_out_mean": -0.0024402578798582994
+            },
+            {
+              "signal_year": "2022",
+              "planned_months": 2,
+              "observed_months": 2,
+              "partial_calendar_year": true,
+              "mean": -0.003667724956938518,
+              "positive_months": 0,
+              "leave_year_out_months": 20,
+              "leave_year_out_mean": -0.00022924086913777178
+            }
+          ],
+          "omit_best_month": {
+            "removed_months": [
+              "2021-08-31"
+            ],
+            "remaining_months": 21,
+            "mean": -0.0013154651734894533
+          },
+          "omit_worst_month": {
+            "removed_months": [
+              "2021-07-30"
+            ],
+            "remaining_months": 21,
+            "mean": 0.0001886952875774986
+          },
+          "omit_top3_absolute_months_including_ties": {
+            "removed_months": [
+              "2020-12-31",
+              "2021-07-30",
+              "2021-08-31"
+            ],
+            "remaining_months": 19,
+            "mean": 7.081318352963677e-05
+          },
+          "top3_absolute_contribution_fraction": 0.27219111724524236
+        }
+      },
+      "model_direction_conflict_months": 5,
+      "model_mean_direction_conflict": true
+    }
+  ],
+  "validation": {
+    "replay": {
+      "status": "matched",
+      "market_data_files_opened": 0,
+      "network_calls": 0
+    },
+    "create_seconds": 0.39768190000904724,
+    "replay_seconds": 0.09758579998742789,
+    "network_attempts": 0,
+    "market_file_open_attempts": 0,
+    "unchanged_prior_artifacts": 397,
+    "library_full_cold_warm_equal": true,
+    "cold_cache_stats": {
+      "mode": "sha256_verified_projections",
+      "source_files_hashed": 187,
+      "source_bytes_hashed": 23149468,
+      "source_reports_parsed": 187,
+      "source_bytes_parsed": 23149468,
+      "projection_hits": 0,
+      "cache_read_bytes": 0,
+      "cache_load": "absent",
+      "cache_write": "updated",
+      "cache_bytes_written": 1090215,
+      "source_verification": "Every source payload is read and hashed even on a hit; timestamp/size alone is never trusted.",
+      "trace_handling": "Full source JSON traces are decoded only on misses, then discarded from the projection. Cache is rebuildable metadata."
+    },
+    "warm_cache_stats": {
+      "mode": "sha256_verified_projections",
+      "source_files_hashed": 187,
+      "source_bytes_hashed": 23149468,
+      "source_reports_parsed": 0,
+      "source_bytes_parsed": 0,
+      "projection_hits": 187,
+      "cache_read_bytes": 1090215,
+      "cache_load": "valid",
+      "cache_write": "unchanged",
+      "cache_bytes_written": 0,
+      "source_verification": "Every source payload is read and hashed even on a hit; timestamp/size alone is never trusted.",
+      "trace_handling": "Full source JSON traces are decoded only on misses, then discarded from the projection. Cache is rebuildable metadata."
+    },
+    "library_entries": 257,
+    "library_evidence": 697,
+    "outcomes": {
+      "descriptive_reference": 44,
+      "development_only": 110,
+      "diagnostic_only": 61,
+      "exploratory_positive_joint_interval": 21,
+      "failed_bankruptcy": 1,
+      "historical_proxy_unconfirmed": 36,
+      "improvement_unconfirmed": 236,
+      "input_integrity_blocked": 120,
+      "synthetic_only": 59,
+      "unreviewed_research_lead": 9
+    },
+    "store_before_bytes": 33279955,
+    "store_after_bytes": 33458520,
+    "store_growth_bytes": 178565,
+    "store_limit_bytes": 33554432,
+    "new_report_artifacts_bytes": 96471,
+    "new_market_validation": false,
+    "llm_calls": 0
+  }
+}

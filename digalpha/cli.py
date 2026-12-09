@@ -177,6 +177,9 @@ def parser():
         attribution.add_argument('report',type=Path)
         attribution.add_argument('--qlib-zip',type=Path,required=True)
         attribution.add_argument('--context-root',type=Path,required=True)
+    for name in ('china-stability','china-stability-replay'):
+        stability=commands.add_parser(name,help='Check factor-improvement stability using only bound monthly reports')
+        stability.add_argument('report',type=Path)
     demo = commands.add_parser("demo", help="Offline in-memory synthetic engineering check")
     demo.add_argument("--days", type=int, default=1008)
     demo.add_argument("--assets", type=int, default=40)
@@ -355,6 +358,12 @@ def main(argv=None):
         if args.command=='research-feeds':
             from .research_feeds import FEEDS
             print(json.dumps({'feeds':FEEDS,'automatic_scheduling_enabled':None,'scheduling_owner':'External Windows Task Scheduler'},ensure_ascii=False,indent=2)); return 0
+        if args.command in {'china-stability','china-stability-replay'}:
+            from .china_stability import command
+            from .network import network_policy
+            with network_policy(False):
+                result=command(args.report,args.store,replay=args.command.endswith('-replay'))
+            print(json.dumps(result,ensure_ascii=False,indent=2)); return 0
         if args.command in {'china-attribution','china-attribution-replay'}:
             from .china_attribution import command
             from .network import network_policy

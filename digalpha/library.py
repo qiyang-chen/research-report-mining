@@ -368,6 +368,21 @@ def build_library(store, cards, *, reader=None):
                             observed_months=s['returns']['observed_periods'],missing_months=s['returns']['missing_periods'],
                             observed_mean=s['returns']['mean'],long_excess_mean=s['excess_vs_same_cost_reference']['mean'],
                             execution_scope='conditional_restriction_timing_unverified',is_new_market_validation=False)
+        elif kind == 'china_factor_stability_audit':
+            from .china_stability import verify_bound_result,METRICS
+            verify_bound_result(record,store.root)
+            source_catalog[record['source']['id']]=record['source']
+            synthetic=record.get('data_kind')=='synthetic' or identity.get('research_domain')=='synthetic'
+            for phase in ('development','historical_evaluation','post_publication'):
+                for pair in record['summary'][phase]:
+                    name,reference=pair['candidates']
+                    target=entry(('synthetic.' if synthetic else '')+'cn.'+record['universe']+'.vwap_complete_case',name)
+                    version=definition(target,record['candidate_definitions'][name])
+                    add(target,run_id,phase,'synthetic_only' if synthetic else 'diagnostic_only',definition_sha256=version,
+                        comparison_reference=reference,joint_months=pair['joint_months'],missing_months=pair['missing_months'],
+                        difference_means={k:pair['metrics'][k]['mean'] for k in METRICS},
+                        model_mean_direction_conflict=pair['model_mean_direction_conflict'],
+                        execution_scope='retrospective_omission_sensitivity_not_new_validation',is_new_market_validation=False)
         elif kind == 'china_complete_case_attribution':
             from .china_attribution import validate_summary,read_parent,MODELS
             validate_summary(record)
